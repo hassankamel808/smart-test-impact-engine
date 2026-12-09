@@ -14,12 +14,13 @@ Base image: `python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a6
 |---|---|
 | `docker/` | Dockerfile, hash-locked dependency files, build script, image ID, `IMAGE_ARCHIVE.md`, archive checksum |
 | `harness/` | run, repeat, JUnit-to-records converter, reconciliation, comparison, duration export, negative-path tests |
-| `security/` | restricted runner, hostile probe, threat model, `evidence/` (probe results) |
+| `security/` | restricted runner, hostile probe, threat model, `evidence/` (probe results), `stress/` (resource-limit stress test) |
 | `artifacts/inventory/expected_tests.txt` | the 796 collected test IDs |
 | `artifacts/run-NNN/` | one run each: `attempt_records.jsonl` (schema 1.0.0), `meta.json`, `junit.xml`, and `pytest_stdout.log` where stored |
 | `artifacts/reconciliation_*.md/.json` | JUnit vs inventory vs records, per run set |
 | `artifacts/repeated_runs_log*.md` | cross-run comparison and validation, per run set |
 | `artifacts/negative_tests_*.md` | results of the negative-path tests (WSL and Git Bash) |
+| `artifacts/stress_test_*.md` | results of the resource-limit stress test |
 | `artifacts/duration_trace.csv` | per-test durations of run-001..003, mean and max |
 
 ## Runs
@@ -57,6 +58,9 @@ python3 harness/export_durations.py artifacts/duration_trace_rerun.csv runs/reru
 
 # 3. Negative-path tests (use a new report name; needs a Black clone at the pinned commit)
 BLACK_SRC=upstream/black bash harness/test_negative_paths.sh wsl artifacts/negative_tests_rerun.md
+
+# 4. Resource-limit stress test (use a new report name; the memory probe needs a Docker VM with at least 4 GB)
+python3 security/stress/stress_test.py artifacts/stress_test_rerun.md
 ```
 
 `build.sh` builds under a temporary tag and moves `black-ref:0aa7ce6` only if the new image ID equals the recorded one. Otherwise it exits with 77, keeps the recorded ID, and writes the new ID to `docker/IMAGE_DIGEST.new`. Treat that as a new environment.
@@ -78,11 +82,12 @@ BLACK_SRC=upstream/black bash harness/test_negative_paths.sh wsl artifacts/negat
 | `compare_runs.py` | 0 | all validations pass |
 | | 1 | at least one validation failed |
 | `test_negative_paths.sh` | 0 / 1 | no case failed / at least one case failed (skipped cases are listed) |
+| `stress_test.py` | 0 / 1 | no probe failed or errored (a skipped probe still gives 0, so read the report) / at least one probe failed or errored |
 
 ## Security
 
 Restricted runs use uid 10001, `--cap-drop ALL`, `no-new-privileges`, `--network none`, memory 2 GB, 2 CPUs, 512 PIDs, read-only root, 256 MB `/tmp`, `--pull=never`. The runner checks the image ID before starting and accepts only `runs/<name>` as output directory. See `security/threat_model.md`.
-The resource-limit stress test is **PENDING**. The writable `/out` mount is a documented residual risk.
+Memory, process, CPU and `/tmp` limits were stress-tested with bounded probes (`security/stress/stress_test.py`, result in `artifacts/stress_test_wsl_full.md`). The size of the `/out` mount and a wall-clock limit per run are not limited. The writable `/out` mount is a documented residual risk.
 
 ## Limitations
 
@@ -91,5 +96,6 @@ The resource-limit stress test is **PENDING**. The writable `/out` mount is a do
 - `run-001..006` ran without the restriction set; only `run-007..009` ran under it. The outcomes were identical.
 - The image archive was load-tested on the machine that built it. A teammate's load is the independent check. A Docker setup with a different image store may report another image ID for identical layers; compare the layer fingerprint in `docker/IMAGE_ARCHIVE.md`.
 - Negative-path tests: the symlink cases need Linux or WSL (Git Bash cannot create real symlinks). The `build.sh` rebuild path that ends in exit 77 was not exercised.
+- The stress test used bounded probes, once, on one machine (Docker Desktop with WSL 2). The memory kill is inferred from exit 137 and the progress file; Docker's `OOMKilled` flag was not checked. `artifacts/stress_test_wsl.md` is an earlier run on a 3.8 GB VM in which the memory probe was skipped.
 - Serial execution only; no coverage data (Member 4).
 - This harness measures reliability only. It makes no claim about test selection performance.
