@@ -1,0 +1,385 @@
+{
+    "repository": "black",
+    "base_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "head_commit": "HEAD",
+    "changed_files": [
+        {
+            "file": ".github/workflows/docker.yml",
+            "status": "modified"
+        },
+        {
+            "file": ".github/workflows/pypi_upload.yml",
+            "status": "modified"
+        },
+        {
+            "file": ".github/workflows/zizmor.yml",
+            "status": "modified"
+        },
+        {
+            "file": ".prettierrc.yaml",
+            "status": "modified"
+        },
+        {
+            "file": "CHANGES.md",
+            "status": "modified"
+        },
+        {
+            "file": "Dockerfile",
+            "status": "modified"
+        },
+        {
+            "file": "docs/compatible_configs/flake8/.flake8",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/flake8/setup.cfg",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/flake8/tox.ini",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/isort/.editorconfig",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/isort/.isort.cfg",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/isort/pyproject.toml",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/isort/setup.cfg",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/pycodestyle/.flake8",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/pycodestyle/setup.cfg",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/pycodestyle/tox.ini",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/pylint/pylintrc",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/pylint/pyproject.toml",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/compatible_configs/pylint/setup.cfg",
+            "status": "deleted"
+        },
+        {
+            "file": "docs/guides/using_black_with_jupyter_notebooks.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/guides/using_black_with_other_tools.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/integrations/doctest_formatting.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/integrations/editors.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/integrations/github_actions.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/integrations/pre-commit.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/the_black_code_style/current_style.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/the_black_code_style/future_style.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/usage_and_configuration/black_as_a_server.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/usage_and_configuration/the_basics.md",
+            "status": "modified"
+        },
+        {
+            "file": "pyproject.toml",
+            "status": "modified"
+        },
+        {
+            "file": "scripts/generate_schema.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/__init__.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/brackets.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/comments.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/files.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/handle_ipynb_magics.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/linegen.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/lines.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/mode.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/nodes.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/ranges.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/resources/black.schema.json",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/strings.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/trans.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/blackd/__init__.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/blackd/client.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/blackd_format/__init__.py",
+            "status": "added"
+        },
+        {
+            "file": "src/blackd_format/__main__.py",
+            "status": "added"
+        },
+        {
+            "file": "src/blib2to3/Grammar.txt",
+            "status": "modified"
+        },
+        {
+            "file": "src/blib2to3/pgen2/parse.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/blib2to3/pgen2/tokenize.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/blib2to3/pygram.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/blib2to3/pytree.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/async_generic_argument_wrapping.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/backslash_only_lines_after_nl.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/backslash_only_lines_tstring.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/fmtonoff_comment_only_in_fstring.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/fmtonoff_trailing_whitespace_in_nested_fstring.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/fmtskip_comment_before_closing_bracket.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/fmtskip_in_fstring.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/fmtskip_in_tstring.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/fmtskip_one_liner_after_formatted_clause.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/line_ranges_fmt_skip_async.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/long_strings__type_annotations.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/method_chain_comment.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/pep_750.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_dict_value_parenthesized_walrus.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_hug_nested_brackets.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_hug_parens_nested_magic_comma.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_keep_commented_expressions_together.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_keep_long_single_imports.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_long_dict_values.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_long_strings__comparison_operand.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_long_strings__tstrings.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_method_chain_comment.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_redundant_generator_parentheses.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_redundant_generator_parentheses_skip_mtc.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_return_annotation_brackets_string.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_wrap_comprehension_in.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_wrap_comprehension_in_walrus_yield.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/python315.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/standalone_boolean_expressions.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/starred_subscript_expressions.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/type_ignore_comprehension.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/unstable_return_annotation_brackets_string.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/with_double_parenthesized_walrus.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/with_parenthesized_tuple.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/invalid_code.toml",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/line_ranges_formatted/fmt_skip_async.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/test_black.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/test_blackd.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/test_blackd_format.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/test_ipynb.py",
+            "status": "modified"
+        }
+    ],
+    "summary": {
+        "modified": 51,
+        "added": 29,
+        "deleted": 13,
+        "renamed": 0
+    }
+}

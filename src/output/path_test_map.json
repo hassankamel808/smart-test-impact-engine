@@ -1,0 +1,103 @@
+﻿{
+  "src/black/__init__.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_no_ipynb.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/brackets.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/cache.py": [
+    "tests/test_black.py"
+  ],
+  "src/black/comments.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/concurrency.py": [
+    "tests/test_black.py",
+    "tests/test_blackd.py",
+    "tests/test_concurrency_manager_shutdown.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/debug.py": [
+    "tests/test_black.py"
+  ],
+  "src/black/files.py": [
+    "tests/test_black.py",
+    "tests/test_no_ipynb.py"
+  ],
+  "src/black/handle_ipynb_magics.py": [
+    "tests/test_no_ipynb.py"
+  ],
+  "src/black/linegen.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/lines.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/mode.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/nodes.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/numerics.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/output.py": [
+    "tests/test_black.py",
+    "tests/test_blackd.py",
+    "tests/test_no_ipynb.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/parsing.py": [
+    "tests/test_black.py",
+    "tests/test_blackd.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/ranges.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_ranges.py"
+  ],
+  "src/black/report.py": [
+    "tests/test_black.py",
+    "tests/test_concurrency_manager_shutdown.py",
+    "tests/test_schedule_formatting.py"
+  ],
+  "src/black/rusty.py": [
+    "tests/test_black.py",
+    "tests/test_format.py"
+  ],
+  "src/black/schema.py": [
+    "tests/test_schema.py"
+  ],
+  "src/black/strings.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py",
+    "tests/test_trans.py"
+  ],
+  "src/black/trans.py": [
+    "tests/test_black.py",
+    "tests/test_format.py",
+    "tests/test_schedule_formatting.py",
+    "tests/test_trans.py"
+  ]
+}

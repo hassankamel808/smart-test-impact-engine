@@ -1,0 +1,404 @@
+{
+    "selection_strategy": "STATIC_ONLY",
+    "fallback_reason": "M4 results are unavailable or invalid.",
+    "base_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "head_commit": "HEAD",
+    "m4_tests_count": 0,
+    "static_tests_count": 56,
+    "selected_tests_count": 56,
+    "selected_tests": [
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_debug_visitor",
+            "test_name": "test_debug_visitor",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_find_project_root",
+            "test_name": "test_find_project_root",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 2,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_find_project_root_no_common_parent",
+            "test_name": "test_find_project_root_no_common_parent",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 2,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_one_empty_line",
+            "test_name": "test_one_empty_line",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 5,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_parse_pyproject_toml",
+            "test_name": "test_parse_pyproject_toml",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_parse_pyproject_toml_project_metadata",
+            "test_name": "test_parse_pyproject_toml_project_metadata",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase.test_string_quotes",
+            "test_name": "test_string_quotes",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 5,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::TestFileCollection.test_gitignore_exclude",
+            "test_name": "test_gitignore_exclude",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::TestFileCollection.test_gitignore_reinclude",
+            "test_name": "test_gitignore_reinclude",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::TestFileCollection.test_gitignore_reinclude_root",
+            "test_name": "test_gitignore_reinclude_root",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::TestFileCollection.test_nested_gitignore",
+            "test_name": "test_nested_gitignore",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::TestFileCollection.test_symlinks",
+            "test_name": "test_symlinks",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 1,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_black::test_form_feed_on_first_line_is_retained",
+            "test_name": "test_form_feed_on_first_line_is_retained",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_black.py",
+            "distance": 5,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_format::test_empty",
+            "test_name": "test_empty",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_format.py",
+            "distance": 5,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_format::test_fmt_off_without_fmt_on_before_single_item",
+            "test_name": "test_fmt_off_without_fmt_on_before_single_item",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_format.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_format::test_line_ranges_line_by_line",
+            "test_name": "test_line_ranges_line_by_line",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_format.py",
+            "distance": 5,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_format::test_patma_invalid",
+            "test_name": "test_patma_invalid",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_format.py",
+            "distance": 5,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format",
+            "test_name": "test_simple_format",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_format.py",
+            "distance": 6,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_automagic",
+            "test_name": "test_automagic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic",
+            "test_name": "test_cell_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_nested",
+            "test_name": "test_cell_magic_nested",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_noop",
+            "test_name": "test_cell_magic_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_with_custom_python_magic",
+            "test_name": "test_cell_magic_with_custom_python_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop",
+            "test_name": "test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_with_empty_lines",
+            "test_name": "test_cell_magic_with_empty_lines",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_with_invalid_body",
+            "test_name": "test_cell_magic_with_invalid_body",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_with_magic",
+            "test_name": "test_cell_magic_with_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_magic_with_magic_noop",
+            "test_name": "test_cell_magic_with_magic_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_cell_that_cant_be_tokenized_noop",
+            "test_name": "test_cell_that_cant_be_tokenized_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_empty_cell",
+            "test_name": "test_empty_cell",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_empty_string",
+            "test_name": "test_empty_string",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_entire_notebook_empty_metadata",
+            "test_name": "test_entire_notebook_empty_metadata",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_entire_notebook_no_trailing_newline",
+            "test_name": "test_entire_notebook_no_trailing_newline",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_entire_notebook_trailing_newline",
+            "test_name": "test_entire_notebook_trailing_newline",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_entire_notebook_without_changes",
+            "test_name": "test_entire_notebook_without_changes",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_format_cell_formats_formatted_cell_once",
+            "test_name": "test_format_cell_formats_formatted_cell_once",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_input_already_contains_transformed_magic",
+            "test_name": "test_input_already_contains_transformed_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_long_magic_assignment_is_not_wrapped_in_parentheses",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_magic",
+            "test_name": "test_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_magic_noop",
+            "test_name": "test_magic_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_multiline_magic",
+            "test_name": "test_multiline_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_multiline_no_magic",
+            "test_name": "test_multiline_no_magic",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_non_python_magics",
+            "test_name": "test_non_python_magics",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_non_python_notebook",
+            "test_name": "test_non_python_notebook",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_noop",
+            "test_name": "test_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_rewritten_ipython_syntax_noop",
+            "test_name": "test_rewritten_ipython_syntax_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_set_input",
+            "test_name": "test_set_input",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_trailing_semicolon",
+            "test_name": "test_trailing_semicolon",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_trailing_semicolon_indented",
+            "test_name": "test_trailing_semicolon_indented",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_trailing_semicolon_noop",
+            "test_name": "test_trailing_semicolon_noop",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_trailing_semicolon_with_comment",
+            "test_name": "test_trailing_semicolon_with_comment",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_trailing_semicolon_with_comment_on_next_line",
+            "test_name": "test_trailing_semicolon_with_comment_on_next_line",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_unable_to_replace_magics",
+            "test_name": "test_unable_to_replace_magics",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_ipynb::test_unparseable_notebook",
+            "test_name": "test_unparseable_notebook",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_ipynb.py",
+            "distance": 4,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_tokenize::test_fstring",
+            "test_name": "test_fstring",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_tokenize.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        },
+        {
+            "test_id": "tests.test_tokenize::test_simple",
+            "test_name": "test_simple",
+            "test_file": "D:\\GP\\static_analysis_member_3\\black\\tests\\test_tokenize.py",
+            "distance": 3,
+            "reason": "STATIC_DEPENDENCY"
+        }
+    ],
+    "selection_status": "not_available"
+}
