@@ -1,0 +1,16 @@
+{
+  "result_source": "mock",
+  "analysis_id": "mock-analysis-001",
+  "summary": {
+    "total_tests": 5,
+    "selected_tests": 3,
+    "skipped_tests": 2
+  },
+  "decisions": [
+    {"test_id": "tests/test_payment.py::test_payment", "decision": "RUN", "reason": "COVERAGE_MATCH"},
+    {"test_id": "tests/test_checkout.py::test_checkout", "decision": "RUN", "reason": "DEPENDENCY_MATCH"},
+    {"test_id": "tests/test_order.py::test_order", "decision": "RUN", "reason": "FALLBACK"},
+    {"test_id": "tests/test_user.py::test_login", "decision": "SKIP", "reason": "NO_RELEVANT_EVIDENCE"},
+    {"test_id": "tests/test_user.py::test_register", "decision": "SKIP", "reason": "NO_RELEVANT_EVIDENCE"}
+  ]
+}
