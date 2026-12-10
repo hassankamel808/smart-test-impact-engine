@@ -1,0 +1,210 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smart-test-impact-engine.local/schemas/coverage-snapshot-schema.json",
+  "title": "Coverage Snapshot Manifest",
+  "description": "Schema for versioned, provenance-tracked coverage snapshots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "repository",
+    "commit_sha",
+    "created_at",
+    "environment",
+    "tools",
+    "test_configuration",
+    "artifacts",
+    "validity"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[^/]+/[^/]+$"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{40}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operating_system",
+        "python_version",
+        "architecture"
+      ],
+      "properties": {
+        "operating_system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "python_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "docker_image": {
+          "type": ["string", "null"]
+        },
+        "docker_image_digest": {
+          "type": ["string", "null"],
+          "pattern": "^sha256:[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pytest_version",
+        "coverage_version",
+        "pytest_cov_version"
+      ],
+      "properties": {
+        "pytest_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pytest_cov_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "test_configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "collection_command",
+        "coverage_command",
+        "test_count",
+        "coverage_scope",
+        "worker_count"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection_command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage_command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "worker_count": {
+          "type": ["integer", "string"]
+        },
+        "environment_variables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "dependency_lock_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_coverage",
+        "coverage_matrix",
+        "per_test_mapping",
+        "test_inventory"
+      ],
+      "properties": {
+        "raw_coverage": {
+          "$ref": "#/$defs/artifact"
+        },
+        "coverage_matrix": {
+          "$ref": "#/$defs/artifact"
+        },
+        "per_test_mapping": {
+          "$ref": "#/$defs/artifact"
+        },
+        "test_inventory": {
+          "$ref": "#/$defs/artifact"
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "invalid_reason"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "valid",
+            "stale",
+            "invalid"
+          ]
+        },
+        "invalid_reason": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}
