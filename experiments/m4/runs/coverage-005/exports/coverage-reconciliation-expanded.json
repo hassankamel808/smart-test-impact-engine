@@ -1,0 +1,8 @@
+{
+  "matrix_semantics": "1 means the test executed at least one measured line in the source file; 0 means no recorded line.",
+  "measured_source_file_count": 28,
+  "pytest_phase_results": "unavailable: coverage-005 plugin finalization warning prevented test-results.json creation",
+  "test_count": 796,
+  "tests_with_recorded_source_line_coverage": 786,
+  "tests_without_recorded_source_line_coverage": 10
+}

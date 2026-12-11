@@ -1,0 +1,10 @@
+{
+  "exit_status": 0,
+  "tests": {
+    "tests/test_format.py::test_simple_format[empty_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    }
+  }
+}

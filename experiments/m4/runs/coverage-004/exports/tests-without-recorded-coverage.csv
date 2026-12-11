@@ -1,0 +1,67 @@
+test_id,classification,setup,call,teardown
+tests/test_action.py::test_required_version_accepts_specifiers[26.1.0-==26.1.0],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_accepts_specifiers[26-~=26.0],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_accepts_specifiers[ 26 -~=26.0],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_accepts_specifiers[<27-<27],passed_without_recorded_coverage,passed,passed,passed
+"tests/test_action.py::test_required_version_accepts_specifiers[>=26,<27->=26,<27]",passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_accepts_specifiers[~=26.1-~=26.1],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_accepts_specifiers[-],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_rejects_non_specifiers[not a version],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_rejects_non_specifiers[26.1.0 extra],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_rejects_non_specifiers[@ https://example.invalid/black.whl],passed_without_recorded_coverage,passed,passed,passed
+tests/test_action.py::test_required_version_rejects_non_specifiers[<27 @ https://example.invalid/black.whl],passed_without_recorded_coverage,passed,passed,passed
+tests/test_black.py::test_docstring_with_custom_doctest_option,passed_without_recorded_coverage,passed,passed,passed
+tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent,passed_without_recorded_coverage,passed,passed,passed
+tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows,passed_without_recorded_coverage,passed,passed,passed
+tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus,skipped,skipped,,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_diff,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_format_code_limits_executor_queue,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_invalid_line_length,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_invalid_python_variant,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_line_length,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_preview,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_pyi,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_python_variant,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_request_invalid_encoding,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_request_needs_formatting,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_request_no_change,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_request_non_utf8_charset,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_request_undecodable_charset,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_request_unknown_charset,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_response_black_version_header,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_skip_first_source_line_with_diff,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_supported_version,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_blackd_unsupported_version,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_cors_preflight,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_cors_requests_rejected_by_default,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_normalizes_line_endings,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_preserves_line_endings,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDTestCase::test_single_character,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDConfiguredCorsTestCase::test_cors_headers_present,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDConfiguredCorsTestCase::test_cors_preflight,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDSmallBodyLimitTestCase::test_blackd_rejects_large_request_body,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_custom_content_type_charset,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_diff,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_fast,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_formatted_code,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_line_length,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_preview,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_python_variant,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_skip_magic_trailing_comma,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_skip_source_first_line,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_skip_string_normalization,passed_without_recorded_coverage,passed,passed,passed
+tests/test_blackd.py::BlackDClientTestCase::test_unformatted_code,passed_without_recorded_coverage,passed,passed,passed
+tests/test_docs.py::test_feature_lists_are_up_to_date,passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject[include-before-pin],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject[include-after-pin],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject[pin-in-included-group],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject[unrelated-include-before-project-pin],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject[project-pin],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject[extras-and-marker],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject_missing_pin[unpinned-black],passed_without_recorded_coverage,passed,passed,passed
+tests/test_github_action.py::test_action_use_pyproject_missing_pin[include-without-black],passed_without_recorded_coverage,passed,passed,passed
+tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single,skipped,skipped,,passed
+tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir,skipped,skipped,,passed
+tests/test_tokenize.py::test_simple,passed_without_recorded_coverage,passed,passed,passed
+tests/test_tokenize.py::test_fstring,passed_without_recorded_coverage,passed,passed,passed

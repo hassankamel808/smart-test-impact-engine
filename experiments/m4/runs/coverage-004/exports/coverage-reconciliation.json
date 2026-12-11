@@ -1,0 +1,20 @@
+{
+  "matrix_semantics": "1 means the test executed at least one measured line in the source file; 0 means no recorded line.",
+  "measured_source_file_count": 25,
+  "phase_outcomes": {
+    "call": {
+      "passed": 793
+    },
+    "setup": {
+      "passed": 793,
+      "skipped": 3
+    },
+    "teardown": {
+      "passed": 796
+    }
+  },
+  "pytest_exit_status": 0,
+  "test_count": 796,
+  "tests_with_recorded_source_line_coverage": 730,
+  "tests_without_recorded_source_line_coverage": 66
+}
