@@ -1,0 +1,119 @@
+{
+  "repository": "psf/black",
+  "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+  "image": "black-ref:0aa7ce6",
+  "m2_image_inspect_id": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "platform_manifest_digest": "sha256:41e9cca43643c6444c1b9efc056c253b0cc98e425f9e724cca5074cce54b50fb",
+  "image_configuration_digest": "sha256:ce28e1c0b284eb52befabd266d21bf05d479a3d809e1e01f067041b38eab773f",
+  "archive_path": "../../black-ref-0aa7ce6.tar.gz",
+  "archive_sha256": "c4616f494c46054a75b7e1b24fb58c17691b05107e0159db048e409a8714eab4",
+  "dockerfile": "../../m2-execution/docker/Dockerfile",
+  "os": "linux",
+  "architecture": "amd64",
+  "python_version": "3.12.16",
+  "pytest_version": "9.2.0",
+  "coverage_version": "7.17.3",
+  "pytest_cov_version": null,
+  "pytest_cov_evidence": "Absent from the M2 locks and the verified container package freeze.",
+  "locked_dependencies": [
+    {
+      "path": "../../m2-execution/docker/requirements.lock",
+      "sha256": "7a6212ea46a8b8324d1fc817085c99977ddfc6e3d9f2e88cea095bbf3dc238d2"
+    },
+    {
+      "path": "../../m2-execution/docker/build-requirements.lock",
+      "sha256": "6b5e8f291d9ef4eb23d0fc4182ff40dc78f9c3660bfa4e04343a318511813764"
+    }
+  ],
+  "test_phase": "full (M2 pinned inventory)",
+  "worker_count": 1,
+  "xdist_workers": 0,
+  "optional_dependencies": [
+    "d",
+    "jupyter"
+  ],
+  "m2_full_suite_command": [
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=/out/junit.xml",
+    "-q"
+  ],
+  "m2_original_collection_command": null,
+  "inventory_path": "canonical-collected-tests.txt",
+  "inventory_size": 796,
+  "approved_production_scope": [
+    "src",
+    "action/main.py"
+  ],
+  "approved_snapshot_ids": [
+    "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef"
+  ],
+  "status": "M4 technical approval for this snapshot under the verified M2 image and leader-confirmed source scope.",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python_version": "3.12.16",
+    "pytest_version": "9.2.0",
+    "coverage_version": "7.17.3",
+    "pytest_cov_version": null,
+    "docker": {
+      "image": "black-ref:0aa7ce6",
+      "digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef"
+    }
+  },
+  "configuration": {
+    "test_phase": "full (M2 pinned inventory)",
+    "optional_dependencies": [
+      "d",
+      "jupyter"
+    ],
+    "production_scope": [
+      "src",
+      "action/main.py"
+    ],
+    "worker_count": 1,
+    "collection_command": [
+      "/usr/local/bin/python",
+      "/m4/collect_snapshot.py",
+      "collection",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--collect-only"
+    ],
+    "coverage_command": [
+      "/usr/local/bin/python",
+      "/m4/collect_snapshot.py",
+      "coverage",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    "coverage_engine": "ctrace",
+    "environment_variables": {
+      "COVERAGE_CORE": "ctrace",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUNBUFFERED": "1",
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "0.0.0+pinned.0aa7ce6",
+      "LANG": "C.UTF-8",
+      "PYTEST_ADDOPTS": null,
+      "PYTHONPATH": null
+    }
+  },
+  "artifact_sha256": {
+    "dependency_lock": "afa74593ebd6abd2fc97f0bdbe9c56cc9b1fa21c0e9f45b986834bb07a11302b",
+    "coverage_config": "f256d18cb3c9029c5b02582b156c6e6a55b4881f5436e877c05b219db34c0459"
+  },
+  "m4_runner": [
+    "bash",
+    "run_snapshot.sh",
+    "canonical-coverage-snapshot"
+  ],
+  "verification": {
+    "runtime": "Docker Engine 29.2.1 in Colima with AMD64 emulation on an Apple Silicon host",
+    "coverage_configuration": "Compared byte for byte with app/pyproject.toml in the M2 image archive",
+    "dependencies": "All 48 pinned packages match the runtime freeze; pip is supplied by the base image.",
+    "inventory_and_outcomes": "All 796 exact node IDs and their passed/skipped results match all three recorded M2 reference repeats."
+  }
+}

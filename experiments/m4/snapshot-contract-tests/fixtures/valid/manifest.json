@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "repository": "example/project",
+  "commit_sha": "1111111111111111111111111111111111111111",
+  "collected_at": "2026-11-21T20:32:18Z",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python_version": "3.12.1",
+    "pytest_version": "8.3.0",
+    "coverage_version": "7.8.0",
+    "pytest_cov_version": "6.1.0",
+    "docker": {
+      "image": "test-fixture:1",
+      "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "configuration": {
+    "test_phase": "regular (fixture)",
+    "optional_dependencies": [],
+    "production_scope": [
+      "src/project"
+    ],
+    "collection_command": [
+      "pytest",
+      "--collect-only"
+    ],
+    "coverage_command": [
+      "pytest",
+      "--cov=project"
+    ],
+    "coverage_engine": "ctrace",
+    "worker_count": 1,
+    "environment_variables": {
+      "COVERAGE_CORE": "ctrace"
+    }
+  },
+  "artifacts": {
+    "raw_coverage": {
+      "path": "raw.sqlite",
+      "type": "coverage-sqlite",
+      "size_bytes": 8192,
+      "sha256": "e7229fd2e1f9c7ca66556af53621eec861e39d9892efc9aa76545bf5c0bfa91e",
+      "tool_version": "fixture-1"
+    },
+    "coverage_matrix": {
+      "path": "matrix.csv",
+      "type": "coverage-matrix-csv",
+      "size_bytes": 60,
+      "sha256": "8136b4c50e8748e373c074a58d8101580e60ae6d4b52859ba2a2290df7657d2f",
+      "tool_version": "fixture-1"
+    },
+    "per_test_mapping": {
+      "path": "lines.csv",
+      "type": "per-test-lines-csv",
+      "size_bytes": 84,
+      "sha256": "cda97ecc4d542f1f0918dcdc4d03d3453be819ce475022eb0930b63d6377c449",
+      "tool_version": "fixture-1"
+    },
+    "test_inventory": {
+      "path": "tests.txt",
+      "type": "pytest-nodeids",
+      "size_bytes": 30,
+      "sha256": "b84301c90762c01e39ecbfe3c52a066651141ceecb9713d16e105683566f2f3d",
+      "tool_version": "fixture-1"
+    },
+    "dependency_lock": {
+      "path": "dependencies.lock",
+      "type": "dependency-lock",
+      "size_bytes": 48,
+      "sha256": "485869a65cdab96dec0b24d55fcbb3feefbc9b3bbc4ba80cb371ca5788ecba9c",
+      "tool_version": "fixture-1"
+    },
+    "coverage_config": {
+      "path": "coverage.ini",
+      "type": "coverage-config",
+      "size_bytes": 28,
+      "sha256": "fbee670535c7eaba68af97fd1e91da3b217fe7e7beef0572a21c9bc931ff63b8",
+      "tool_version": "fixture-1"
+    }
+  }
+}

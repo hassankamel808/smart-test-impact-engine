@@ -1,0 +1,2 @@
+test_id,source_file,line_number
+tests/test_core.py::test_main,src/project/core.py,1

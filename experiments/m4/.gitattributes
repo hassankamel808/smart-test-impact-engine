@@ -1,0 +1,2 @@
+*.csv whitespace=cr-at-eol
+canonical-coverage-snapshot/** -text whitespace=cr-at-eol

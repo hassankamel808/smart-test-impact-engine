@@ -1,0 +1,17 @@
+base_sha,head_sha,changed_file_scenario,selector,inventory_count,selected_count,reduction_fraction,fault_recall,misses,fallback,status
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/mode.py,path,796,796,0.000000,,,missing matching test module or change list,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/mode.py,coverage-only,796,534,0.329146,,,,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/mode.py,coverage-conservative,796,600,0.246231,,,absent or untrusted footprint,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/mode.py,testmon,796,,,,,,not run
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/ranges.py,path,796,47,0.940955,,,,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/ranges.py,coverage-only,796,91,0.885678,,,,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/ranges.py,coverage-conservative,796,157,0.802764,,,absent or untrusted footprint,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/ranges.py,testmon,796,,,,,,not run
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/trans.py,path,796,2,0.997487,,,,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/trans.py,coverage-only,796,489,0.385678,,,,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/trans.py,coverage-conservative,796,555,0.302764,,,absent or untrusted footprint,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/trans.py,testmon,796,,,,,,not run
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/nodes.py,path,796,796,0.000000,,,missing matching test module or change list,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/nodes.py,coverage-only,796,517,0.350503,,,,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/nodes.py,coverage-conservative,796,583,0.267588,,,absent or untrusted footprint,diagnostic
+0aa7ce6926f097d06e348edf89937d3f770b37f1,,src/black/nodes.py,testmon,796,,,,,,not run

@@ -8,13 +8,14 @@ from coverage import Coverage
 
 
 class PerTestCoverage:
-    def __init__(self):
+    def __init__(self, output=Path("/out")):
+        self.output = output
         self.cov = None
         self.results = {}
 
     def pytest_sessionstart(self, session):
         self.cov = Coverage(
-            data_file="/out/.coverage",
+            data_file=str(self.output / ".coverage"),
             config_file="/app/pyproject.toml",
             source=["src/black"],
         )
@@ -22,7 +23,7 @@ class PerTestCoverage:
 
     def pytest_collection_finish(self, session):
         ids = [item.nodeid for item in session.items]
-        Path("/out/collected-test-ids.txt").write_text(
+        (self.output / "collected-test-ids.txt").write_text(
             "\n".join(ids) + "\n",
             encoding="utf-8",
         )
@@ -51,7 +52,7 @@ class PerTestCoverage:
             self.cov.stop()
             self.cov.save()
 
-        Path("/out/test-results.json").write_text(
+        (self.output / "test-results.json").write_text(
             json.dumps(
                 {
                     "exit_status": int(exitstatus),
