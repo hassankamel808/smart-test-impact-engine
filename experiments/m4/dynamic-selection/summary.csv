@@ -1,0 +1,6 @@
+fix_id,base_commit,head_commit,total_tests,selected,covered_changed_code,covered_changed_file,no_trusted_footprint,selection_status,changed_functions,file_level_fallback
+fix-5687,8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa,0aa7ce6926f097d06e348edf89937d3f770b37f1,796,33,25,0,8,partial,src/black/strings.py:fix_multiline_docstring,
+fix-5619,ca3def85254274624c2e3909c9e36f832bb0cd05,e6928088181fb55872fa9013383a4834002c20bf,796,552,517,27,8,partial,src/black/__init__.py:_format_str_once|src/black/__init__.py:get_features_used|src/black/linegen.py:maybe_make_parens_invisible_in_atom,src/black/mode.py
+fix-5666,a2673740565ec4c29a265c74ea93a2e6da2db79b,4799e3405c070545855722647cbc965eb527b41e,796,39,31,0,8,partial,src/black/trans.py:StringParenStripper.do_match,
+fix-5683,4724f13b7c6e246fc015d809f14b3de605819496,cf3e0938971fc5cd0d71e7b696e86a6fb953332a,796,99,91,0,8,partial,src/black/__init__.py:format_cell,
+fix-5686,57482969ff77a50188f7e29030bf5da37bcb6c5a,0b5c7a41467e4090a366afc4c2bae701e6ede31e,796,285,277,0,8,partial,src/black/lines.py:can_omit_invisible_parens,

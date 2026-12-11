@@ -1,0 +1,290 @@
+{
+    "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+    "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+    "changed_files_count": 3,
+    "changed_files": [
+        "CHANGES.md",
+        "src/black/trans.py",
+        "tests/data/cases/preview_long_strings__regression.py"
+    ],
+    "total_tests": 796,
+    "selected_tests_count": 39,
+    "selected_tests": [
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option",
+            "test_name": "test_code_option",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_changed",
+            "test_name": "test_code_option_changed",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_check",
+            "test_name": "test_code_option_check",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_check_changed",
+            "test_name": "test_code_option_check_changed",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_color_diff",
+            "test_name": "test_code_option_color_diff",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_diff",
+            "test_name": "test_code_option_diff",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_fast",
+            "test_name": "test_code_option_fast",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_code_option_safe",
+            "test_name": "test_code_option_safe",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "test_name": "test_find_pyproject_toml_no_common_parent",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "test_name": "test_find_user_pyproject_toml_windows",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "test_name": "test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_string_quotes",
+            "test_name": "test_string_quotes",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::TestCaching::test_no_cache_when_stdin",
+            "test_name": "test_no_cache_when_stdin",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
+            "test_name": "test_docstring_with_custom_doctest_option",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
+            "test_name": "test_blackd_startup_on_windows_with_many_cpus",
+            "test_file": "tests/test_blackd.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_docs.py::test_feature_lists_are_up_to_date",
+            "test_name": "test_feature_lists_are_up_to_date",
+            "test_file": "tests/test_docs.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_cantfit_string]",
+            "test_name": "test_simple_format[preview_cantfit_string]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_comments7]",
+            "test_name": "test_simple_format[preview_comments7]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_fstring]",
+            "test_name": "test_simple_format[preview_fstring]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]",
+            "test_name": "test_simple_format[preview_hug_parens_with_braces_and_square_brackets]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]",
+            "test_name": "test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_hug_parens_with_type_ignore]",
+            "test_name": "test_simple_format[preview_hug_parens_with_type_ignore]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings]",
+            "test_name": "test_simple_format[preview_long_strings]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__duplicate_comments]",
+            "test_name": "test_simple_format[preview_long_strings__duplicate_comments]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__east_asian_width]",
+            "test_name": "test_simple_format[preview_long_strings__east_asian_width]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__edge_case]",
+            "test_name": "test_simple_format[preview_long_strings__edge_case]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__overloaded_operators]",
+            "test_name": "test_simple_format[preview_long_strings__overloaded_operators]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__raw_backslash_continuation]",
+            "test_name": "test_simple_format[preview_long_strings__raw_backslash_continuation]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__regression]",
+            "test_name": "test_simple_format[preview_long_strings__regression]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__small_line_length]",
+            "test_name": "test_simple_format[preview_long_strings__small_line_length]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_raw_string_boundary]",
+            "test_name": "test_simple_format[preview_raw_string_boundary]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_raw_string_merge]",
+            "test_name": "test_simple_format[preview_raw_string_merge]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_raw_string_width]",
+            "test_name": "test_simple_format[preview_raw_string_width]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_remove_multiline_lone_list_item_parens]",
+            "test_name": "test_simple_format[preview_remove_multiline_lone_list_item_parens]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_return_annotation_brackets_string]",
+            "test_name": "test_simple_format[preview_return_annotation_brackets_string]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[preview_type_param_defaults_string_split]",
+            "test_name": "test_simple_format[preview_type_param_defaults_string_split]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_unstable]",
+            "test_name": "test_simple_format[type_ignore_attribute_chain_unstable]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+            "test_name": "test_ipynb_diff_with_no_change_dir",
+            "test_file": "tests/test_no_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single",
+            "test_name": "test_ipynb_diff_with_no_change_single",
+            "test_file": "tests/test_no_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        }
+    ],
+    "selection_status": "partial",
+    "fallback": true,
+    "fallback_reason": "8 tests without trusted footprint included; footprints from snapshot 0aa7ce69, not base revision; changed test files may add tests absent from the snapshot inventory: tests/data/cases/preview_long_strings__regression.py"
+}
