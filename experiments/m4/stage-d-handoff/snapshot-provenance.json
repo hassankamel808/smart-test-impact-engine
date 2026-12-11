@@ -1,0 +1,66 @@
+{
+  "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+  "repository": "psf/black",
+  "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+  "commit_date": "2026-11-16T11:51:39-07:00",
+  "collected_at": "2026-12-11T00:50:22.695316+00:00",
+  "image": "black-ref:0aa7ce6",
+  "image_id": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python_version": "3.12.16",
+    "pytest_version": "9.2.0",
+    "coverage_version": "7.17.3"
+  },
+  "pytest_cov": null,
+  "scope": {
+    "method": "Coverage.py API inside a pytest plugin (no pytest-cov, so neither --cov=black nor --cov=src)",
+    "coverage_source_option": [
+      "src",
+      "action"
+    ],
+    "approved_scope_after_filter": [
+      "src",
+      "action/main.py"
+    ],
+    "equivalent_cli": "closest to --cov=src plus action/main.py; wider than --cov=black (adds src/blackd, src/blib2to3, action/main.py)",
+    "coverage_engine": "ctrace"
+  },
+  "commands": {
+    "host": "bash experiments/m4/run_snapshot.sh OUTPUT_DIR",
+    "collection": [
+      "/usr/local/bin/python",
+      "/m4/collect_snapshot.py",
+      "collection",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--collect-only"
+    ],
+    "coverage": [
+      "/usr/local/bin/python",
+      "/m4/collect_snapshot.py",
+      "coverage",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ]
+  },
+  "environment_variables": {
+    "COVERAGE_CORE": "ctrace",
+    "LANG": "C.UTF-8",
+    "PYTEST_ADDOPTS": null,
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": null,
+    "PYTHONUNBUFFERED": "1",
+    "SETUPTOOLS_SCM_PRETEND_VERSION": "0.0.0+pinned.0aa7ce6"
+  },
+  "optional_dependencies": [
+    "d",
+    "jupyter"
+  ],
+  "inventory_size": 796,
+  "manifest": "experiments/m4/canonical-coverage-snapshot/manifest.json",
+  "environment_manifest": "experiments/m4/canonical-environment-manifest.json"
+}
