@@ -1,0 +1,45 @@
+{
+    "repository": "black",
+    "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+    "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "changed_files": [
+        {
+            "file": "CHANGES.md",
+            "status": "modified"
+        },
+        {
+            "file": "docs/the_black_code_style/current_style.md",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/strings.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/docstring_doctest_custom_option.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/docstring_doctest_malformed.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/docstring_doctest_tabs.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/docstring_doctest_whitespace.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/test_black.py",
+            "status": "modified"
+        }
+    ],
+    "summary": {
+        "modified": 4,
+        "added": 4,
+        "deleted": 0,
+        "renamed": 0
+    }
+}

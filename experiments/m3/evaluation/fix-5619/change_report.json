@@ -1,0 +1,37 @@
+{
+    "repository": "black",
+    "base_commit": "ca3def85254274624c2e3909c9e36f832bb0cd05",
+    "head_commit": "e6928088181fb55872fa9013383a4834002c20bf",
+    "changed_files": [
+        {
+            "file": "CHANGES.md",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/__init__.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/linegen.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/mode.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_walrus_in_subscript_py310.py",
+            "status": "added"
+        },
+        {
+            "file": "tests/data/cases/preview_walrus_in_subscript_py38.py",
+            "status": "added"
+        }
+    ],
+    "summary": {
+        "modified": 4,
+        "added": 2,
+        "deleted": 0,
+        "renamed": 0
+    }
+}

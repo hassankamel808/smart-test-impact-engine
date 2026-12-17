@@ -1,0 +1,710 @@
+{
+    "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+    "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+    "changed_files_count": 3,
+    "changed_files": [
+        "CHANGES.md",
+        "src/black/__init__.py",
+        "tests/test_ipynb.py"
+    ],
+    "total_tests": 796,
+    "selected_tests_count": 99,
+    "selected_tests": [
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "test_name": "test_find_pyproject_toml_no_common_parent",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "test_name": "test_find_user_pyproject_toml_windows",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "test_name": "test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
+            "test_name": "test_docstring_with_custom_doctest_option",
+            "test_file": "tests/test_black.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
+            "test_name": "test_blackd_startup_on_windows_with_many_cpus",
+            "test_file": "tests/test_blackd.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_docs.py::test_feature_lists_are_up_to_date",
+            "test_name": "test_feature_lists_are_up_to_date",
+            "test_file": "tests/test_docs.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_automagic",
+            "test_name": "test_automagic",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_dir",
+            "test_name": "test_cache_isnt_written_if_no_jupyter_deps_dir",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_single",
+            "test_name": "test_cache_isnt_written_if_no_jupyter_deps_single",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic[custom cell magics mode]",
+            "test_name": "test_cell_magic[custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic[default mode]",
+            "test_name": "test_cell_magic[default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_nested",
+            "test_name": "test_cell_magic_nested",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_noop",
+            "test_name": "test_cell_magic_noop",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[Correctly change when cell magic registered]",
+            "test_name": "test_cell_magic_with_custom_python_magic[Correctly change when cell magic registered]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when cell magic not registered]",
+            "test_name": "test_cell_magic_with_custom_python_magic[No change when cell magic not registered]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when other cell magics registered]",
+            "test_name": "test_cell_magic_with_custom_python_magic[No change when other cell magics registered]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[   %%custom_magic \\nx=2]",
+            "test_name": "test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[   %%custom_magic \\nx=2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[# comment\\n%%custom_magic\\nx=2]",
+            "test_name": "test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[# comment\\n%%custom_magic\\nx=2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n  \\n # comment with %%time\\n\\t\\n %%custom_magic # comment \\nx=2]",
+            "test_name": "test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n  \\n # comment with %%time\\n\\t\\n %%custom_magic # comment \\nx=2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n\\n%%custom_magic\\nx=2]",
+            "test_name": "test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n\\n%%custom_magic\\nx=2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\n\\t\\n%%timeit -n4 \\t \\nx=2  \\n\\r\\n-%%timeit -n4\\nx = 2]",
+            "test_name": "test_cell_magic_with_empty_lines[  \\n\\t\\n%%timeit -n4 \\t \\nx=2  \\n\\r\\n-%%timeit -n4\\nx = 2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\t\\n\\n%%capture \\nx=2 \\n%config \\n\\n%env\\n\\t  \\n \\n\\n-%%capture\\nx = 2\\n%config\\n\\n%env]",
+            "test_name": "test_cell_magic_with_empty_lines[  \\t\\n\\n%%capture \\nx=2 \\n%config \\n\\n%env\\n\\t  \\n \\n\\n-%%capture\\nx = 2\\n%config\\n\\n%env]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_empty_lines[\\n\\n\\n%time \\n\\n-%time]",
+            "test_name": "test_cell_magic_with_empty_lines[\\n\\n\\n%time \\n\\n-%time]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_invalid_body",
+            "test_name": "test_cell_magic_with_invalid_body",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_magic",
+            "test_name": "test_cell_magic_with_magic",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_magic_with_magic_noop",
+            "test_name": "test_cell_magic_with_magic_noop",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Apostrophe in shell]",
+            "test_name": "test_cell_that_cant_be_tokenized_noop[Apostrophe in shell]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Backslash in shell]",
+            "test_name": "test_cell_that_cant_be_tokenized_noop[Backslash in shell]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Inconsistent dedent]",
+            "test_name": "test_cell_that_cant_be_tokenized_noop[Inconsistent dedent]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unclosed bracket]",
+            "test_name": "test_cell_that_cant_be_tokenized_noop[Unclosed bracket]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unterminated triple-quoted string]",
+            "test_name": "test_cell_that_cant_be_tokenized_noop[Unterminated triple-quoted string]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Windows path in magic]",
+            "test_name": "test_cell_that_cant_be_tokenized_noop[Windows path in magic]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_empty_cell",
+            "test_name": "test_empty_cell",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_entire_notebook_empty_metadata",
+            "test_name": "test_entire_notebook_empty_metadata",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_entire_notebook_no_trailing_newline",
+            "test_name": "test_entire_notebook_no_trailing_newline",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_entire_notebook_trailing_newline",
+            "test_name": "test_entire_notebook_trailing_newline",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_entire_notebook_without_changes",
+            "test_name": "test_entire_notebook_without_changes",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_format_cell_formats_formatted_cell_once",
+            "test_name": "test_format_cell_formats_formatted_cell_once",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_input_already_contains_transformed_magic",
+            "test_name": "test_input_already_contains_transformed_magic",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_ipynb_diff_with_change",
+            "test_name": "test_ipynb_diff_with_change",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_ipynb_diff_with_no_change",
+            "test_name": "test_ipynb_diff_with_no_change",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_ipynb_flag",
+            "test_name": "test_ipynb_flag",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-False]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-False]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-True]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-True]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-False]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-False]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-True]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-True]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-False]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-False]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-True]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-True]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-False]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-False]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-True]",
+            "test_name": "test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-True]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-custom cell magics mode]",
+            "test_name": "test_magic[Annotated assignment to environment variable-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-default mode]",
+            "test_name": "test_magic[Annotated assignment to environment variable-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Annotated system assignment-custom cell magics mode]",
+            "test_name": "test_magic[Annotated system assignment-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Annotated system assignment-default mode]",
+            "test_name": "test_magic[Annotated system assignment-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-custom cell magics mode]",
+            "test_name": "test_magic[Assignment after non-ASCII characters-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-default mode]",
+            "test_name": "test_magic[Assignment after non-ASCII characters-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Assignment to environment variable-custom cell magics mode]",
+            "test_name": "test_magic[Assignment to environment variable-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Assignment to environment variable-default mode]",
+            "test_name": "test_magic[Assignment to environment variable-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Assignment to magic-custom cell magics mode]",
+            "test_name": "test_magic[Assignment to magic-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Assignment to magic-default mode]",
+            "test_name": "test_magic[Assignment to magic-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Help-custom cell magics mode]",
+            "test_name": "test_magic[Help-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Help-default mode]",
+            "test_name": "test_magic[Help-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Line magic with argument-custom cell magics mode]",
+            "test_name": "test_magic[Line magic with argument-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Line magic with argument-default mode]",
+            "test_name": "test_magic[Line magic with argument-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Line magic without argument-custom cell magics mode]",
+            "test_name": "test_magic[Line magic without argument-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Line magic without argument-default mode]",
+            "test_name": "test_magic[Line magic without argument-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Other help-custom cell magics mode]",
+            "test_name": "test_magic[Other help-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Other help-default mode]",
+            "test_name": "test_magic[Other help-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Other system call-custom cell magics mode]",
+            "test_name": "test_magic[Other system call-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[Other system call-default mode]",
+            "test_name": "test_magic[Other system call-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[System assignment-custom cell magics mode]",
+            "test_name": "test_magic[System assignment-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[System assignment-default mode]",
+            "test_name": "test_magic[System assignment-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[System call-custom cell magics mode]",
+            "test_name": "test_magic[System call-custom cell magics mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic[System call-default mode]",
+            "test_name": "test_magic[System call-default mode]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_magic_noop",
+            "test_name": "test_magic_noop",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_multiline_magic",
+            "test_name": "test_multiline_magic",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_multiline_no_magic",
+            "test_name": "test_multiline_no_magic",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_non_python_magics[%%bash\\n2+2]",
+            "test_name": "test_non_python_magics[%%bash\\n2+2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_non_python_magics[%%html --isolated\\n2+2]",
+            "test_name": "test_non_python_magics[%%html --isolated\\n2+2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_non_python_magics[%%writefile e.txt\\n  meh\\n meh]",
+            "test_name": "test_non_python_magics[%%writefile e.txt\\n  meh\\n meh]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_noop",
+            "test_name": "test_noop",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-parenthesized call]",
+            "test_name": "test_rewritten_ipython_syntax_noop[Auto-parenthesized call]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-quoted call]",
+            "test_name": "test_rewritten_ipython_syntax_noop[Auto-quoted call]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Help after the object]",
+            "test_name": "test_rewritten_ipython_syntax_noop[Help after the object]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[IPython prompts]",
+            "test_name": "test_rewritten_ipython_syntax_noop[IPython prompts]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Python prompts]",
+            "test_name": "test_rewritten_ipython_syntax_noop[Python prompts]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Source after the object]",
+            "test_name": "test_rewritten_ipython_syntax_noop[Source after the object]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Wildcard search]",
+            "test_name": "test_rewritten_ipython_syntax_noop[Wildcard search]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_set_input",
+            "test_name": "test_set_input",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_stdin_crlf_without_trailing_newline",
+            "test_name": "test_stdin_crlf_without_trailing_newline",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_trailing_semicolon[False]",
+            "test_name": "test_trailing_semicolon[False]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_trailing_semicolon[True]",
+            "test_name": "test_trailing_semicolon[True]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_trailing_semicolon_indented",
+            "test_name": "test_trailing_semicolon_indented",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_trailing_semicolon_noop",
+            "test_name": "test_trailing_semicolon_noop",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_trailing_semicolon_with_comment",
+            "test_name": "test_trailing_semicolon_with_comment",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_trailing_semicolon_with_comment_on_next_line",
+            "test_name": "test_trailing_semicolon_with_comment_on_next_line",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_unable_to_replace_magics",
+            "test_name": "test_unable_to_replace_magics",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+            "test_name": "test_ipynb_diff_with_no_change_dir",
+            "test_file": "tests/test_no_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single",
+            "test_name": "test_ipynb_diff_with_no_change_single",
+            "test_file": "tests/test_no_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "NO_TRUSTED_FOOTPRINT"
+        }
+    ],
+    "selection_status": "partial",
+    "fallback": true,
+    "fallback_reason": "8 tests without trusted footprint included; footprints from snapshot 0aa7ce69, not base revision; changed test files may add tests absent from the snapshot inventory: tests/test_ipynb.py"
+}

@@ -1,0 +1,418 @@
+{
+    "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+    "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "arm_id": "C",
+    "selection_strategy": "HYBRID",
+    "fallback_flag": false,
+    "fallback_tier": null,
+    "fallback_reason": null,
+    "analysis_seconds": 6.93812,
+    "analysis_completeness": "partial",
+    "completeness_reason": "M4 selection status is 'partial'.",
+    "m4_tests_count": 33,
+    "static_tests_count": 0,
+    "selected_tests_count": 33,
+    "per_test_reason_code": {
+        "tests.test_black::BlackTestCase::test_docstring_still_splits_on_real_line_breaks": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::BlackTestCase::test_docstring_with_non_newline_line_break": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::BlackTestCase::test_find_pyproject_toml_no_common_parent": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_black::BlackTestCase::test_find_user_pyproject_toml_windows": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_black::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_black::BlackTestCase::test_piping": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::BlackTestCase::test_root_logger_not_used_directly": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_black::test_docstring_with_custom_doctest_option": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_blackd::test_blackd_startup_on_windows_with_many_cpus": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_docs::test_feature_lists_are_up_to_date": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_format::test_simple_format[allow_empty_first_line]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[comments]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[comments_non_breaking_space]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring2]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_doctest_custom_option]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_doctest_malformed]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_doctest_tabs]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_doctest_whitespace]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_newline]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_no_string_normalization]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[docstring_tabs]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[linelength6]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[module_docstring_2]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[module_docstring_after_comment]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[no_blank_line_before_docstring]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_format::test_simple_format[string_prefixes]": [
+            "COVERED_CHANGED_CODE"
+        ],
+        "tests.test_no_ipynb::test_ipynb_diff_with_no_change_dir": [
+            "NO_TRUSTED_FOOTPRINT"
+        ],
+        "tests.test_no_ipynb::test_ipynb_diff_with_no_change_single": [
+            "NO_TRUSTED_FOOTPRINT"
+        ]
+    },
+    "selected_tests": [
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_docstring_still_splits_on_real_line_breaks",
+            "test_name": "test_docstring_still_splits_on_real_line_breaks",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_docstring_with_non_newline_line_break",
+            "test_name": "test_docstring_with_non_newline_line_break",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "test_name": "test_find_pyproject_toml_no_common_parent",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "test_name": "test_find_user_pyproject_toml_windows",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "test_name": "test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_piping",
+            "test_name": "test_piping",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::BlackTestCase::test_root_logger_not_used_directly",
+            "test_name": "test_root_logger_not_used_directly",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
+            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
+            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
+            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
+            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_black::test_docstring_with_custom_doctest_option",
+            "test_name": "test_docstring_with_custom_doctest_option",
+            "test_file": "tests/test_black.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_blackd::test_blackd_startup_on_windows_with_many_cpus",
+            "test_name": "test_blackd_startup_on_windows_with_many_cpus",
+            "test_file": "tests/test_blackd.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_docs::test_feature_lists_are_up_to_date",
+            "test_name": "test_feature_lists_are_up_to_date",
+            "test_file": "tests/test_docs.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[allow_empty_first_line]",
+            "test_name": "test_simple_format[allow_empty_first_line]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[comments]",
+            "test_name": "test_simple_format[comments]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[comments_non_breaking_space]",
+            "test_name": "test_simple_format[comments_non_breaking_space]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring2]",
+            "test_name": "test_simple_format[docstring2]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring]",
+            "test_name": "test_simple_format[docstring]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_doctest_custom_option]",
+            "test_name": "test_simple_format[docstring_doctest_custom_option]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_doctest_malformed]",
+            "test_name": "test_simple_format[docstring_doctest_malformed]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_doctest_tabs]",
+            "test_name": "test_simple_format[docstring_doctest_tabs]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_doctest_whitespace]",
+            "test_name": "test_simple_format[docstring_doctest_whitespace]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_newline]",
+            "test_name": "test_simple_format[docstring_newline]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_no_string_normalization]",
+            "test_name": "test_simple_format[docstring_no_string_normalization]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[docstring_tabs]",
+            "test_name": "test_simple_format[docstring_tabs]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[linelength6]",
+            "test_name": "test_simple_format[linelength6]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[module_docstring_2]",
+            "test_name": "test_simple_format[module_docstring_2]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[module_docstring_after_comment]",
+            "test_name": "test_simple_format[module_docstring_after_comment]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[no_blank_line_before_docstring]",
+            "test_name": "test_simple_format[no_blank_line_before_docstring]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_format::test_simple_format[string_prefixes]",
+            "test_name": "test_simple_format[string_prefixes]",
+            "test_file": "tests/test_format.py",
+            "reason_codes": [
+                "COVERED_CHANGED_CODE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_no_ipynb::test_ipynb_diff_with_no_change_dir",
+            "test_name": "test_ipynb_diff_with_no_change_dir",
+            "test_file": "tests/test_no_ipynb.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests.test_no_ipynb::test_ipynb_diff_with_no_change_single",
+            "test_name": "test_ipynb_diff_with_no_change_single",
+            "test_file": "tests/test_no_ipynb.py",
+            "reason_codes": [
+                "NO_TRUSTED_FOOTPRINT"
+            ],
+            "distance": null
+        }
+    ],
+    "static_analysis_seconds": 6.556145,
+    "hybrid_selection_seconds": 0.381966,
+    "analysis_time_scope": "Static Phases 1-4 + M4 result loading + Hybrid selection and fallback. Excludes M4 coverage collection and test execution."
+}
