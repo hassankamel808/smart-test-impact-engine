@@ -1,44 +1,55 @@
 # Dynamic test selection (function-level coverage)
 
-This is M4's input to the Hybrid. Every file uses `selection_method: "COVERAGE"`; the path-based selector is not included. Regenerate with `python experiments/m4/dynamic_selection.py PATH_TO_BLACK_CLONE`.
+This is M4's input to the Hybrid. Regenerate with `python experiments/m4/dynamic_selection.py PATH_TO_BLACK_CLONE [--revision-data DIR]`, then check the outputs with `python experiments/m4/validate_dynamic_selection.py`.
 
 ## Output
 
-- One file per revision: `experiments/m4/dynamic-selection/<fix_id>.json`. The five files are `fix-5687.json`, `fix-5619.json`, `fix-5666.json`, `fix-5683.json` and `fix-5686.json`. Base and head SHAs are listed in [summary.csv](summary.csv) and [../stage-d-handoff/fix_shas.csv](../stage-d-handoff/fix_shas.csv).
-- Format: the agreed Hybrid format, with no added or renamed keys, written down as [dynamic-selection.schema.json](dynamic-selection.schema.json).
-- `test_id` is the exact pytest node ID, for example `tests/test_black.py::BlackTestCase::test_code_option`. Use it with `pytest` as is. `test_file` is the part before the first `::`, and `test_name` is the last `::` segment.
+Each fix has three files:
+
+| File | Content |
+| --- | --- |
+| `<fix>.json` | The agreed Hybrid format, unchanged field set ([dynamic-selection.schema.json](dynamic-selection.schema.json)). This is the only file M3 reads. |
+| `<fix>.provenance.json` | Snapshot identity, image digest and scope, plus inventory paths, counts and SHA-256 for snapshot, base, head and selection. Also every changed file with its handling, the changed functions, and structured fallback and partial reasons. Lists new tests at head, deleted tests, and the mandatory fallback set. |
+| `<fix>.trace.json` | Per selected test: its reason and all evidence. For `COVERED_CHANGED_CODE` this is the file, function, snapshot span, changed base and head lines, and the covered lines inside the function. |
+
+`test_id` is the exact pytest node ID. `test_file` is the part before the first `::`, and `test_name` is the last `::` segment. To hand one fix to M3's `src/hybrid_selector.py`, run `python experiments/m4/export_for_hybrid.py FIX_ID M3_CHECKOUT`.
 
 ## Method
 
-1. Changed lines in `src/**.py` and `action/main.py` come from `git diff -U0 base head`. Each changed line is mapped to its innermost enclosing function. Removed lines use the base file's AST and added lines use the head file's AST.
-2. Each changed function is found by qualified name (for example `StringParenStripper.do_match`) in the snapshot revision. A test is selected when its recorded per-test lines hit that function's body. Decorator and `def` lines are excluded, because they run at import time.
+Coverage comes from the snapshot at the fix's **parent** when `revision-data/snapshots/<parent>/` exists. Otherwise it comes from the canonical snapshot at `0aa7ce69`, and the result is `partial`. Changes come from `git diff --name-status -M base head`.
+
+| Changed path | Handling |
+| --- | --- |
+| Modified `src/**.py` or `action/main.py` | Changed lines are mapped to their innermost function: removed lines via the base AST, added lines via the head AST. A test is selected when its recorded lines hit that function's body in the snapshot. Decorator and `def` lines aren't part of the body. Changes outside any body, and functions missing from the snapshot, use file-level coverage of the file. |
+| Renamed source file | As modified, with the base and snapshot side read through the old path |
+| Deleted source file | File-level coverage of the deleted file at the snapshot |
+| Added source file, or file absent from the snapshot | Full suite, because there is no coverage history |
+| Changed or added test module `tests/**/test_*.py` | Every test in that module |
+| Changed or added fixture under `tests/data/` | Tests whose pytest parameter equals the fixture's stem. If none: full suite when the head inventory is known, otherwise `partial` |
+| Other files under `tests/` (conftest, helpers) | Full suite |
+| `*.md`, `docs/`, `.github/` | Ignored, and recorded |
+| Anything else (configuration, packaging, non-Python data in `src/`) | Full suite |
+
+When the head inventory is known (`revision-data/inventories/<head>.txt`), tests present at head but not at base are selected, and tests deleted by the fix are recorded and not selected. The 8 tests without a trusted footprint are always included (shared rules in [../mapping.py](../mapping.py)).
 
 ## Reason codes
 
+A test keeps the first reason it receives, in this order. The trace keeps all evidence.
+
 | Code | Meaning |
 | --- | --- |
-| `COVERED_CHANGED_CODE` | The test executed the body of a changed function. |
-| `COVERED_CHANGED_FILE` | A change was outside any function (module or class body), or the function was missing from the snapshot. Any test that executed that file is selected. Used only for `src/black/mode.py` in fix 5619, where the `Feature` enum body changed. |
-| `NO_TRUSTED_FOOTPRINT` | This test is always included because its coverage can't be trusted: subprocess, Windows-only branch, docs or optional-config check. These are the same 8 tests every time. |
+| `COVERED_CHANGED_CODE` | The test executed the body of a changed function |
+| `COVERED_CHANGED_FILE` | File-level coverage of a changed file, with the cause in the trace |
+| `CHANGED_TEST_FILE` | The test is in a test module the fix changed |
+| `CHANGED_TEST_DATA` | The test is parametrised with a fixture the fix changed |
+| `NEW_TEST_AT_HEAD` | The test exists at head but not at base |
+| `NO_TRUSTED_FOOTPRINT` | Always included: its coverage can't be trusted (subprocess, Windows-only branch, docs or optional-config check) |
+| `FULL_SUITE_FALLBACK` | Selected only because a change forced the full suite |
+
+`CHANGED_TEST_FILE`, `CHANGED_TEST_DATA`, `NEW_TEST_AT_HEAD` and `FULL_SUITE_FALLBACK` are new values of the existing `reason` field. M3's `hybrid_selector.py` doesn't validate reason values, but M3 should confirm them ([contracts/m3-m4-hybrid-contract.md](../../../contracts/m3-m4-hybrid-contract.md)).
 
 ## Status
 
-- `fallback` is always `true`, because the 8 `NO_TRUSTED_FOOTPRINT` tests are always added.
-- `fallback_reason` lists every widening and every completeness caveat, separated by `; `.
-- All five revisions are `partial`, because:
-  - Footprints come from the canonical snapshot at `0aa7ce69` (fix 5687's head), not from each base revision. For fixes 5619, 5666, 5683 and 5686 that snapshot is later than the base.
-  - Each fix changes test files. New tests created by those changes at head can't be selected unless they already exist in the snapshot's 796-test inventory.
+`selection_status` is `complete` only when the snapshot is at the base revision, the head inventory is known, and every changed fixture was resolved. Otherwise it is `partial`, and `provenance.partial_reasons` lists the reasons. `fallback` is always `true`, because the mandatory fallback tests are always added. `fallback_reason` summarises every widening and caveat in text, and the provenance file has the same information structured.
 
-A file becomes `complete` once it is regenerated against a coverage snapshot taken at its own base revision.
-
-The table shows how many tests each fix selects, out of 796.
-
-| Fix | Selected | Changed code | Changed file | No footprint |
-| --- | ---: | ---: | ---: | ---: |
-| fix-5687 | 33 | 25 | 0 | 8 |
-| fix-5619 | 552 | 517 | 27 | 8 |
-| fix-5666 | 39 | 31 | 0 | 8 |
-| fix-5683 | 99 | 91 | 0 | 8 |
-| fix-5686 | 285 | 277 | 0 | 8 |
-
-Each fix's upstream regression tests are selected wherever they exist in the snapshot inventory.
+Edge cases are covered by `python -m unittest discover -s dynamic-selection-tests -v` (run from `experiments/m4`), on synthetic Git repositories.

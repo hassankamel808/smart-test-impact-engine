@@ -3880,5 +3880,5 @@
     ],
     "selection_status": "partial",
     "fallback": true,
-    "fallback_reason": "change outside a mapped function, file-level coverage used for: src/black/mode.py; 8 tests without trusted footprint included; footprints from snapshot 0aa7ce69, not base revision; changed test files may add tests absent from the snapshot inventory: tests/data/cases/preview_walrus_in_subscript_py310.py, tests/data/cases/preview_walrus_in_subscript_py38.py"
+    "fallback_reason": "file-level coverage used for: src/black/mode.py (change outside any function body (module, class, decorator or def line)); 8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is ca3def85254274624c2e3909c9e36f832bb0cd05; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
 }

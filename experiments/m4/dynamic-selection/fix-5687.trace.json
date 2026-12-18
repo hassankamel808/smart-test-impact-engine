@@ -1,0 +1,3672 @@
+{
+    "fix_id": "fix-5687",
+    "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+    "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+    "tests": {
+        "tests/test_black.py::BlackTestCase::test_assertFormatEqual_print_full_tree": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_assertFormatEqual_print_tree_diff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_bpo_2142_workaround": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_bpo_33660_workaround": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_broken_symlink": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_carriage_return_edge_cases": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_check_diff_use_together": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_cli_rejects_non_string_pyproject_regex_configs": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_cli_rejects_non_table_black_config": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_cli_unstable": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_changed": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_check": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_check_changed": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_color_diff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_config": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_diff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_fast": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_parent_config": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_safe": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_debug_visitor": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_decode_with_encoding": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_detect_debug_f_strings": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_detect_pos_only_arguments": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_disjoint_line_ranges_leave_repeated_middle_line_unchanged": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_docstring_still_splits_on_real_line_breaks": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_docstring_with_non_newline_line_break": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_empty_ff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_encoding_declaration_moved_without_effect": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_endmarker": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_expression_diff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_expression_diff_with_color": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_expression_ff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_false_positive_symlink_output_issue_3384": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_project_root": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_project_root_no_common_parent": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_pyproject_toml": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                },
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_linux": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                },
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_fmt_off_closed_trailing_blank_lines_are_normalized": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_fmt_off_unclosed_formats_preceding_code_and_preserves_trailing": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_fmt_off_unclosed_trailing_blank_lines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_for_handled_unexpected_eof_error": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_force_excluded_stdin_is_echoed_unchanged": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_format_file_contents": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_format_file_in_place_diff_without_stdout_buffer": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_format_stdin_to_stdout_without_buffer": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_get_features_used": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_get_features_used_decorator": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_get_features_used_for_future_flags": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_get_future_imports": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_github_output_in_cli": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_ignored_encoding_declaration_stays_ignored": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_ignored_encoding_declaration_stays_ignored_in_file": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_infer_target_version": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_invalid_black_num_workers": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_invalid_cli_regex": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_invalid_config_return_code": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_is_filesystem_root": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_is_filesystem_root_error_handling": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_lib2to3_parse": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_after_leading_blank_lines_target_the_right_lines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_at_start_of_file_stay_inside_joined_statement": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_blank_lines_after_imports": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_do_not_format_later_identical_lines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_fmt_off_prefix_comment_indentation_is_stable": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_in_pyproject_toml": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_preserves_unselected_prefix_trailing_whitespace": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_remove_selected_trailing_blank_lines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_removed_at_start_of_file_stay_unformatted": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_with_code_option": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_with_ipynb": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_with_multiple_sources": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_with_source": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_line_ranges_with_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_lines_with_leading_tabs_expanded": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_multi_file_force_py36": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_multi_file_force_pyi": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_newline_comment_interaction": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_newline_type_detection": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_no_common_parent_warns_and_formats": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_no_src_fails": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_normalize_line_endings": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                },
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_one_empty_line": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_one_empty_line_ff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml_project_metadata": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_pep_572_version_detection": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_pep_695_version_detection": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_pep_696_version_detection": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_pipe_force_py36": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_pipe_force_pyi": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_piping": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_piping_diff": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_piping_diff_with_color": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_piping_diff_with_color_respects_no_color": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_preserves_line_endings": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin_when_echoing_the_source": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_python315": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_python315_version_detection": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_python37": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_read_pyproject_toml": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_read_pyproject_toml_from_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_read_pyproject_toml_rejects_non_string_regex_configs": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_code_without_stdout_buffer": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_and_existing_path": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_empty": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_filename": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_filename_ipynb": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_filename_pyi": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_report_normal": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_report_quiet": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_report_respects_no_color": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_report_verbose": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_report_write_github_outputs": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_required_version_does_not_match_on_minor_version": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_required_version_does_not_match_version": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_required_version_matches_partial_version": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_required_version_matches_version": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_root_logger_not_used_directly": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_single_file_force_py36": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_single_file_force_pyi": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_skip_magic_trailing_comma": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_skip_source_first_line": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_skip_source_first_line_via_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_skip_source_first_line_when_mixing_newlines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_skip_source_first_line_with_crlf_newlines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_spellcheck_pyproject_toml": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_src_and_code_fails": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_string_quotes": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_tab_comment_indentation": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_warn_on_reformatting_root": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_assert_equivalent_basic": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_assert_equivalent_del": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_assert_equivalent_fstring": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_assert_equivalent_strings": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_equivalency_ast_parse_failure_includes_error": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_mixed_target_versions_with_runtime_no_warning": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_target_version_at_runtime_no_warning": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_target_version_exceeds_runtime_clear_error_message": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_target_version_exceeds_runtime_no_warning_with_fast": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestASTSafety::test_target_version_exceeds_runtime_warning": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_broken_file": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_dir_creation_error_disables_cache": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_dir_option[False]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_dir_option[True]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_dir_option_does_not_write_grammar_cache_to_env": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_dir_option_with_no_cache_does_not_create_directory": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_empty_file": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_file_length": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_file_path_ignores_python_cell_magic_separators": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_key": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_multiple_files": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_multiple_files_when_writeback_diff[no-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_multiple_files_when_writeback_diff[with-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_single_file_already_cached": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_unreadable_file_is_a_miss": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_used_when_writeback_diff_already_cached[no-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_used_when_writeback_diff_already_cached[with-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_written_when_writeback_diff_and_unmodified[no-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_cache_written_when_writeback_diff_and_unmodified[with-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_failed_formatting_does_not_get_cached": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_filter_cached": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_filter_cached_hash": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_get_cache_dir": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[check-process-pool]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[check-thread-pool]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[diff-process-pool]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[diff-thread-pool]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[format-process-pool]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[format-thread-pool]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_flag_prevents_writes": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_when_line_ranges[check]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_when_line_ranges[format]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_when_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_when_writeback_diff[no-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_when_writeback_diff[with-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_with_multiple_files": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_output_locking_when_writeback_diff[no-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_output_locking_when_writeback_diff[with-color]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_read_cache_line_lengths": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_read_cache_no_cachefile": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_relative_cache_dir_from_config_is_relative_to_config": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_write_cache_creates_directory_if_needed": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_write_cache_read_cache": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_write_cache_write_fail": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestDeFactoAPI::test_format_file_contents": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestDeFactoAPI::test_format_str": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestDeFactoAPI::test_subscript_chain_long_line_performance": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_empty_include": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_exclude_absolute_path": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_exclude_for_issue_1572": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_extend_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_force_exclude_with_parent_dir_path": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_parent_dir_path_through_symlink": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_symlink_and_force_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_extend_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_force_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_force_exclude_and_symlink": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_symlink_outside_root": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_reinclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_reinclude_root": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_that_ignores_directory": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_that_ignores_subfolders": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_used_as_default": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_used_on_multiple_sources": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_gitignore_with_utf8_bom": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_include_absolute_path": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_include_exclude": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_invalid_gitignore": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_invalid_nested_gitignore": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_nested_gitignore": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_nested_gitignore_directly_in_source_directory": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::TestFileCollection::test_symlinks": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        83
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        83
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_with_custom_doctest_option": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                },
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "subprocess coverage missing"
+                }
+            ]
+        },
+        "tests/test_black.py::test_fmt_off_reindent_reports_black_not_the_user": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_form_feed_on_first_line_is_retained": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_invalid_input_error_includes_path_location": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_black.py::test_invalid_input_error_line_number_with_leading_blank_lines": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_black.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows subprocess branch"
+                }
+            ]
+        },
+        "tests/test_docs.py::test_feature_lists_are_up_to_date": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "documentation check"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[allow_empty_first_line]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[comments]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[comments_non_breaking_space]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_doctest_custom_option]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_DATA",
+                    "fixture": "tests/data/cases/docstring_doctest_custom_option.py",
+                    "change": "A"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_doctest_malformed]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_DATA",
+                    "fixture": "tests/data/cases/docstring_doctest_malformed.py",
+                    "change": "A"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_doctest_tabs]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        83
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_DATA",
+                    "fixture": "tests/data/cases/docstring_doctest_tabs.py",
+                    "change": "A"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_doctest_whitespace]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_DATA",
+                    "fixture": "tests/data/cases/docstring_doctest_whitespace.py",
+                    "change": "A"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_newline]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_no_string_normalization]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[docstring_tabs]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[linelength6]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[module_docstring_2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[module_docstring_after_comment]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[no_blank_line_before_docstring]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        103,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[string_prefixes]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/strings.py",
+                    "function": "fix_multiline_docstring",
+                    "snapshot_span": [
+                        76,
+                        104
+                    ],
+                    "changed_base_lines": [
+                        85,
+                        89
+                    ],
+                    "changed_head_lines": [
+                        77,
+                        78,
+                        79,
+                        80,
+                        81,
+                        82,
+                        83,
+                        85,
+                        93,
+                        97,
+                        98,
+                        99
+                    ],
+                    "covered_lines_in_function": [
+                        76,
+                        79,
+                        80,
+                        84,
+                        87,
+                        88,
+                        89,
+                        90,
+                        91,
+                        93,
+                        94,
+                        95,
+                        96,
+                        97,
+                        98,
+                        99,
+                        100,
+                        101,
+                        104
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "optional configuration path"
+                }
+            ]
+        },
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "optional configuration path"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,2209 @@
+{
+    "fix_id": "fix-5666",
+    "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+    "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+    "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+    "tests": {
+        "tests/test_black.py::BlackTestCase::test_code_option": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_changed": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_check": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_check_changed": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_color_diff": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_diff": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_fast": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_code_option_safe": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_string_quotes": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::TestCaching::test_no_cache_when_stdin": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_with_custom_doctest_option": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "subprocess coverage missing"
+                }
+            ]
+        },
+        "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows subprocess branch"
+                }
+            ]
+        },
+        "tests/test_docs.py::test_feature_lists_are_up_to_date": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "documentation check"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_cantfit_string]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_comments7]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        986,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1028,
+                        1032,
+                        1033,
+                        1034,
+                        1035,
+                        1036,
+                        1041,
+                        1042,
+                        1044,
+                        1046,
+                        1060,
+                        1061,
+                        1062,
+                        1065,
+                        1066,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_fstring]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        963,
+                        964,
+                        965,
+                        967,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_type_ignore]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        967,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        986,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1002,
+                        1003,
+                        1004,
+                        1005,
+                        1006,
+                        1007,
+                        1008,
+                        1009,
+                        1010,
+                        1011,
+                        1012,
+                        1017,
+                        1018,
+                        1026,
+                        1027,
+                        1028,
+                        1032,
+                        1033,
+                        1034,
+                        1035,
+                        1036,
+                        1041,
+                        1042,
+                        1044,
+                        1046,
+                        1055,
+                        1058,
+                        1060,
+                        1061,
+                        1062,
+                        1065,
+                        1066,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__duplicate_comments]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1028,
+                        1032,
+                        1033,
+                        1034,
+                        1035,
+                        1036,
+                        1041,
+                        1060,
+                        1061,
+                        1062,
+                        1065,
+                        1066,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__east_asian_width]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1028,
+                        1032,
+                        1033,
+                        1034,
+                        1035,
+                        1036,
+                        1041,
+                        1042,
+                        1044,
+                        1046,
+                        1060,
+                        1061,
+                        1062,
+                        1065,
+                        1066,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__edge_case]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        986,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__overloaded_operators]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        967,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        986,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1028,
+                        1032,
+                        1033,
+                        1034,
+                        1035,
+                        1036,
+                        1038,
+                        1041,
+                        1042,
+                        1044,
+                        1046,
+                        1060,
+                        1061,
+                        1062,
+                        1065,
+                        1066,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__raw_backslash_continuation]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__regression]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        967,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        986,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1002,
+                        1003,
+                        1004,
+                        1005,
+                        1006,
+                        1007,
+                        1008,
+                        1009,
+                        1010,
+                        1011,
+                        1012,
+                        1017,
+                        1018,
+                        1022,
+                        1026,
+                        1027,
+                        1028,
+                        1032,
+                        1033,
+                        1034,
+                        1035,
+                        1036,
+                        1041,
+                        1042,
+                        1044,
+                        1046,
+                        1048,
+                        1049,
+                        1051,
+                        1052,
+                        1055,
+                        1058,
+                        1060,
+                        1061,
+                        1062,
+                        1065,
+                        1066,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_DATA",
+                    "fixture": "tests/data/cases/preview_long_strings__regression.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_long_strings__small_line_length]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_raw_string_boundary]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_raw_string_merge]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_raw_string_width]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_remove_multiline_lone_list_item_parens]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        981,
+                        982,
+                        983,
+                        984,
+                        988,
+                        991,
+                        992,
+                        997,
+                        999,
+                        1000,
+                        1026,
+                        1027,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_return_annotation_brackets_string]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        973,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[preview_type_param_defaults_string_split]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_unstable]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/trans.py",
+                    "function": "StringParenStripper.do_match",
+                    "snapshot_span": [
+                        944,
+                        1067
+                    ],
+                    "changed_base_lines": [
+                        1040,
+                        1041,
+                        1042,
+                        1043,
+                        1044,
+                        1048
+                    ],
+                    "changed_head_lines": [
+                        1043,
+                        1044,
+                        1045,
+                        1046,
+                        1047,
+                        1048,
+                        1049,
+                        1050,
+                        1051,
+                        1052,
+                        1053,
+                        1054,
+                        1057
+                    ],
+                    "covered_lines_in_function": [
+                        944,
+                        946,
+                        948,
+                        950,
+                        951,
+                        952,
+                        953,
+                        954,
+                        955,
+                        958,
+                        959,
+                        963,
+                        964,
+                        965,
+                        971,
+                        972,
+                        975,
+                        1065,
+                        1067
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                }
+            ]
+        },
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "optional configuration path"
+                }
+            ]
+        },
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "optional configuration path"
+                }
+            ]
+        }
+    }
+}

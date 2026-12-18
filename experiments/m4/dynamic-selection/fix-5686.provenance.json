@@ -1,0 +1,129 @@
+{
+    "generator": "m4-dynamic-selection/2",
+    "fix_id": "fix-5686",
+    "base_commit": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+    "head_commit": "0b5c7a41467e4090a366afc4c2bae701e6ede31e",
+    "selection_status": "partial",
+    "snapshot": {
+        "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+        "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+        "relation_to_base": "later than base (future data)",
+        "docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+        "production_scope": [
+            "src",
+            "action/main.py"
+        ],
+        "manifest": "experiments/m4/canonical-coverage-snapshot",
+        "inventory": {
+            "path": "experiments/m4/canonical-coverage-snapshot",
+            "count": 796,
+            "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+        }
+    },
+    "base_inventory": null,
+    "head_inventory": null,
+    "selection_inventory": {
+        "path": "experiments/m4/canonical-coverage-snapshot",
+        "count": 796,
+        "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+    },
+    "changes": [
+        {
+            "status": "M",
+            "old_path": "CHANGES.md",
+            "new_path": "CHANGES.md",
+            "category": "ignored",
+            "handling": "ignored: documentation or CI metadata"
+        },
+        {
+            "status": "M",
+            "old_path": "src/black/lines.py",
+            "new_path": "src/black/lines.py",
+            "category": "production",
+            "handling": "function-level"
+        },
+        {
+            "status": "A",
+            "old_path": null,
+            "new_path": "tests/data/cases/type_ignore_parenthesized_expression.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'type_ignore_parenthesized_expression'"
+        }
+    ],
+    "changed_functions": [
+        {
+            "file": "src/black/lines.py",
+            "function": "can_omit_invisible_parens",
+            "snapshot_span": [
+                1653,
+                1845
+            ],
+            "base_lines": [],
+            "head_lines": [
+                1657,
+                1658,
+                1659,
+                1660,
+                1661,
+                1662,
+                1663,
+                1664,
+                1665,
+                1666
+            ]
+        }
+    ],
+    "file_level_fallback": [],
+    "full_suite_fallback": [],
+    "mandatory_fallback": [
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
+            "reason": "subprocess coverage missing"
+        },
+        {
+            "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
+            "reason": "Windows subprocess branch"
+        },
+        {
+            "test_id": "tests/test_docs.py::test_feature_lists_are_up_to_date",
+            "reason": "documentation check"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+            "reason": "optional configuration path"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single",
+            "reason": "optional configuration path"
+        }
+    ],
+    "partial_reasons": [
+        {
+            "code": "SNAPSHOT_NOT_AT_BASE",
+            "detail": "footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 57482969ff77a50188f7e29030bf5da37bcb6c5a"
+        },
+        {
+            "code": "HEAD_INVENTORY_UNAVAILABLE",
+            "detail": "tests added or removed by the fix cannot be listed"
+        }
+    ],
+    "new_tests_at_head": [],
+    "deleted_tests": [],
+    "not_selectable_at_head": [],
+    "counts_by_reason": {
+        "COVERED_CHANGED_CODE": 277,
+        "NO_TRUSTED_FOOTPRINT": 8
+    }
+}

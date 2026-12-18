@@ -2008,5 +2008,5 @@
     ],
     "selection_status": "partial",
     "fallback": true,
-    "fallback_reason": "8 tests without trusted footprint included; footprints from snapshot 0aa7ce69, not base revision; changed test files may add tests absent from the snapshot inventory: tests/data/cases/type_ignore_parenthesized_expression.py"
+    "fallback_reason": "8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 57482969ff77a50188f7e29030bf5da37bcb6c5a; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
 }

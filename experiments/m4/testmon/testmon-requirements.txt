@@ -1,0 +1,2 @@
+# SHA-256 of pytest_testmon-2.4.2-py3-none-any.whl, matching the PyPI published value.
+pytest-testmon==2.4.2 --hash=sha256:db98c302341f6b52c87a6c23c1c0611ec2f635f93d7cf681929cde6df86f49e3

@@ -1,0 +1,22 @@
+# Revision image: the exact pinned M2 image (same base digest, same hash-locked dependencies),
+# with Black's source in /app replaced by another revision. Built by run_revisions.sh.
+#
+# Every revision image uses the same constant SETUPTOOLS_SCM_PRETEND_VERSION. testmon treats any
+# change in installed package versions as a new environment and reruns everything, so the parent
+# and head images of a pair must report the same Black version. The commit is recorded in the
+# image label and in each snapshot manifest instead.
+ARG BASE_IMAGE=black-ref:0aa7ce6
+FROM ${BASE_IMAGE}
+ARG REVISION
+LABEL org.smart-test-impact.black-revision="${REVISION}" \
+      org.smart-test-impact.base-image="black-ref:0aa7ce6"
+USER root
+ENV SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+m4.revision
+RUN rm -rf /app && mkdir /app
+COPY source/ /app/
+WORKDIR /app
+# No "||" fallback: a failed install must fail the build.
+RUN pip install --no-deps --no-build-isolation -e . \
+ && chown -R runner:runner /app
+USER runner
+CMD ["pytest", "--version"]

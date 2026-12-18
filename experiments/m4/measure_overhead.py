@@ -1,12 +1,12 @@
 """Measure repeated suite and mode.py diagnostic selection costs in M2's image."""
 
 import argparse
-import csv
 import json
 import subprocess
 import time
 from pathlib import Path
 
+from mapping import fallback_set, footprints, mapping_rows
 from snapshot_store import get_snapshot, save_snapshot
 from validate_snapshot import compatibility_profile, read_json, snapshot_id, validate_snapshot
 
@@ -48,26 +48,11 @@ def run_suite(output, digest, selected_file=None):
 
 
 def select(snapshot_path, manifest):
-    inventory_path = snapshot_path / manifest["artifacts"]["test_inventory"]["path"]
-    inventory = set(inventory_path.read_text(encoding="utf-8").splitlines())
-    matrix_path = snapshot_path / manifest["artifacts"]["coverage_matrix"]["path"]
-    with matrix_path.open(newline="", encoding="utf-8") as stream:
-        matrix = csv.DictReader(stream)
-        if CHANGED not in matrix.fieldnames:
-            return sorted(inventory)
-        selected, seen = set(), set()
-        for row in matrix:
-            node = row.pop("test_id")
-            if node in seen or node not in inventory or set(row.values()) - {"0", "1"}:
-                raise ValueError(f"Invalid coverage matrix row: {node}")
-            seen.add(node)
-            if row[CHANGED] == "1" or "1" not in row.values():
-                selected.add(node)
-        if seen != inventory:
-            raise ValueError("Coverage matrix does not cover the inventory")
-    # Retain known unreliable cases even if an incidental line was observed.
-    from audit_docker_exports import GAP_REASONS
-    selected.update(inventory & set(GAP_REASONS))
+    """File-level coverage selection for CHANGED, plus the shared mandatory fallback (mapping.py)."""
+    rows = mapping_rows(snapshot_path, manifest)
+    inventory = {row["test_id"] for row in rows}
+    selected = {node for node, paths in footprints(rows).items() if CHANGED in paths}
+    selected |= set(fallback_set(rows))
     return sorted(selected or inventory)
 
 

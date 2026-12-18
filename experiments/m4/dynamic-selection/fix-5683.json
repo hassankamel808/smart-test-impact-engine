@@ -8,7 +8,7 @@
         "tests/test_ipynb.py"
     ],
     "total_tests": 796,
-    "selected_tests_count": 99,
+    "selected_tests_count": 111,
     "selected_tests": [
         {
             "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
@@ -235,11 +235,60 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
+            "test_id": "tests/test_ipynb.py::test_create_token_uses_requested_length[17]",
+            "test_name": "test_create_token_uses_requested_length[17]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_create_token_uses_requested_length[1]",
+            "test_name": "test_create_token_uses_requested_length[1]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_create_token_uses_requested_length[2]",
+            "test_name": "test_create_token_uses_requested_length[2]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_create_token_uses_requested_length[3]",
+            "test_name": "test_create_token_uses_requested_length[3]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_create_token_uses_requested_length[4]",
+            "test_name": "test_create_token_uses_requested_length[4]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_create_token_uses_requested_length[5]",
+            "test_name": "test_create_token_uses_requested_length[5]",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
             "test_id": "tests/test_ipynb.py::test_empty_cell",
             "test_name": "test_empty_cell",
             "test_file": "tests/test_ipynb.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_empty_string",
+            "test_name": "test_empty_string",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_ipynb.py::test_entire_notebook_empty_metadata",
@@ -282,6 +331,13 @@
             "test_file": "tests/test_ipynb.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_ipynb_and_pyi_flags",
+            "test_name": "test_ipynb_and_pyi_flags",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_ipynb.py::test_ipynb_diff_with_change",
@@ -571,6 +627,13 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
+            "test_id": "tests/test_ipynb.py::test_non_python_notebook",
+            "test_name": "test_non_python_notebook",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
             "test_id": "tests/test_ipynb.py::test_noop",
             "test_name": "test_noop",
             "test_file": "tests/test_ipynb.py",
@@ -690,6 +753,27 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
+            "test_id": "tests/test_ipynb.py::test_unmask_cell_raises_when_magic_is_no_longer_recognised",
+            "test_name": "test_unmask_cell_raises_when_magic_is_no_longer_recognised",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_unmask_cell_raises_when_token_is_not_unique",
+            "test_name": "test_unmask_cell_raises_when_token_is_not_unique",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
+            "test_id": "tests/test_ipynb.py::test_unparseable_notebook",
+            "test_name": "test_unparseable_notebook",
+            "test_file": "tests/test_ipynb.py",
+            "selection_method": "COVERAGE",
+            "reason": "CHANGED_TEST_FILE"
+        },
+        {
             "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
             "test_name": "test_ipynb_diff_with_no_change_dir",
             "test_file": "tests/test_no_ipynb.py",
@@ -706,5 +790,5 @@
     ],
     "selection_status": "partial",
     "fallback": true,
-    "fallback_reason": "8 tests without trusted footprint included; footprints from snapshot 0aa7ce69, not base revision; changed test files may add tests absent from the snapshot inventory: tests/test_ipynb.py"
+    "fallback_reason": "8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 4724f13b7c6e246fc015d809f14b3de605819496; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
 }

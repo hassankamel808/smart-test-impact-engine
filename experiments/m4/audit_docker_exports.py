@@ -160,7 +160,10 @@ def main():
                   else "mapped in expanded pilot only")
         rows.append((commit, image, "full (M2 pinned inventory)", node, *outcomes, *durations,
                      len(set(outcomes)) == 1, status, ";".join(sorted(narrow[node])),
-                     ";".join(sorted(expanded[node])), reason, "", ""))
+                     ";".join(sorted(expanded[node])), reason,
+                     # Single-revision inventory (0aa7ce69). Labels belong to (revision, test) pairs and
+                     # come from M5's long table, keyed by revision_id + test_id, once approved.
+                     "not_labelled", "none yet; see M5 m5_labels_pilot.csv (revision_id + test_id)"))
     write_csv("shared-data-inventory.csv",
               ("revision_sha", "image_id", "test_phase", "test_id",
                "outcome_v3_1", "outcome_v3_2", "outcome_v3_3",

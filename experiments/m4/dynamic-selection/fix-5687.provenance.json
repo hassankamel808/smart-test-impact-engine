@@ -1,0 +1,170 @@
+{
+    "generator": "m4-dynamic-selection/2",
+    "fix_id": "fix-5687",
+    "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+    "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "selection_status": "partial",
+    "snapshot": {
+        "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+        "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+        "relation_to_base": "later than base (future data)",
+        "docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+        "production_scope": [
+            "src",
+            "action/main.py"
+        ],
+        "manifest": "experiments/m4/canonical-coverage-snapshot",
+        "inventory": {
+            "path": "experiments/m4/canonical-coverage-snapshot",
+            "count": 796,
+            "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+        }
+    },
+    "base_inventory": null,
+    "head_inventory": null,
+    "selection_inventory": {
+        "path": "experiments/m4/canonical-coverage-snapshot",
+        "count": 796,
+        "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+    },
+    "changes": [
+        {
+            "status": "M",
+            "old_path": "CHANGES.md",
+            "new_path": "CHANGES.md",
+            "category": "ignored",
+            "handling": "ignored: documentation or CI metadata"
+        },
+        {
+            "status": "M",
+            "old_path": "docs/the_black_code_style/current_style.md",
+            "new_path": "docs/the_black_code_style/current_style.md",
+            "category": "ignored",
+            "handling": "ignored: documentation or CI metadata"
+        },
+        {
+            "status": "M",
+            "old_path": "src/black/strings.py",
+            "new_path": "src/black/strings.py",
+            "category": "production",
+            "handling": "function-level"
+        },
+        {
+            "status": "A",
+            "old_path": null,
+            "new_path": "tests/data/cases/docstring_doctest_custom_option.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'docstring_doctest_custom_option'"
+        },
+        {
+            "status": "A",
+            "old_path": null,
+            "new_path": "tests/data/cases/docstring_doctest_malformed.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'docstring_doctest_malformed'"
+        },
+        {
+            "status": "A",
+            "old_path": null,
+            "new_path": "tests/data/cases/docstring_doctest_tabs.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'docstring_doctest_tabs'"
+        },
+        {
+            "status": "A",
+            "old_path": null,
+            "new_path": "tests/data/cases/docstring_doctest_whitespace.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'docstring_doctest_whitespace'"
+        },
+        {
+            "status": "M",
+            "old_path": "tests/test_black.py",
+            "new_path": "tests/test_black.py",
+            "category": "test-module",
+            "handling": "all tests in the changed module"
+        }
+    ],
+    "changed_functions": [
+        {
+            "file": "src/black/strings.py",
+            "function": "fix_multiline_docstring",
+            "snapshot_span": [
+                76,
+                104
+            ],
+            "base_lines": [
+                85,
+                89
+            ],
+            "head_lines": [
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                85,
+                93,
+                97,
+                98,
+                99
+            ]
+        }
+    ],
+    "file_level_fallback": [],
+    "full_suite_fallback": [],
+    "mandatory_fallback": [
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
+            "reason": "subprocess coverage missing"
+        },
+        {
+            "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
+            "reason": "Windows subprocess branch"
+        },
+        {
+            "test_id": "tests/test_docs.py::test_feature_lists_are_up_to_date",
+            "reason": "documentation check"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+            "reason": "optional configuration path"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single",
+            "reason": "optional configuration path"
+        }
+    ],
+    "partial_reasons": [
+        {
+            "code": "SNAPSHOT_NOT_AT_BASE",
+            "detail": "footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
+        },
+        {
+            "code": "HEAD_INVENTORY_UNAVAILABLE",
+            "detail": "tests added or removed by the fix cannot be listed"
+        }
+    ],
+    "new_tests_at_head": [],
+    "deleted_tests": [],
+    "not_selectable_at_head": [],
+    "counts_by_reason": {
+        "CHANGED_TEST_FILE": 224,
+        "COVERED_CHANGED_CODE": 25,
+        "NO_TRUSTED_FOOTPRINT": 4
+    }
+}

@@ -1,0 +1,4238 @@
+{
+    "fix_id": "fix-5683",
+    "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+    "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+    "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+    "tests": {
+        "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows branch"
+                }
+            ]
+        },
+        "tests/test_black.py::test_docstring_with_custom_doctest_option": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "subprocess coverage missing"
+                }
+            ]
+        },
+        "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "Windows subprocess branch"
+                }
+            ]
+        },
+        "tests/test_docs.py::test_feature_lists_are_up_to_date": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "documentation check"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_automagic": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_dir": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1315,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_single": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1315,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic[custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic[default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_nested": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_noop": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[Correctly change when cell magic registered]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when cell magic not registered]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when other cell magics registered]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[   %%custom_magic \\nx=2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[# comment\\n%%custom_magic\\nx=2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n  \\n # comment with %%time\\n\\t\\n %%custom_magic # comment \\nx=2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n\\n%%custom_magic\\nx=2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\n\\t\\n%%timeit -n4 \\t \\nx=2  \\n\\r\\n-%%timeit -n4\\nx = 2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\t\\n\\n%%capture \\nx=2 \\n%config \\n\\n%env\\n\\t  \\n \\n\\n-%%capture\\nx = 2\\n%config\\n\\n%env]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_empty_lines[\\n\\n\\n%time \\n\\n-%time]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_invalid_body": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_magic": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_magic_with_magic_noop": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Apostrophe in shell]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1303,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Backslash in shell]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1303,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Inconsistent dedent]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1303,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unclosed bracket]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1303,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unterminated triple-quoted string]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1303,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Windows path in magic]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1303,
+                        1306,
+                        1307
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_create_token_uses_requested_length[17]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_create_token_uses_requested_length[1]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_create_token_uses_requested_length[2]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_create_token_uses_requested_length[3]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_create_token_uses_requested_length[4]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_create_token_uses_requested_length[5]": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_empty_cell": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_empty_string": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_entire_notebook_empty_metadata": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_entire_notebook_no_trailing_newline": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_entire_notebook_trailing_newline": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_entire_notebook_without_changes": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_format_cell_formats_formatted_cell_once": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1315,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_input_already_contains_transformed_magic": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_ipynb_and_pyi_flags": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_ipynb_diff_with_change": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1315,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_ipynb_diff_with_no_change": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_ipynb_flag": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1315,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1315,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1315,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1315,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1315,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Annotated system assignment-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Annotated system assignment-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Assignment to environment variable-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Assignment to environment variable-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Assignment to magic-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Assignment to magic-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Help-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Help-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Line magic with argument-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Line magic with argument-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Line magic without argument-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Line magic without argument-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Other help-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Other help-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Other system call-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[Other system call-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[System assignment-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[System assignment-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[System call-custom cell magics mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic[System call-default mode]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_magic_noop": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_multiline_magic": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_multiline_no_magic": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_non_python_magics[%%bash\\n2+2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_non_python_magics[%%html --isolated\\n2+2]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_non_python_magics[%%writefile e.txt\\n  meh\\n meh]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_non_python_notebook": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_noop": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-parenthesized call]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-quoted call]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Help after the object]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[IPython prompts]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Python prompts]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Source after the object]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Wildcard search]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_set_input": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_stdin_crlf_without_trailing_newline": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_trailing_semicolon[False]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1315,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_trailing_semicolon[True]": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_trailing_semicolon_indented": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_trailing_semicolon_noop": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_trailing_semicolon_with_comment": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1327
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_trailing_semicolon_with_comment_on_next_line": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1310,
+                        1311,
+                        1312,
+                        1314,
+                        1316,
+                        1317,
+                        1318,
+                        1319,
+                        1324,
+                        1325,
+                        1326
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_unable_to_replace_magics": {
+            "reason": "COVERED_CHANGED_CODE",
+            "evidence": [
+                {
+                    "reason": "COVERED_CHANGED_CODE",
+                    "file": "src/black/__init__.py",
+                    "function": "format_cell",
+                    "snapshot_span": [
+                        1285,
+                        1327
+                    ],
+                    "changed_base_lines": [
+                        1309
+                    ],
+                    "changed_head_lines": [
+                        1308,
+                        1309,
+                        1310,
+                        1311,
+                        1313,
+                        1314
+                    ],
+                    "covered_lines_in_function": [
+                        1300,
+                        1301,
+                        1302,
+                        1303,
+                        1305,
+                        1306
+                    ],
+                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                },
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_unmask_cell_raises_when_magic_is_no_longer_recognised": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_unmask_cell_raises_when_token_is_not_unique": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_ipynb.py::test_unparseable_notebook": {
+            "reason": "CHANGED_TEST_FILE",
+            "evidence": [
+                {
+                    "reason": "CHANGED_TEST_FILE",
+                    "test_file": "tests/test_ipynb.py",
+                    "change": "M"
+                }
+            ]
+        },
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "optional configuration path"
+                }
+            ]
+        },
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single": {
+            "reason": "NO_TRUSTED_FOOTPRINT",
+            "evidence": [
+                {
+                    "reason": "NO_TRUSTED_FOOTPRINT",
+                    "fallback_reason": "optional configuration path"
+                }
+            ]
+        }
+    }
+}

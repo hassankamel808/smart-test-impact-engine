@@ -61,6 +61,7 @@
     "jupyter"
   ],
   "inventory_size": 796,
+  "revision_snapshots": "per-fix parent snapshots, when present, are listed in selection-summary.csv and experiments/m4/revision-data/images.csv",
   "manifest": "experiments/m4/canonical-coverage-snapshot/manifest.json",
   "environment_manifest": "experiments/m4/canonical-environment-manifest.json"
 }

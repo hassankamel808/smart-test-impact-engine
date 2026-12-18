@@ -118,7 +118,9 @@ def collect(repository, commit, image, digest):
     with (OUT / "dependency-freeze.txt").open("w", encoding="utf-8") as lock:
         subprocess.run([sys.executable, "-m", "pip", "freeze", "--all"], stdout=lock, check=True)
     seconds = {}
-    expected = test_ids(Path("/m4/canonical-collected-tests.txt"))
+    # Canonical runs reconcile against the 796-node M2 inventory. Revision runs pass their own
+    # collect-only inventory (M4_EXPECTED_INVENTORY), produced by the same image beforehand.
+    expected = test_ids(Path(os.environ.get("M4_EXPECTED_INVENTORY", "/m4/canonical-collected-tests.txt")))
     for stage, command in commands.items():
         begin = time.perf_counter()
         with (OUT / f"{stage}.log").open("w", encoding="utf-8") as log:
@@ -126,7 +128,7 @@ def collect(repository, commit, image, digest):
         seconds[stage] = time.perf_counter() - begin
         ids = "collection-only-ids.txt" if stage == "collection" else "collected-test-ids.txt"
         if test_ids(OUT / ids) != expected:
-            raise ValueError(f"{stage} IDs differ from the 796-node M2 inventory")
+            raise ValueError(f"{stage} IDs differ from the expected inventory")
 
     outcomes = json.loads((OUT / "test-results.json").read_text())
     if outcomes["exit_status"] or set(outcomes["tests"]) != expected:
@@ -155,7 +157,7 @@ def collect(repository, commit, image, digest):
             "docker": {"image": image, "digest": digest},
         },
         "configuration": {
-            "test_phase": "full (M2 pinned inventory)", "optional_dependencies": ["d", "jupyter"],
+            "test_phase": os.environ.get("M4_TEST_PHASE", "full (M2 pinned inventory)"), "optional_dependencies": ["d", "jupyter"],
             "production_scope": list(SCOPE), "collection_command": commands["collection"],
             "coverage_command": commands["coverage"], "coverage_engine": os.environ["COVERAGE_CORE"],
             "worker_count": 1, "environment_variables": {

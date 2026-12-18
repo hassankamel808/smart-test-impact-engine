@@ -5,10 +5,10 @@ Regenerate with `python experiments/m4/build_stage_d_handoff.py PATH_TO_BLACK_CL
 | Request | File | Status |
 | --- | --- | --- |
 | Fix SHA to parent SHA | [fix_shas.csv](fix_shas.csv) | **Final.** Five upstream fixes, each a single-parent commit. Parents come from `git show --format=%P`, and changed files are split into production, test and other. |
-| Parent-revision coverage snapshots | none | **Not produced.** See below. |
+| Parent-revision coverage snapshots | `../revision-data/snapshots/` | **Pipeline ready, not yet run.** See below. |
 | Path-based selected IDs | [selected-tests-path.csv](selected-tests-path.csv) | **Qualified pilot.** |
 | Coverage.py selected IDs | [selected-tests-coveragepy.csv](selected-tests-coveragepy.csv) | **Qualified pilot.** Includes `coverage-only` and `coverage-conservative` (direct hits plus 8 mandatory fallback tests). |
-| testmon selected IDs | none | **Not produced.** See below. |
+| testmon selected IDs | [selected-tests-testmon.csv](selected-tests-testmon.csv) | **Pipeline ready, not yet run.** See below. |
 | Snapshot provenance | [snapshot-provenance.json](snapshot-provenance.json) | **Final** for the only snapshot that exists. |
 | Revision and test inventory | [fix_shas.csv](fix_shas.csv) and [../shared-data-inventory.csv](../shared-data-inventory.csv) | Revisions are final. The test inventory covers the pinned commit only (796 nodes). |
 | Counts per revision and selector | [selection-summary.csv](selection-summary.csv) | Summary of the files above. |
@@ -27,12 +27,6 @@ Stage D should therefore label these results as a qualified pilot.
 
 The frozen rule is `tests/test_<changed-file-stem>.py`, falling back to the full suite. Here it is applied to **in-scope production files** (`src/**.py`, `action/main.py`). Changed tests and fixtures are listed separately in `fix_shas.csv`, and `CHANGES.md` and docs are out of scope. Only fix 5666 (`trans.py` → `tests/test_trans.py`, 2 tests) avoids the full suite. If the rule were applied to every changed file, all five fixes would fall back to the full suite, because each one touches `CHANGES.md`.
 
-## Why parent snapshots and testmon are not produced yet
+## Parent snapshots and testmon
 
-Both have to run inside the pinned M2 Docker image. That image copies Black's source into `/app` at build time and pins `SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+pinned.0aa7ce6`, so it can only run `0aa7ce69`. Covering a parent revision needs a new image built from that parent (same base image digest and locks), then `run_snapshot.sh` for coverage and the `testmon/` image for testmon. The Windows workstation used for this handoff has no Docker. The canonical snapshot was collected in a Docker-capable Codespace, and the parent runs need the same.
-
-Per pair, the work is:
-1. Build the M2 image at the parent and record its ID.
-2. Collect the snapshot (about 1 full-suite run under coverage).
-3. Run testmon base and head following [../testmon-benchmark.md](../testmon-benchmark.md).
-4. Rerun this script against the parent snapshot.
+Both have to run in Docker, inside images built from the pinned M2 image, and the Windows workstation used for this handoff can't run Docker. The pipeline that produces them is [../revision-pipeline/](../revision-pipeline/README.md). It builds a revision image per parent and head `FROM black-ref:0aa7ce6`, so the dependencies and base digest are identical. It then collects each parent's coverage snapshot and both inventories, and runs testmon (fresh parent state, then head). Finally it regenerates this folder. When it has run, rows in `selection-summary.csv` show `parent revision`, and `selected-tests-testmon.csv` is filled. Until then, everything here is the qualified pilot described above.

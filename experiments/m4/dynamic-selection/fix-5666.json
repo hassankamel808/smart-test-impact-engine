@@ -286,5 +286,5 @@
     ],
     "selection_status": "partial",
     "fallback": true,
-    "fallback_reason": "8 tests without trusted footprint included; footprints from snapshot 0aa7ce69, not base revision; changed test files may add tests absent from the snapshot inventory: tests/data/cases/preview_long_strings__regression.py"
+    "fallback_reason": "8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is a2673740565ec4c29a265c74ea93a2e6da2db79b; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
 }
