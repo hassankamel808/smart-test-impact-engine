@@ -3,7 +3,8 @@
 Usage: python validate_dynamic_selection.py [DIRECTORY]   (default: dynamic-selection)
 
 Checks per <fix>.json:
-- JSON Schema (Draft 2020-12) in dynamic-selection.schema.json
+- JSON Schema (Draft 2020-12) in dynamic-selection.schema.json, and
+  dynamic-selection-provenance.schema.json for <fix>.provenance.json
 - selected_tests_count == len(selected_tests); changed_files_count == len(changed_files)
 - unique test_id; test_file and test_name derived from test_id
 - base/head commits and status agree with <fix>.provenance.json
@@ -37,7 +38,7 @@ def digest(ids):
     return hashlib.sha256(("\n".join(sorted(ids)) + "\n").encode("utf-8")).hexdigest()
 
 
-def check(result_path, validator):
+def check(result_path, validator, provenance_validator=None):
     errors = []
     result = json.loads(result_path.read_text(encoding="utf-8"))
     errors += [f"schema: {e.message}" for e in validator.iter_errors(result)]
@@ -59,6 +60,10 @@ def check(result_path, validator):
     if not provenance_path.exists() or not trace_path.exists():
         return errors + ["missing provenance or trace file"]
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    if provenance_validator is not None:
+        errors += [f"provenance schema: {e.message}" for e in provenance_validator.iter_errors(provenance)]
+        if errors:
+            return errors
     for key in ("base_commit", "head_commit", "selection_status"):
         if provenance[key] != result[key]:
             errors.append(f"{key} differs from provenance")
@@ -91,10 +96,13 @@ def main():
     args = parser.parse_args()
     schema = json.loads((args.directory / "dynamic-selection.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
-    files = sorted(p for p in args.directory.glob("fix-*.json") if p.stem.count(".") == 0)
+    provenance_schema = args.directory / "dynamic-selection-provenance.schema.json"
+    provenance_validator = (Draft202012Validator(json.loads(provenance_schema.read_text(encoding="utf-8")))
+                            if provenance_schema.exists() else None)
+    files = sorted(p for p in args.directory.glob("fix-*.json") if p.stem.count(".") == 0 and "schema" not in p.name)
     failed = 0
     for path in files:
-        errors = check(path, validator)
+        errors = check(path, validator, provenance_validator)
         print(f"{'FAIL' if errors else 'ok  '} {path.name}")
         for error in errors:
             print(f"     {error}")

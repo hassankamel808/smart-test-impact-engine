@@ -3,27 +3,35 @@
     "fix_id": "fix-5687",
     "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
     "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
-    "selection_status": "partial",
+    "selection_status": "complete",
     "snapshot": {
-        "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
-        "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
-        "relation_to_base": "later than base (future data)",
-        "docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+        "snapshot_id": "d5eb7d0632502a41bf62dfddc7844eb932685e4ed151c9f023760dc71eea24e5",
+        "commit_sha": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+        "relation_to_base": "base revision",
+        "docker_image_digest": "sha256:fa7682bcb3fce3c59af9caa0938305bb9eb09ff73aed72fc344f52854bb055d2",
         "production_scope": [
             "src",
             "action/main.py"
         ],
-        "manifest": "experiments/m4/canonical-coverage-snapshot",
+        "manifest": "experiments/m4/revision-data/snapshots/8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
         "inventory": {
-            "path": "experiments/m4/canonical-coverage-snapshot",
-            "count": 796,
-            "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+            "path": "experiments/m4/revision-data/snapshots/8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+            "count": 787,
+            "sha256": "b065c813148bf76cb67484f21f828ca3373554c54f4557277b63df3201e38782"
         }
     },
-    "base_inventory": null,
-    "head_inventory": null,
+    "base_inventory": {
+        "path": "experiments/m4/revision-data/inventories/8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa.txt",
+        "count": 787,
+        "sha256": "b065c813148bf76cb67484f21f828ca3373554c54f4557277b63df3201e38782"
+    },
+    "head_inventory": {
+        "path": "experiments/m4/revision-data/inventories/0aa7ce6926f097d06e348edf89937d3f770b37f1.txt",
+        "count": 796,
+        "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+    },
     "selection_inventory": {
-        "path": "experiments/m4/canonical-coverage-snapshot",
+        "path": "experiments/m4/revision-data/inventories/0aa7ce6926f097d06e348edf89937d3f770b37f1.txt",
         "count": 796,
         "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
     },
@@ -91,7 +99,7 @@
             "function": "fix_multiline_docstring",
             "snapshot_span": [
                 76,
-                104
+                94
             ],
             "base_lines": [
                 85,
@@ -129,10 +137,6 @@
             "reason": "Windows branch"
         },
         {
-            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
-            "reason": "subprocess coverage missing"
-        },
-        {
             "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
             "reason": "Windows subprocess branch"
         },
@@ -149,22 +153,24 @@
             "reason": "optional configuration path"
         }
     ],
-    "partial_reasons": [
-        {
-            "code": "SNAPSHOT_NOT_AT_BASE",
-            "detail": "footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
-        },
-        {
-            "code": "HEAD_INVENTORY_UNAVAILABLE",
-            "detail": "tests added or removed by the fix cannot be listed"
-        }
+    "partial_reasons": [],
+    "new_tests_at_head": [
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
+        "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
+        "tests/test_black.py::test_docstring_with_custom_doctest_option",
+        "tests/test_format.py::test_simple_format[docstring_doctest_custom_option]",
+        "tests/test_format.py::test_simple_format[docstring_doctest_malformed]",
+        "tests/test_format.py::test_simple_format[docstring_doctest_tabs]",
+        "tests/test_format.py::test_simple_format[docstring_doctest_whitespace]"
     ],
-    "new_tests_at_head": [],
     "deleted_tests": [],
     "not_selectable_at_head": [],
     "counts_by_reason": {
-        "CHANGED_TEST_FILE": 224,
-        "COVERED_CHANGED_CODE": 25,
+        "CHANGED_TEST_DATA": 4,
+        "CHANGED_TEST_FILE": 228,
+        "COVERED_CHANGED_CODE": 17,
         "NO_TRUSTED_FOOTPRINT": 4
     }
 }

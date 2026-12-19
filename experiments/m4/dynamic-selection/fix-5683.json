@@ -7,8 +7,8 @@
         "src/black/__init__.py",
         "tests/test_ipynb.py"
     ],
-    "total_tests": 796,
-    "selected_tests_count": 111,
+    "total_tests": 783,
+    "selected_tests_count": 110,
     "selected_tests": [
         {
             "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
@@ -27,13 +27,6 @@
         {
             "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
             "test_name": "test_normalize_path_ignore_windows_junctions_outside_of_root",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "NO_TRUSTED_FOOTPRINT"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
-            "test_name": "test_docstring_with_custom_doctest_option",
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
             "reason": "NO_TRUSTED_FOOTPRINT"
@@ -323,7 +316,7 @@
             "test_name": "test_format_cell_formats_formatted_cell_once",
             "test_file": "tests/test_ipynb.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_ipynb.py::test_input_already_contains_transformed_magic",
@@ -788,7 +781,7 @@
             "reason": "NO_TRUSTED_FOOTPRINT"
         }
     ],
-    "selection_status": "partial",
+    "selection_status": "complete",
     "fallback": true,
-    "fallback_reason": "8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 4724f13b7c6e246fc015d809f14b3de605819496; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
+    "fallback_reason": "7 tests without trusted footprint included"
 }

@@ -1,0 +1,27 @@
+
+=======================================================
+HYBRID SELECTION ENGINE
+=======================================================
+Arm: C
+Fallback: OFF
+M4: loaded successfully.
+Static Analysis: loaded successfully.
+
+Commit validation failed:
+Commit mismatch for 'base_commit'.
+M4: a2673740565ec4c29a265c74ea93a2e6da2db79b
+Static: ca3def85254274624c2e3909c9e36f832bb0cd05
+
+=======================================================
+SELECTION COMPLETED
+=======================================================
+Arm: C
+Selection Strategy: HYBRID
+M4 tests: 0
+Static tests: 0
+Final selected tests: 0
+Fallback: False
+Fallback tier: None
+Completeness: partial
+Analysis seconds: 0.001085
+Output: /out/commit-mismatch-arm-C/hybrid_results.json

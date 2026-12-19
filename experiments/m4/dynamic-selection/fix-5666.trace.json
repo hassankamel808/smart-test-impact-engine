@@ -2,7 +2,7 @@
     "fix_id": "fix-5666",
     "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
     "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
-    "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+    "snapshot_id": "41f2cda0b0e259487b61b08464cf6d88852ccab9a60d92fa71bbc7ae45d2b946",
     "tests": {
         "tests/test_black.py::BlackTestCase::test_code_option": {
             "reason": "COVERED_CHANGED_CODE",
@@ -13,7 +13,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -60,10 +60,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -76,7 +76,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -123,10 +123,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -139,7 +139,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -186,10 +186,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -202,7 +202,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -249,10 +249,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -265,7 +265,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -312,10 +312,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -328,7 +328,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -375,10 +375,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -391,7 +391,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -438,10 +438,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -454,7 +454,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -501,10 +501,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -544,7 +544,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -592,10 +592,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -608,7 +608,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -655,19 +655,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                }
-            ]
-        },
-        "tests/test_black.py::test_docstring_with_custom_doctest_option": {
-            "reason": "NO_TRUSTED_FOOTPRINT",
-            "evidence": [
-                {
-                    "reason": "NO_TRUSTED_FOOTPRINT",
-                    "fallback_reason": "subprocess coverage missing"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -698,7 +689,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -746,10 +737,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -762,7 +753,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -825,18 +816,17 @@
                         1034,
                         1035,
                         1036,
-                        1041,
-                        1042,
-                        1044,
                         1046,
-                        1060,
-                        1061,
-                        1062,
-                        1065,
-                        1066,
-                        1067
+                        1047,
+                        1048,
+                        1053,
+                        1054,
+                        1055,
+                        1058,
+                        1059,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -849,7 +839,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -889,10 +879,10 @@
                         964,
                         965,
                         967,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -905,7 +895,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -949,10 +939,10 @@
                         972,
                         973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -965,7 +955,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1021,10 +1011,10 @@
                         1000,
                         1026,
                         1027,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1037,7 +1027,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1079,11 +1069,12 @@
                         965,
                         971,
                         972,
+                        973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1096,7 +1087,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1173,20 +1164,19 @@
                         1034,
                         1035,
                         1036,
-                        1041,
-                        1042,
-                        1044,
                         1046,
+                        1047,
+                        1048,
+                        1049,
+                        1051,
+                        1053,
+                        1054,
                         1055,
                         1058,
-                        1060,
-                        1061,
-                        1062,
-                        1065,
-                        1066,
-                        1067
+                        1059,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1199,7 +1189,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1261,15 +1251,15 @@
                         1034,
                         1035,
                         1036,
-                        1041,
-                        1060,
-                        1061,
-                        1062,
-                        1065,
-                        1066,
-                        1067
+                        1046,
+                        1053,
+                        1054,
+                        1055,
+                        1058,
+                        1059,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1282,7 +1272,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1344,18 +1334,17 @@
                         1034,
                         1035,
                         1036,
-                        1041,
-                        1042,
-                        1044,
                         1046,
-                        1060,
-                        1061,
-                        1062,
-                        1065,
-                        1066,
-                        1067
+                        1047,
+                        1048,
+                        1053,
+                        1054,
+                        1055,
+                        1058,
+                        1059,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1368,7 +1357,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1416,10 +1405,10 @@
                         982,
                         983,
                         986,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1432,7 +1421,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1497,18 +1486,17 @@
                         1035,
                         1036,
                         1038,
-                        1041,
-                        1042,
-                        1044,
                         1046,
-                        1060,
-                        1061,
-                        1062,
-                        1065,
-                        1066,
-                        1067
+                        1047,
+                        1048,
+                        1053,
+                        1054,
+                        1055,
+                        1058,
+                        1059,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1521,7 +1509,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1565,10 +1553,10 @@
                         972,
                         973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1581,7 +1569,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1659,24 +1647,19 @@
                         1034,
                         1035,
                         1036,
-                        1041,
-                        1042,
-                        1044,
                         1046,
+                        1047,
                         1048,
                         1049,
                         1051,
-                        1052,
+                        1053,
+                        1054,
                         1055,
                         1058,
-                        1060,
-                        1061,
-                        1062,
-                        1065,
-                        1066,
-                        1067
+                        1059,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 },
                 {
                     "reason": "CHANGED_TEST_DATA",
@@ -1694,7 +1677,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1750,10 +1733,10 @@
                         1000,
                         1026,
                         1027,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1766,7 +1749,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1810,10 +1793,10 @@
                         972,
                         973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1826,7 +1809,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1870,10 +1853,10 @@
                         972,
                         973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1886,7 +1869,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -1930,10 +1913,10 @@
                         972,
                         973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -1946,7 +1929,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -2002,10 +1985,10 @@
                         1000,
                         1026,
                         1027,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -2018,7 +2001,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -2062,10 +2045,10 @@
                         972,
                         973,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -2078,7 +2061,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -2121,10 +2104,10 @@
                         971,
                         972,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },
@@ -2137,7 +2120,7 @@
                     "function": "StringParenStripper.do_match",
                     "snapshot_span": [
                         944,
-                        1067
+                        1060
                     ],
                     "changed_base_lines": [
                         1040,
@@ -2180,10 +2163,10 @@
                         971,
                         972,
                         975,
-                        1065,
-                        1067
+                        1058,
+                        1060
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b"
                 }
             ]
         },

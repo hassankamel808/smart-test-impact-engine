@@ -1,0 +1,15 @@
+{
+  "fix_id": "fix-5619",
+  "head_commit": "e6928088181fb55872fa9013383a4834002c20bf",
+  "image": "black-rev:e6928088181f",
+  "image_id": "sha256:3147aee6080bace4806e6b4d8b243ef62fa755af0f36a43755b5b2d85f08b92a",
+  "command": "pytest -p no:cacheprovider --junitxml=/out/junit.xml -q",
+  "exit_status": 0,
+  "wall_seconds": 65.963,
+  "testcases": 786,
+  "outcomes": {
+    "passed": 783,
+    "failed": 0,
+    "skipped": 3
+  }
+}

@@ -10,8 +10,8 @@
         "tests/data/cases/preview_walrus_in_subscript_py310.py",
         "tests/data/cases/preview_walrus_in_subscript_py38.py"
     ],
-    "total_tests": 796,
-    "selected_tests_count": 552,
+    "total_tests": 786,
+    "selected_tests_count": 542,
     "selected_tests": [
         {
             "test_id": "tests/test_black.py::BlackTestCase::test_bpo_2142_workaround",
@@ -1001,41 +1001,6 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
-            "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
-            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
-            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
-            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
-            "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
-            "test_name": "test_docstring_with_custom_doctest_option",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "NO_TRUSTED_FOOTPRINT"
-        },
-        {
             "test_id": "tests/test_black.py::test_fmt_off_reindent_reports_black_not_the_user",
             "test_name": "test_fmt_off_reindent_reports_black_not_the_user",
             "test_file": "tests/test_black.py",
@@ -1451,34 +1416,6 @@
         {
             "test_id": "tests/test_format.py::test_simple_format[docstring]",
             "test_name": "test_simple_format[docstring]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_custom_option]",
-            "test_name": "test_simple_format[docstring_doctest_custom_option]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_malformed]",
-            "test_name": "test_simple_format[docstring_doctest_malformed]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_tabs]",
-            "test_name": "test_simple_format[docstring_doctest_tabs]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_whitespace]",
-            "test_name": "test_simple_format[docstring_doctest_whitespace]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
@@ -2877,13 +2814,6 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
-            "test_id": "tests/test_format.py::test_simple_format[preview_tstrings]",
-            "test_name": "test_simple_format[preview_tstrings]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
             "test_id": "tests/test_format.py::test_simple_format[preview_type_param_defaults_string_split]",
             "test_name": "test_simple_format[preview_type_param_defaults_string_split]",
             "test_file": "tests/test_format.py",
@@ -2909,14 +2839,14 @@
             "test_name": "test_simple_format[preview_walrus_in_subscript_py310]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py38]",
             "test_name": "test_simple_format[preview_walrus_in_subscript_py38]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[preview_wrap_comprehension_in]",
@@ -3878,7 +3808,7 @@
             "reason": "COVERED_CHANGED_CODE"
         }
     ],
-    "selection_status": "partial",
+    "selection_status": "complete",
     "fallback": true,
-    "fallback_reason": "file-level coverage used for: src/black/mode.py (change outside any function body (module, class, decorator or def line)); 8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is ca3def85254274624c2e3909c9e36f832bb0cd05; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
+    "fallback_reason": "file-level coverage used for: src/black/mode.py (change outside any function body (module, class, decorator or def line)); 7 tests without trusted footprint included"
 }

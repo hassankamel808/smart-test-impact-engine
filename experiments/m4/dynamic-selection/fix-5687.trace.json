@@ -2,7 +2,7 @@
     "fix_id": "fix-5687",
     "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
     "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
-    "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
+    "snapshot_id": "d5eb7d0632502a41bf62dfddc7844eb932685e4ed151c9f023760dc71eea24e5",
     "tests": {
         "tests/test_black.py::BlackTestCase::test_assertFormatEqual_print_full_tree": {
             "reason": "CHANGED_TEST_FILE",
@@ -263,7 +263,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -285,26 +285,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 },
                 {
                     "reason": "CHANGED_TEST_FILE",
@@ -322,7 +318,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -344,26 +340,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 },
                 {
                     "reason": "CHANGED_TEST_FILE",
@@ -1063,7 +1055,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -1085,27 +1077,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 },
                 {
                     "reason": "CHANGED_TEST_FILE",
@@ -1403,7 +1391,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -1425,27 +1413,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 },
                 {
                     "reason": "CHANGED_TEST_FILE",
@@ -2445,208 +2429,58 @@
             ]
         },
         "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_FILE",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        83
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_FILE",
                     "test_file": "tests/test_black.py",
                     "change": "M"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
         "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_FILE",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        83
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_FILE",
                     "test_file": "tests/test_black.py",
                     "change": "M"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
         "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_FILE",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        84,
-                        87,
-                        88,
-                        89,
-                        90,
-                        91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        100,
-                        101,
-                        103,
-                        104
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_FILE",
                     "test_file": "tests/test_black.py",
                     "change": "M"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
         "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_FILE",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        84,
-                        87,
-                        88,
-                        89,
-                        90,
-                        91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        100,
-                        101,
-                        103,
-                        104
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_FILE",
                     "test_file": "tests/test_black.py",
                     "change": "M"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
@@ -2659,8 +2493,8 @@
                     "change": "M"
                 },
                 {
-                    "reason": "NO_TRUSTED_FOOTPRINT",
-                    "fallback_reason": "subprocess coverage missing"
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
@@ -2731,7 +2565,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -2753,26 +2587,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -2785,7 +2615,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -2807,27 +2637,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -2840,7 +2666,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -2862,26 +2688,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -2894,7 +2716,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -2916,27 +2738,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -2949,7 +2767,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -2971,247 +2789,79 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
         "tests/test_format.py::test_simple_format[docstring_doctest_custom_option]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_DATA",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        84,
-                        87,
-                        88,
-                        89,
-                        90,
-                        91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        100,
-                        101,
-                        104
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_DATA",
                     "fixture": "tests/data/cases/docstring_doctest_custom_option.py",
                     "change": "A"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
         "tests/test_format.py::test_simple_format[docstring_doctest_malformed]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_DATA",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        84,
-                        87,
-                        88,
-                        89,
-                        90,
-                        91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        100,
-                        101,
-                        103,
-                        104
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_DATA",
                     "fixture": "tests/data/cases/docstring_doctest_malformed.py",
                     "change": "A"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
         "tests/test_format.py::test_simple_format[docstring_doctest_tabs]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_DATA",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        83
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_DATA",
                     "fixture": "tests/data/cases/docstring_doctest_tabs.py",
                     "change": "A"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
         "tests/test_format.py::test_simple_format[docstring_doctest_whitespace]": {
-            "reason": "COVERED_CHANGED_CODE",
+            "reason": "CHANGED_TEST_DATA",
             "evidence": [
-                {
-                    "reason": "COVERED_CHANGED_CODE",
-                    "file": "src/black/strings.py",
-                    "function": "fix_multiline_docstring",
-                    "snapshot_span": [
-                        76,
-                        104
-                    ],
-                    "changed_base_lines": [
-                        85,
-                        89
-                    ],
-                    "changed_head_lines": [
-                        77,
-                        78,
-                        79,
-                        80,
-                        81,
-                        82,
-                        83,
-                        85,
-                        93,
-                        97,
-                        98,
-                        99
-                    ],
-                    "covered_lines_in_function": [
-                        76,
-                        79,
-                        80,
-                        84,
-                        87,
-                        88,
-                        89,
-                        90,
-                        91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        100,
-                        101,
-                        103,
-                        104
-                    ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
-                },
                 {
                     "reason": "CHANGED_TEST_DATA",
                     "fixture": "tests/data/cases/docstring_doctest_whitespace.py",
                     "change": "A"
+                },
+                {
+                    "reason": "NEW_TEST_AT_HEAD",
+                    "absent_from": "base inventory"
                 }
             ]
         },
@@ -3224,7 +2874,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3246,26 +2896,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3278,7 +2924,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3300,27 +2946,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3333,7 +2975,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3355,26 +2997,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3387,7 +3025,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3409,26 +3047,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3441,7 +3075,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3463,27 +3097,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3496,7 +3126,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3518,26 +3148,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3550,7 +3176,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3572,27 +3198,23 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
                         93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        103,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },
@@ -3605,7 +3227,7 @@
                     "function": "fix_multiline_docstring",
                     "snapshot_span": [
                         76,
-                        104
+                        94
                     ],
                     "changed_base_lines": [
                         85,
@@ -3627,26 +3249,22 @@
                     ],
                     "covered_lines_in_function": [
                         76,
+                        77,
                         79,
                         80,
-                        84,
+                        81,
+                        82,
+                        83,
+                        85,
+                        86,
                         87,
                         88,
                         89,
                         90,
                         91,
-                        93,
-                        94,
-                        95,
-                        96,
-                        97,
-                        98,
-                        99,
-                        100,
-                        101,
-                        104
+                        94
                     ],
-                    "snapshot_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+                    "snapshot_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa"
                 }
             ]
         },

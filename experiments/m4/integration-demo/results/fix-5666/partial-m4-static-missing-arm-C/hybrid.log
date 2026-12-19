@@ -1,0 +1,23 @@
+
+=======================================================
+HYBRID SELECTION ENGINE
+=======================================================
+Arm: C
+Fallback: OFF
+M4: loaded successfully.
+Static Analysis: unavailable.
+Input file not found: /m3/src/output/does-not-exist.json
+
+=======================================================
+SELECTION COMPLETED
+=======================================================
+Arm: C
+Selection Strategy: HYBRID
+M4 tests: 39
+Static tests: 0
+Final selected tests: 39
+Fallback: False
+Fallback tier: None
+Completeness: partial
+Analysis seconds: 0.000746
+Output: /out/partial-m4-static-missing-arm-C/hybrid_results.json

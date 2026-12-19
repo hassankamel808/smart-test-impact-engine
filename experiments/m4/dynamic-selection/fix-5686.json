@@ -7,8 +7,8 @@
         "src/black/lines.py",
         "tests/data/cases/type_ignore_parenthesized_expression.py"
     ],
-    "total_tests": 796,
-    "selected_tests_count": 285,
+    "total_tests": 782,
+    "selected_tests_count": 284,
     "selected_tests": [
         {
             "test_id": "tests/test_black.py::BlackTestCase::test_check_diff_use_together",
@@ -114,13 +114,6 @@
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
-            "test_name": "test_docstring_with_custom_doctest_option",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "NO_TRUSTED_FOOTPRINT"
         },
         {
             "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
@@ -564,6 +557,13 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
+            "test_id": "tests/test_format.py::test_simple_format[fmtskip13]",
+            "test_name": "test_simple_format[fmtskip13]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
             "test_id": "tests/test_format.py::test_simple_format[fmtskip2]",
             "test_name": "test_simple_format[fmtskip2]",
             "test_file": "tests/test_format.py",
@@ -732,6 +732,20 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
+            "test_id": "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_split]",
+            "test_name": "test_simple_format[fmtskip_opening_bracket_split]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_split_short_line]",
+            "test_name": "test_simple_format[fmtskip_opening_bracket_split_short_line]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
             "test_id": "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_twice]",
             "test_name": "test_simple_format[fmtskip_opening_bracket_twice]",
             "test_file": "tests/test_format.py",
@@ -741,13 +755,6 @@
         {
             "test_id": "tests/test_format.py::test_simple_format[fmtskip_own_line_between_statements]",
             "test_name": "test_simple_format[fmtskip_own_line_between_statements]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[fmtskip_with_fmt_off_in_same_comment]",
-            "test_name": "test_simple_format[fmtskip_with_fmt_off_in_same_comment]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
@@ -1481,13 +1488,6 @@
             "reason": "COVERED_CHANGED_CODE"
         },
         {
-            "test_id": "tests/test_format.py::test_simple_format[preview_tstrings]",
-            "test_name": "test_simple_format[preview_tstrings]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
             "test_id": "tests/test_format.py::test_simple_format[preview_unpacking_parens]",
             "test_name": "test_simple_format[preview_unpacking_parens]",
             "test_file": "tests/test_format.py",
@@ -1497,20 +1497,6 @@
         {
             "test_id": "tests/test_format.py::test_simple_format[preview_unpacking_parens_multiline]",
             "test_name": "test_simple_format[preview_unpacking_parens_multiline]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py310]",
-            "test_name": "test_simple_format[preview_walrus_in_subscript_py310]",
-            "test_file": "tests/test_format.py",
-            "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py38]",
-            "test_name": "test_simple_format[preview_walrus_in_subscript_py38]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
@@ -1877,7 +1863,7 @@
             "test_name": "test_simple_format[type_ignore_parenthesized_expression]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[type_ignore_with_other_comment]",
@@ -1910,6 +1896,13 @@
         {
             "test_id": "tests/test_format.py::test_simple_format[unstable_comment_on_optional_parens]",
             "test_name": "test_simple_format[unstable_comment_on_optional_parens]",
+            "test_file": "tests/test_format.py",
+            "selection_method": "COVERAGE",
+            "reason": "COVERED_CHANGED_CODE"
+        },
+        {
+            "test_id": "tests/test_format.py::test_simple_format[walrus_in_dict]",
+            "test_name": "test_simple_format[walrus_in_dict]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
@@ -2006,7 +1999,7 @@
             "reason": "NO_TRUSTED_FOOTPRINT"
         }
     ],
-    "selection_status": "partial",
+    "selection_status": "complete",
     "fallback": true,
-    "fallback_reason": "8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 57482969ff77a50188f7e29030bf5da37bcb6c5a; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
+    "fallback_reason": "7 tests without trusted footprint included"
 }

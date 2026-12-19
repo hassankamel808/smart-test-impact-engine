@@ -1,0 +1,93 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "dynamic-selection-provenance.schema.json",
+    "title": "Provenance of one M4 dynamic selection (<fix>.provenance.json)",
+    "description": "Makes every <fix>.json traceable without guessing: the snapshot, image, scope and inventories used, and structured fallback and partial reasons. Cross-file rules (inventory hashes, counts, agreement with <fix>.json and <fix>.trace.json) are checked by validate_dynamic_selection.py.",
+    "type": "object",
+    "required": ["generator", "fix_id", "base_commit", "head_commit", "selection_status", "snapshot",
+                 "base_inventory", "head_inventory", "selection_inventory", "changes", "changed_functions",
+                 "file_level_fallback", "full_suite_fallback", "mandatory_fallback", "partial_reasons",
+                 "new_tests_at_head", "deleted_tests", "not_selectable_at_head", "counts_by_reason"],
+    "$defs": {
+        "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "test_id": {"type": "string", "pattern": "^tests/[^:]+\\.py::.+$"},
+        "repo_path": {"type": "string", "pattern": "^(?!/)(?!.*\\\\)[^\\s].*$"},
+        "inventory": {
+            "type": "object",
+            "required": ["path", "count", "sha256"],
+            "properties": {
+                "path": {"$ref": "#/$defs/repo_path"},
+                "count": {"type": "integer", "minimum": 1},
+                "sha256": {"$ref": "#/$defs/sha256"}
+            }
+        },
+        "reason": {
+            "type": "object",
+            "required": ["code", "detail"],
+            "properties": {"code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}, "detail": {"type": "string", "minLength": 1}}
+        }
+    },
+    "properties": {
+        "generator": {"type": "string", "pattern": "^m4-dynamic-selection/[0-9]+$"},
+        "fix_id": {"type": "string", "pattern": "^fix-[0-9]+$"},
+        "base_commit": {"$ref": "#/$defs/sha"},
+        "head_commit": {"$ref": "#/$defs/sha"},
+        "selection_status": {"enum": ["complete", "partial"]},
+        "snapshot": {
+            "type": "object",
+            "required": ["snapshot_id", "commit_sha", "relation_to_base", "docker_image_digest", "production_scope", "manifest", "inventory"],
+            "properties": {
+                "snapshot_id": {"$ref": "#/$defs/sha256"},
+                "commit_sha": {"$ref": "#/$defs/sha"},
+                "relation_to_base": {"type": "string", "minLength": 1},
+                "docker_image_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+                "production_scope": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/repo_path"}},
+                "manifest": {"$ref": "#/$defs/repo_path"},
+                "inventory": {"$ref": "#/$defs/inventory"}
+            }
+        },
+        "base_inventory": {"anyOf": [{"$ref": "#/$defs/inventory"}, {"type": "null"}]},
+        "head_inventory": {"anyOf": [{"$ref": "#/$defs/inventory"}, {"type": "null"}]},
+        "selection_inventory": {"$ref": "#/$defs/inventory"},
+        "changes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["status", "old_path", "new_path", "category", "handling"],
+                "properties": {
+                    "status": {"enum": ["A", "C", "D", "M", "R", "T"]},
+                    "old_path": {"anyOf": [{"$ref": "#/$defs/repo_path"}, {"type": "null"}]},
+                    "new_path": {"anyOf": [{"$ref": "#/$defs/repo_path"}, {"type": "null"}]},
+                    "category": {"type": "string", "minLength": 1},
+                    "handling": {"type": "string", "minLength": 1}
+                }
+            }
+        },
+        "changed_functions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["file", "function", "snapshot_span", "base_lines", "head_lines"],
+                "properties": {
+                    "file": {"$ref": "#/$defs/repo_path"},
+                    "function": {"type": "string", "minLength": 1},
+                    "snapshot_span": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+                    "base_lines": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+                    "head_lines": {"type": "array", "items": {"type": "integer", "minimum": 1}}
+                }
+            }
+        },
+        "mandatory_fallback": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "object", "required": ["test_id", "reason"],
+                      "properties": {"test_id": {"$ref": "#/$defs/test_id"}, "reason": {"type": "string", "minLength": 1}}}
+        },
+        "partial_reasons": {"type": "array", "items": {"$ref": "#/$defs/reason"}},
+        "new_tests_at_head": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/test_id"}},
+        "deleted_tests": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/test_id"}},
+        "not_selectable_at_head": {"type": "array"},
+        "counts_by_reason": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}}
+    }
+}

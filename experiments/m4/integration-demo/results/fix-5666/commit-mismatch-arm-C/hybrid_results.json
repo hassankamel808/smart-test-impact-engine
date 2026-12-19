@@ -1,0 +1,17 @@
+{
+    "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+    "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+    "arm_id": "C",
+    "selection_strategy": "HYBRID",
+    "fallback_flag": false,
+    "fallback_tier": null,
+    "fallback_reason": null,
+    "analysis_seconds": 0.001085,
+    "analysis_completeness": "partial",
+    "completeness_reason": "Commit mismatch for 'base_commit'.\nM4: a2673740565ec4c29a265c74ea93a2e6da2db79b\nStatic: ca3def85254274624c2e3909c9e36f832bb0cd05",
+    "m4_tests_count": 0,
+    "static_tests_count": 0,
+    "selected_tests_count": 0,
+    "per_test_reason_code": {},
+    "selected_tests": []
+}

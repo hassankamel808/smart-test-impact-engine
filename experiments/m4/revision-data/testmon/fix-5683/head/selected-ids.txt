@@ -1,0 +1,103 @@
+tests/test_ipynb.py::test_format_cell_formats_formatted_cell_once
+tests/test_ipynb.py::test_input_already_contains_transformed_magic
+tests/test_ipynb.py::test_unmask_cell_raises_when_token_is_not_unique
+tests/test_ipynb.py::test_cell_magic_with_magic_noop
+tests/test_ipynb.py::test_create_token_uses_requested_length[5]
+tests/test_ipynb.py::test_create_token_uses_requested_length[17]
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\n  \n # comment with %%time\n\t\n %%custom_magic # comment \nx=2]
+tests/test_ipynb.py::test_create_token_uses_requested_length[2]
+tests/test_ipynb.py::test_create_token_uses_requested_length[3]
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[# comment\n%%custom_magic\nx=2]
+tests/test_ipynb.py::test_non_python_magics[%%writefile e.txt\n  meh\n meh]
+tests/test_ipynb.py::test_create_token_uses_requested_length[4]
+tests/test_ipynb.py::test_non_python_magics[%%html --isolated\n2+2]
+tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Inconsistent dedent]
+tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Windows path in magic]
+tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Apostrophe in shell]
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\n\n%%custom_magic\nx=2]
+tests/test_ipynb.py::test_unmask_cell_raises_when_magic_is_no_longer_recognised
+tests/test_ipynb.py::test_automagic
+tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Backslash in shell]
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[   %%custom_magic \nx=2]
+tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unterminated triple-quoted string]
+tests/test_ipynb.py::test_create_token_uses_requested_length[1]
+tests/test_ipynb.py::test_non_python_magics[%%bash\n2+2]
+tests/test_ipynb.py::test_empty_string
+tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unclosed bracket]
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when cell magic not registered]
+tests/test_ipynb.py::test_cell_magic_with_invalid_body
+tests/test_ipynb.py::test_multiline_magic
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[IPython prompts]
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-parenthesized call]
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Python prompts]
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-quoted call]
+tests/test_ipynb.py::test_set_input
+tests/test_ipynb.py::test_non_python_notebook
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Wildcard search]
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Source after the object]
+tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Help after the object]
+tests/test_ipynb.py::test_empty_cell
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when other cell magics registered]
+tests/test_ipynb.py::test_ipynb_and_pyi_flags
+tests/test_ipynb.py::test_magic_noop
+tests/test_ipynb.py::test_cell_magic_noop
+tests/test_ipynb.py::test_trailing_semicolon_with_comment_on_next_line
+tests/test_ipynb.py::test_unable_to_replace_magics
+tests/test_ipynb.py::test_multiline_no_magic
+tests/test_ipynb.py::test_trailing_semicolon_noop
+tests/test_ipynb.py::test_trailing_semicolon_with_comment
+tests/test_ipynb.py::test_noop
+tests/test_ipynb.py::test_trailing_semicolon[True]
+tests/test_ipynb.py::test_cell_magic_with_empty_lines[\n\n\n%time \n\n-%time]
+tests/test_ipynb.py::test_magic[Other help-default mode]
+tests/test_ipynb.py::test_magic[System call-default mode]
+tests/test_ipynb.py::test_trailing_semicolon_indented
+tests/test_ipynb.py::test_magic[System call-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Help-default mode]
+tests/test_ipynb.py::test_magic[System assignment-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Other system call-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Assignment to magic-default mode]
+tests/test_ipynb.py::test_magic[Line magic without argument-default mode]
+tests/test_ipynb.py::test_magic[Assignment to environment variable-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Line magic with argument-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Assignment to environment variable-default mode]
+tests/test_ipynb.py::test_magic[Help-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Other help-custom cell magics mode]
+tests/test_ipynb.py::test_cell_magic[custom cell magics mode]
+tests/test_ipynb.py::test_magic[Other system call-default mode]
+tests/test_ipynb.py::test_magic[Line magic without argument-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-custom cell magics mode]
+tests/test_ipynb.py::test_trailing_semicolon[False]
+tests/test_ipynb.py::test_magic[Line magic with argument-default mode]
+tests/test_ipynb.py::test_magic[Assignment to magic-custom cell magics mode]
+tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-default mode]
+tests/test_ipynb.py::test_cell_magic_with_magic
+tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \n\t\n%%timeit -n4 \t \nx=2  \n\r\n-%%timeit -n4\nx = 2]
+tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[Correctly change when cell magic registered]
+tests/test_ipynb.py::test_magic[System assignment-default mode]
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-True]
+tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-custom cell magics mode]
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-True]
+tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-default mode]
+tests/test_ipynb.py::test_cell_magic[default mode]
+tests/test_ipynb.py::test_magic[Annotated system assignment-default mode]
+tests/test_ipynb.py::test_cell_magic_nested
+tests/test_ipynb.py::test_magic[Annotated system assignment-custom cell magics mode]
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-True]
+tests/test_ipynb.py::test_entire_notebook_without_changes
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-False]
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-False]
+tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \t\n\n%%capture \nx=2 \n%config \n\n%env\n\t  \n \n\n-%%capture\nx = 2\n%config\n\n%env]
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-True]
+tests/test_ipynb.py::test_stdin_crlf_without_trailing_newline
+tests/test_ipynb.py::test_entire_notebook_trailing_newline
+tests/test_ipynb.py::test_unparseable_notebook
+tests/test_ipynb.py::test_ipynb_diff_with_no_change
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-False]
+tests/test_ipynb.py::test_entire_notebook_no_trailing_newline
+tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-False]
+tests/test_ipynb.py::test_entire_notebook_empty_metadata
+tests/test_ipynb.py::test_ipynb_diff_with_change
+tests/test_ipynb.py::test_ipynb_flag
+tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_single
+tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_dir

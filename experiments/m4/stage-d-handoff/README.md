@@ -1,32 +1,25 @@
-# M4 handoff for Stage D
+# M4 handoff for Stage D / M5
 
-Regenerate with `python experiments/m4/build_stage_d_handoff.py PATH_TO_BLACK_CLONE`. The script reads parents and changed files from git and selections from [canonical-mapping-status.csv](../canonical-mapping-status.csv).
+Regenerated on 2026-12-19 by `revision-pipeline/run_revisions.sh` (which runs `python experiments/m4/build_stage_d_handoff.py BLACK_CLONE --revision-data revision-data`). Every selector here uses **the fix's own parent snapshot and the head revision's own inventory**.
 
 | Request | File | Status |
 | --- | --- | --- |
-| Fix SHA to parent SHA | [fix_shas.csv](fix_shas.csv) | **Final.** Five upstream fixes, each a single-parent commit. Parents come from `git show --format=%P`, and changed files are split into production, test and other. |
-| Parent-revision coverage snapshots | `../revision-data/snapshots/` | **Pipeline ready, not yet run.** See below. |
-| Path-based selected IDs | [selected-tests-path.csv](selected-tests-path.csv) | **Qualified pilot.** |
-| Coverage.py selected IDs | [selected-tests-coveragepy.csv](selected-tests-coveragepy.csv) | **Qualified pilot.** Includes `coverage-only` and `coverage-conservative` (direct hits plus 8 mandatory fallback tests). |
-| testmon selected IDs | [selected-tests-testmon.csv](selected-tests-testmon.csv) | **Pipeline ready, not yet run.** See below. |
-| Snapshot provenance | [snapshot-provenance.json](snapshot-provenance.json) | **Final** for the only snapshot that exists. |
-| Revision and test inventory | [fix_shas.csv](fix_shas.csv) and [../shared-data-inventory.csv](../shared-data-inventory.csv) | Revisions are final. The test inventory covers the pinned commit only (796 nodes). |
-| Counts per revision and selector | [selection-summary.csv](selection-summary.csv) | Summary of the files above. |
-
-## Why the selections are a qualified pilot
-
-There is one coverage snapshot, at `0aa7ce69` (fix 5687's **head**, committed 2026-11-16). Every selection uses its footprints and its 796-node inventory. Three things follow from that:
-
-- No base in this table is the snapshot commit, so none of these are parent-revision results.
-- Fixes 5619, 5666, 5683 and 5686 have parents dated 12–13 Nov, so they are selected with footprints from a *later* revision. That is future data, and `selection-summary.csv` marks it in the `snapshot_vs_parent` column.
-- Parent inventories differ from the pinned one. For example, fix 5687's four new doctest fixtures don't exist at its parent, so `tests/test_format.py` parametrisations differ.
-
-Stage D should therefore label these results as a qualified pilot.
+| Fix SHA to parent SHA | [fix_shas.csv](fix_shas.csv) | **Final.** Five single-parent upstream fixes, with changed files split into production, test and other. |
+| Parent-revision coverage snapshots | [../revision-data/snapshots/](../revision-data/snapshots/) | **Completed.** One per parent. They are structurally valid and technically validated by M4. Formal approval is pending ([approval record](../../../decisions/m4-snapshot-approval.md)). |
+| Per-revision inventories (parent and head) | [../revision-data/inventories/](../revision-data/inventories/) | **Completed.** Collect-only, from each revision's own image. |
+| Full-suite outcomes | parent: `../revision-data/snapshots/<parent>/test-results.json`; head: [../revision-data/full-suite/](../revision-data/full-suite/) | **Completed.** Every suite passes at both revisions (3 skips each). |
+| Path-rule selected IDs | [selected-tests-path.csv](selected-tests-path.csv) | **Completed.** Frozen rule `tests/test_<stem>.py`, otherwise the full suite. |
+| Coverage.py selected IDs (file-level) | [selected-tests-coveragepy.csv](selected-tests-coveragepy.csv) | **Completed.** `coverage-only`, and `coverage-conservative` (direct hits plus that parent's 7 mandatory fallback tests). |
+| M4 dynamic (function-level) selection | [../dynamic-selection/](../dynamic-selection/) | **Completed.** `selection_status: complete` for all five, with per-test trace and provenance. |
+| testmon selected IDs | [selected-tests-testmon.csv](selected-tests-testmon.csv) | **Completed, one run per pair.** pytest-testmon 2.4.2. Fresh state at the parent, then a copy of that state at the head. Raw runs are in [../revision-data/testmon/](../revision-data/testmon/). |
+| Snapshot provenance | each fix's `../dynamic-selection/<fix>.provenance.json`, and the parent's `manifest.json` | **Completed.** [snapshot-provenance.json](snapshot-provenance.json) here still describes the canonical `0aa7ce69` snapshot only. |
+| Counts per revision and selector | [selection-summary.csv](selection-summary.csv) | Every row is `parent revision`. |
+| Fault-revealing labels, recall, miss analysis | — | **Blocked on M5.** No test fails at any revision, so labels need an oracle that M5 approves (for example, the fix's new or changed tests against the parent's source). M4 can run it in the same images. |
 
 ## Path rule as applied
 
-The frozen rule is `tests/test_<changed-file-stem>.py`, falling back to the full suite. Here it is applied to **in-scope production files** (`src/**.py`, `action/main.py`). Changed tests and fixtures are listed separately in `fix_shas.csv`, and `CHANGES.md` and docs are out of scope. Only fix 5666 (`trans.py` → `tests/test_trans.py`, 2 tests) avoids the full suite. If the rule were applied to every changed file, all five fixes would fall back to the full suite, because each one touches `CHANGES.md`.
+The frozen rule is `tests/test_<changed-file-stem>.py`, otherwise the full suite. It applies to **in-scope production files** (`src/**.py`, `action/main.py`), against the head inventory. Changed tests and fixtures are listed separately in `fix_shas.csv`, and `CHANGES.md` and docs are out of scope. Only fix-5666 (`trans.py` → `tests/test_trans.py`, 2 tests) avoids the full suite. The rule is intentionally the simplest one, and it was not changed after the results.
 
-## Parent snapshots and testmon
+## Earlier pilot
 
-Both have to run in Docker, inside images built from the pinned M2 image, and the Windows workstation used for this handoff can't run Docker. The pipeline that produces them is [../revision-pipeline/](../revision-pipeline/README.md). It builds a revision image per parent and head `FROM black-ref:0aa7ce6`, so the dependencies and base digest are identical. It then collects each parent's coverage snapshot and both inventories, and runs testmon (fresh parent state, then head). Finally it regenerates this folder. When it has run, rows in `selection-summary.csv` show `parent revision`, and `selected-tests-testmon.csv` is filled. Until then, everything here is the qualified pilot described above.
+The previous version of this folder used the single `0aa7ce69` snapshot for every fix, which meant later-revision coverage for four of them. It remains in git history at `3aeed22` as the qualified pilot. Don't mix it with these results.

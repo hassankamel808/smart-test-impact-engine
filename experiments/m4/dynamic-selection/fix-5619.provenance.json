@@ -3,29 +3,37 @@
     "fix_id": "fix-5619",
     "base_commit": "ca3def85254274624c2e3909c9e36f832bb0cd05",
     "head_commit": "e6928088181fb55872fa9013383a4834002c20bf",
-    "selection_status": "partial",
+    "selection_status": "complete",
     "snapshot": {
-        "snapshot_id": "da716257b3dd40bacf7e25de4420c63bbd93634d7e062c3c75418c0589c99bef",
-        "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
-        "relation_to_base": "later than base (future data)",
-        "docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+        "snapshot_id": "880f5587a118721d75ceb5eb91d86817af4e6d6b4e20ba235d3127b266641e8b",
+        "commit_sha": "ca3def85254274624c2e3909c9e36f832bb0cd05",
+        "relation_to_base": "base revision",
+        "docker_image_digest": "sha256:3ffacf2c313245d642588d4c63080c1cdd4826fb25dcb7c25c3d6d075ba87397",
         "production_scope": [
             "src",
             "action/main.py"
         ],
-        "manifest": "experiments/m4/canonical-coverage-snapshot",
+        "manifest": "experiments/m4/revision-data/snapshots/ca3def85254274624c2e3909c9e36f832bb0cd05",
         "inventory": {
-            "path": "experiments/m4/canonical-coverage-snapshot",
-            "count": 796,
-            "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+            "path": "experiments/m4/revision-data/snapshots/ca3def85254274624c2e3909c9e36f832bb0cd05",
+            "count": 784,
+            "sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c"
         }
     },
-    "base_inventory": null,
-    "head_inventory": null,
+    "base_inventory": {
+        "path": "experiments/m4/revision-data/inventories/ca3def85254274624c2e3909c9e36f832bb0cd05.txt",
+        "count": 784,
+        "sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c"
+    },
+    "head_inventory": {
+        "path": "experiments/m4/revision-data/inventories/e6928088181fb55872fa9013383a4834002c20bf.txt",
+        "count": 786,
+        "sha256": "e67d7d531d798fd309dc054dfd7149fe9071ceb4bdbd4e235934600186e4a719"
+    },
     "selection_inventory": {
-        "path": "experiments/m4/canonical-coverage-snapshot",
-        "count": 796,
-        "sha256": "b49278c9508cc5458f93fce87520d10c442f22969a4176e54ae32c9102288562"
+        "path": "experiments/m4/revision-data/inventories/e6928088181fb55872fa9013383a4834002c20bf.txt",
+        "count": 786,
+        "sha256": "e67d7d531d798fd309dc054dfd7149fe9071ceb4bdbd4e235934600186e4a719"
     },
     "changes": [
         {
@@ -91,7 +99,7 @@
             "function": "get_features_used",
             "snapshot_span": [
                 1627,
-                1778
+                1791
             ],
             "base_lines": [
                 1629,
@@ -121,8 +129,8 @@
             "file": "src/black/linegen.py",
             "function": "maybe_make_parens_invisible_in_atom",
             "snapshot_span": [
-                2850,
-                2979
+                2840,
+                2970
             ],
             "base_lines": [
                 2923,
@@ -162,10 +170,6 @@
             "reason": "Windows branch"
         },
         {
-            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
-            "reason": "subprocess coverage missing"
-        },
-        {
             "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
             "reason": "Windows subprocess branch"
         },
@@ -182,22 +186,17 @@
             "reason": "optional configuration path"
         }
     ],
-    "partial_reasons": [
-        {
-            "code": "SNAPSHOT_NOT_AT_BASE",
-            "detail": "footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is ca3def85254274624c2e3909c9e36f832bb0cd05"
-        },
-        {
-            "code": "HEAD_INVENTORY_UNAVAILABLE",
-            "detail": "tests added or removed by the fix cannot be listed"
-        }
+    "partial_reasons": [],
+    "new_tests_at_head": [
+        "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py310]",
+        "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py38]"
     ],
-    "new_tests_at_head": [],
     "deleted_tests": [],
     "not_selectable_at_head": [],
     "counts_by_reason": {
-        "COVERED_CHANGED_CODE": 517,
+        "CHANGED_TEST_DATA": 2,
+        "COVERED_CHANGED_CODE": 506,
         "COVERED_CHANGED_FILE": 27,
-        "NO_TRUSTED_FOOTPRINT": 8
+        "NO_TRUSTED_FOOTPRINT": 7
     }
 }

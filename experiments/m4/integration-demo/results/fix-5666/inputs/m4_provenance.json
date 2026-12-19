@@ -1,0 +1,134 @@
+{
+    "generator": "m4-dynamic-selection/2",
+    "fix_id": "fix-5666",
+    "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+    "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+    "selection_status": "complete",
+    "snapshot": {
+        "snapshot_id": "41f2cda0b0e259487b61b08464cf6d88852ccab9a60d92fa71bbc7ae45d2b946",
+        "commit_sha": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+        "relation_to_base": "base revision",
+        "docker_image_digest": "sha256:3bbd852cfbea363c050d1a6452427fa72a1277abc5b179c65679d4b1e52dc5fb",
+        "production_scope": [
+            "src",
+            "action/main.py"
+        ],
+        "manifest": "experiments/m4/revision-data/snapshots/a2673740565ec4c29a265c74ea93a2e6da2db79b",
+        "inventory": {
+            "path": "experiments/m4/revision-data/snapshots/a2673740565ec4c29a265c74ea93a2e6da2db79b",
+            "count": 784,
+            "sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c"
+        }
+    },
+    "base_inventory": {
+        "path": "experiments/m4/revision-data/inventories/a2673740565ec4c29a265c74ea93a2e6da2db79b.txt",
+        "count": 784,
+        "sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c"
+    },
+    "head_inventory": {
+        "path": "experiments/m4/revision-data/inventories/4799e3405c070545855722647cbc965eb527b41e.txt",
+        "count": 784,
+        "sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c"
+    },
+    "selection_inventory": {
+        "path": "experiments/m4/revision-data/inventories/4799e3405c070545855722647cbc965eb527b41e.txt",
+        "count": 784,
+        "sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c"
+    },
+    "changes": [
+        {
+            "status": "M",
+            "old_path": "CHANGES.md",
+            "new_path": "CHANGES.md",
+            "category": "ignored",
+            "handling": "ignored: documentation or CI metadata"
+        },
+        {
+            "status": "M",
+            "old_path": "src/black/trans.py",
+            "new_path": "src/black/trans.py",
+            "category": "production",
+            "handling": "function-level"
+        },
+        {
+            "status": "M",
+            "old_path": "tests/data/cases/preview_long_strings__regression.py",
+            "new_path": "tests/data/cases/preview_long_strings__regression.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'preview_long_strings__regression'"
+        }
+    ],
+    "changed_functions": [
+        {
+            "file": "src/black/trans.py",
+            "function": "StringParenStripper.do_match",
+            "snapshot_span": [
+                944,
+                1060
+            ],
+            "base_lines": [
+                1040,
+                1041,
+                1042,
+                1043,
+                1044,
+                1048
+            ],
+            "head_lines": [
+                1043,
+                1044,
+                1045,
+                1046,
+                1047,
+                1048,
+                1049,
+                1050,
+                1051,
+                1052,
+                1053,
+                1054,
+                1057
+            ]
+        }
+    ],
+    "file_level_fallback": [],
+    "full_suite_fallback": [],
+    "mandatory_fallback": [
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
+            "reason": "Windows subprocess branch"
+        },
+        {
+            "test_id": "tests/test_docs.py::test_feature_lists_are_up_to_date",
+            "reason": "documentation check"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+            "reason": "optional configuration path"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single",
+            "reason": "optional configuration path"
+        }
+    ],
+    "partial_reasons": [],
+    "new_tests_at_head": [],
+    "deleted_tests": [],
+    "not_selectable_at_head": [],
+    "counts_by_reason": {
+        "COVERED_CHANGED_CODE": 31,
+        "NO_TRUSTED_FOOTPRINT": 7
+    }
+}

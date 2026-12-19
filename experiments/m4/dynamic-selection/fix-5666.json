@@ -7,8 +7,8 @@
         "src/black/trans.py",
         "tests/data/cases/preview_long_strings__regression.py"
     ],
-    "total_tests": 796,
-    "selected_tests_count": 39,
+    "total_tests": 784,
+    "selected_tests_count": 38,
     "selected_tests": [
         {
             "test_id": "tests/test_black.py::BlackTestCase::test_code_option",
@@ -100,13 +100,6 @@
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
             "reason": "COVERED_CHANGED_CODE"
-        },
-        {
-            "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
-            "test_name": "test_docstring_with_custom_doctest_option",
-            "test_file": "tests/test_black.py",
-            "selection_method": "COVERAGE",
-            "reason": "NO_TRUSTED_FOOTPRINT"
         },
         {
             "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
@@ -284,7 +277,7 @@
             "reason": "NO_TRUSTED_FOOTPRINT"
         }
     ],
-    "selection_status": "partial",
+    "selection_status": "complete",
     "fallback": true,
-    "fallback_reason": "8 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is a2673740565ec4c29a265c74ea93a2e6da2db79b; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
+    "fallback_reason": "7 tests without trusted footprint included"
 }

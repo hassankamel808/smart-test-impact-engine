@@ -43,7 +43,11 @@ The `dynamic-selection/<fix>.json` fields are `base_commit`, `head_commit`, `cha
 
 M4 reports `selection_status: partial` whenever its coverage isn't from the base revision or the head inventory is unknown. **Proposed rule for M3:** if M3's static result is unavailable and M4's result is `partial`, select the full suite rather than `DYNAMIC_ONLY`. (`select_strategy` in `src/hybrid_selector.py` currently returns `DYNAMIC_ONLY` without checking the status. The change is M3's and the leader's to make.)
 
-## Integration demonstration (to run together)
+## Integration demonstration
+
+**Run on 2026-12-19** against M3's unmodified `origin/member_3` at `129012a`, for fix-5666. The result was 13 PASS, 1 FAIL and 5 FINDING. See [experiments/m4/integration-demo/README.md](../experiments/m4/integration-demo/README.md). The open items for M3 are listed there: pytest node IDs and relative paths in the output, static analysis on the exact checkouts, carrying M4's fallback and provenance, and the Arm C rule for a partial M4 input.
+
+The original plan:
 
 1. M4: `python experiments/m4/export_for_hybrid.py fix-5666 <M3 checkout>` prints the base and head SHAs.
 2. M3: run static analysis for exactly those SHAs, then `src/hybrid_selector.py`.

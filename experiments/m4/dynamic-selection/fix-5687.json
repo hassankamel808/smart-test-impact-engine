@@ -1581,28 +1581,28 @@
             "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
             "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
             "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]",
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
             "test_name": "test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]",
             "test_file": "tests/test_black.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_FILE"
         },
         {
             "test_id": "tests/test_black.py::test_docstring_with_custom_doctest_option",
@@ -1693,28 +1693,28 @@
             "test_name": "test_simple_format[docstring_doctest_custom_option]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_malformed]",
             "test_name": "test_simple_format[docstring_doctest_malformed]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_tabs]",
             "test_name": "test_simple_format[docstring_doctest_tabs]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[docstring_doctest_whitespace]",
             "test_name": "test_simple_format[docstring_doctest_whitespace]",
             "test_file": "tests/test_format.py",
             "selection_method": "COVERAGE",
-            "reason": "COVERED_CHANGED_CODE"
+            "reason": "CHANGED_TEST_DATA"
         },
         {
             "test_id": "tests/test_format.py::test_simple_format[docstring_newline]",
@@ -1787,7 +1787,7 @@
             "reason": "NO_TRUSTED_FOOTPRINT"
         }
     ],
-    "selection_status": "partial",
+    "selection_status": "complete",
     "fallback": true,
-    "fallback_reason": "4 tests without trusted footprint included; SNAPSHOT_NOT_AT_BASE: footprints from 0aa7ce6926f097d06e348edf89937d3f770b37f1, base is 8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa; HEAD_INVENTORY_UNAVAILABLE: tests added or removed by the fix cannot be listed"
+    "fallback_reason": "4 tests without trusted footprint included"
 }
