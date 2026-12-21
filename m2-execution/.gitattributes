@@ -6,3 +6,6 @@ Dockerfile text eol=lf
 *.sha256 text eol=lf
 artifacts/**/*.txt text eol=lf
 artifacts/**/*.md text eol=lf
+experiments/**/*.txt text eol=lf
+experiments/**/*.json text eol=lf
+experiments/**/*.patch -text

@@ -5,3 +5,5 @@ runs/
 *.tar.gz
 negtest.*/
 docker/IMAGE_DIGEST.new
+work/
+*.bundle
