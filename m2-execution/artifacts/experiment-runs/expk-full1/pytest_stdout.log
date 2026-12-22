@@ -1,0 +1,4861 @@
+black imported from: /out/stage/src/black/__init__.py
+..........................F.......................F.F........ [  7%]
+.....................................................F [ 14%]
+F..............................F...................................... [ 23%]
+............................................................s........... [ 32%]
+.......................................... [ 37%]
+............................FF.......FF..........FF..................... [ 46%]
+...........................................F............................ [ 55%]
+.........................F..............................F.....FF.....F.F [ 64%]
+F..F.......FF........................................................... [ 73%]
+....F................................................................... [ 82%]
+........................................................................ [ 91%]
+.........ss......................................................        [100%]
+=================================== FAILURES ===================================
+__________________ BlackTestCase.test_check_diff_use_together __________________
+
+self = <tests.test_black.BlackTestCase testMethod=test_check_diff_use_together>
+
+    @event_loop()
+    def test_check_diff_use_together(self) -> None:
+        with cache_dir():
+            # Files which will be reformatted.
+            src1 = get_case_path("miscellaneous", "string_quotes")
+            self.invokeBlack([str(src1), "--diff", "--check"], exit_code=1)
+            # Files which will not be reformatted.
+            src2 = get_case_path("cases", "composition")
+>           self.invokeBlack([str(src2), "--diff", "--check"])
+
+tests/test_black.py:1430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['--verbose', '--config', '/out/stage/tests/empty.toml', '/out/stage/tests/data/cases/composition.py', '--diff', '--check']
+exit_code = 0, ignore_config = True
+
+    def invokeBlack(
+        args: list[str], exit_code: int = 0, ignore_config: bool = True
+    ) -> None:
+        runner = BlackRunner()
+        if ignore_config:
+            args = ["--verbose", "--config", str(THIS_DIR / "empty.toml"), *args]
+        result = runner.invoke(black.main, args, catch_exceptions=False)
+        assert result.stdout_bytes is not None
+        assert result.stderr_bytes is not None
+        msg = (
+            f"Failed with args: {args}\n"
+            f"stdout: {result.stdout_bytes.decode()!r}\n"
+            f"stderr: {result.stderr_bytes.decode()!r}\n"
+            f"exception: {result.exception}"
+        )
+>       assert result.exit_code == exit_code, msg
+E       AssertionError: Failed with args: ['--verbose', '--config', '/out/stage/tests/empty.toml', '/out/stage/tests/data/cases/composition.py', '--diff', '--check']
+E         stdout: '--- /out/stage/tests/data/cases/composition.py\t2026-12-21 17:52:21+00:00\n+++ /out/stage/tests/data/cases/composition.py\t2026-12-21 17:55:00.314160+00:00\n@@ -49,13 +49,13 @@\n             hey_this_is_a_very_long_call, it_has_funny_attributes, really=True\n         )[OneLevelIndex]\n         get_collection(\n             hey_this_is_a_very_long_call, it_has_funny_attributes, really=True\n         )[OneLevelIndex][TwoLevelIndex][ThreeLevelIndex][FourLevelIndex]\n-        d[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][21][\n-            22\n-        ]\n+        d[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][\n+            21\n+        ][22]\n         assignment = (\n             some.rather.elaborate.rule() and another.rule.ending_with.index[123]\n         )\n \n     def easy_asserts(self) -> None:\n'
+E         stderr: 'Identified `/out/stage` as project root containing a pyproject.toml.\nFound input source: "/out/stage/tests/data/cases/composition.py"\nwould reformat /out/stage/tests/data/cases/composition.py\n\nOh no! 💥 💔 💥\n1 file would be reformatted.\n'
+E         exception: 1
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/test_black.py:138: AssertionError
+______________________ BlackTestCase.test_expression_diff ______________________
+
+self = <tests.test_black.BlackTestCase testMethod=test_expression_diff>
+
+    def test_expression_diff(self) -> None:
+        source, _ = read_data("cases", "expression.py")
+        expected, _ = read_data("cases", "expression.diff")
+        tmp_file = Path(black.dump_to_file(source))
+        diff_header = re.compile(
+            rf"{re.escape(str(tmp_file))}\t\d\d\d\d-\d\d-\d\d "
+            r"\d\d:\d\d:\d\d\.\d\d\d\d\d\d\+\d\d:\d\d"
+        )
+        try:
+            result = BlackRunner().invoke(
+                black.main, ["--diff", str(tmp_file), f"--config={EMPTY_CONFIG}"]
+            )
+            self.assertEqual(result.exit_code, 0)
+        finally:
+            os.unlink(tmp_file)
+        actual = result.stdout
+        actual = diff_header.sub(DETERMINISTIC_HEADER, actual)
+        if expected != actual:
+            dump = black.dump_to_file(actual)
+            msg = (
+                "Expected diff isn't equal to the actual. If you made changes to"
+                " expression.py and this is an anticipated difference, overwrite"
+                f" tests/data/cases/expression.diff with {dump}"
+            )
+>           self.assertEqual(expected, actual, msg)
+E           AssertionError: '--- [5842 chars]+173,199 @@\n numpy[-(c + 1) :, d]\n numpy[:, [10467 chars]ER\n' != '--- [5842 chars]+173,201 @@\n numpy[-(c + 1) :, d]\n numpy[:, [10489 chars]ER\n'
+E           Diff is 17011 characters long. Set self.maxDiff to None to see it. : Expected diff isn't equal to the actual. If you made changes to expression.py and this is an anticipated difference, overwrite tests/data/cases/expression.diff with /tmp/blk_df83ay94.log
+
+tests/test_black.py:519: AssertionError
+_______________________ BlackTestCase.test_expression_ff _______________________
+
+self = <tests.test_black.BlackTestCase testMethod=test_expression_ff>
+
+    def test_expression_ff(self) -> None:
+        source, expected = read_data("cases", "expression.py")
+        tmp_file = Path(black.dump_to_file(source))
+        try:
+            self.assertTrue(ff(tmp_file, write_back=black.WriteBack.YES))
+            actual = tmp_file.read_text(encoding="utf-8")
+        finally:
+            os.unlink(tmp_file)
+>       self.assertFormatEqual(expected, actual)
+
+tests/test_black.py:490: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/util.py:192: in assertFormatEqual
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+actual = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -6067,11 +6067,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6089,10 +6089,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+@@ -6241,11 +6243,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6263,10 +6265,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+
+--- expected
++++ actual
+@@ -209,19 +209,21 @@
+     vars_to_remove
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(models.Customer.id.asc())
+     .all()
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(
+         models.Customer.id.asc(),
+     )
+     .all()
+
+__________________________ BlackTestCase.test_piping ___________________________
+
+self = <tests.test_black.BlackTestCase testMethod=test_piping>
+
+    def test_piping(self) -> None:
+        _, source, expected = read_data_from_file(
+            PROJECT_ROOT / "src/black/__init__.py"
+        )
+        result = BlackRunner().invoke(
+            black.main,
+            [
+                "-",
+                "--fast",
+                f"--line-length={black.DEFAULT_LINE_LENGTH}",
+                f"--config={EMPTY_CONFIG}",
+            ],
+            input=BytesIO(source.encode("utf-8")),
+        )
+        self.assertEqual(result.exit_code, 0)
+>       self.assertFormatEqual(expected, result.stdout)
+
+tests/test_black.py:368: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/util.py:192: in assertFormatEqual
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'import io\nimport json\nimport os\nimport platform\nimport re\nimport sys\nimport tokenize\nimport traceback\nfrom co... import freeze_support\n\n        freeze_support()\n\n    main()\n\n\nif __name__ == "__main__":\n    patched_main()\n'
+actual = 'import io\nimport json\nimport os\nimport platform\nimport re\nimport sys\nimport tokenize\nimport traceback\nfrom co... import freeze_support\n\n        freeze_support()\n\n    main()\n\n\nif __name__ == "__main__":\n    patched_main()\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -12797,45 +12797,53 @@
+  '    '
+  'exclude'
+           EQUAL
+  ' '
+  '='
+-          test
+-            power
+-              NAME
+- ' '
++          atom
++            LPAR
++ ' '
++ '('
++            test
++              power
++                NAME
++ '\n        '
+  're_compile_maybe_verbose'
+-              trailer
+-                LPAR
+- '('
+-                NAME
++                trailer
++                  LPAR
++ '('
++                  NAME
+  'DEFAULT_EXCLUDES'
+-                RPAR
+- ')'
+-              /trailer
+-            /power
+-            NAME
++                  RPAR
++ ')'
++                /trailer
++              /power
++              NAME
+  ' '
+  'if'
+-            comparison
+-              NAME
++              comparison
++                NAME
+  ' '
+  'exclude'
+-              NAME
++                NAME
+  ' '
+  'is'
+-              NAME
++                NAME
+  ' '
+  'None'
+-            /comparison
+-            NAME
++              /comparison
++              NAME
+  ' '
+  'else'
+-            NAME
++              NAME
+  ' '
+  'exclude'
+-          /test
++            /test
++            RPAR
++ '\n    '
++ ')'
++          /atom
+         /expr_stmt
+         NEWLINE
+  '\n'
+       /simple_stmt
+       simple_stmt
+@@ -19185,53 +19193,61 @@
+  '        '
+  'stream'
+               EQUAL
+  ' '
+  '='
+-              test
+-                power
+-                  NAME
+- ' '
++              atom
++                LPAR
++ ' '
++ '('
++                test
++                  power
++                    NAME
++ '\n            '
+  'wrap_stream_for_windows'
+-                  trailer
+-                    LPAR
+- '('
+-                    power
++                    trailer
++                      LPAR
++ '('
++                      power
++                        NAME
++ 'sys'
++                        trailer
++                          DOT
++ '.'
++                          NAME
++ 'stdout'
++                        /trailer
++                      /power
++                      RPAR
++ ')'
++                    /trailer
++                  /power
++                  NAME
++ ' '
++ 'if'
++                  NAME
++ ' '
++ 'wrap_for_windows'
++                  NAME
++ ' '
++ 'else'
++                  power
++                    NAME
++ ' '
++ 'sys'
++                    trailer
++                      DOT
++ '.'
+                       NAME
+- 'sys'
+-                      trailer
+-                        DOT
+- '.'
+-                        NAME
+  'stdout'
+-                      /trailer
+-                    /power
+-                    RPAR
+- ')'
+-                  /trailer
+-                /power
+-                NAME
+- ' '
+- 'if'
+-                NAME
+- ' '
+- 'wrap_for_windows'
+-                NAME
+- ' '
+- 'else'
+-                power
+-                  NAME
+- ' '
+- 'sys'
+-                  trailer
+-                    DOT
+- '.'
+-                    NAME
+- 'stdout'
+-                  /trailer
+-                /power
+-              /test
++                    /trailer
++                  /power
++                /test
++                RPAR
++ '\n        '
++ ')'
++              /atom
+             /expr_stmt
+             NEWLINE
+  '\n'
+           /simple_stmt
+           simple_stmt
+@@ -19289,10 +19305,11 @@
+             trailer
+               LPAR
+  '('
+               arglist
+                 NAME
++ '\n        '
+  'buffer'
+                 COMMA
+  ','
+                 argument
+                   NAME
+@@ -19325,10 +19342,11 @@
+                   NAME
+  'True'
+                 /argument
+               /arglist
+               RPAR
++ '\n    '
+  ')'
+             /trailer
+           /power
+         /expr_stmt
+         NEWLINE
+@@ -30777,11 +30795,11 @@
+               NAME
+  '\n        '
+  'version'
+               comp_for
+                 NAME
+- ' '
++ '\n        '
+  'for'
+                 NAME
+  ' '
+  'version'
+                 NAME
+@@ -30790,11 +30808,11 @@
+                 NAME
+  ' '
+  'TargetVersion'
+                 comp_if
+                   NAME
+- ' '
++ '\n        '
+  'if'
+                   comparison
+                     NAME
+  ' '
+  'features'
+
+--- expected
++++ actual
+@@ -855,11 +855,13 @@
+ 
+     assert (
+         root is None or root.is_absolute()
+     ), f"INTERNAL ERROR: `root` must be absolute but is {root}"
+     using_default_exclude = exclude is None
+-    exclude = re_compile_maybe_verbose(DEFAULT_EXCLUDES) if exclude is None else exclude
++    exclude = (
++        re_compile_maybe_verbose(DEFAULT_EXCLUDES) if exclude is None else exclude
++    )
+     gitignore: dict[Path, GitIgnoreSpec] | None = None
+     root_gitignore = get_gitignore(root)
+ 
+     for s in src:
+         if s == "-" and stdin_filename:
+@@ -1198,15 +1200,19 @@
+     """
+     buffer = getattr(sys.stdout, "buffer", None)
+     if buffer is None:
+         if newline != "\n":
+             content = content.replace("\n", newline)
+-        stream = wrap_stream_for_windows(sys.stdout) if wrap_for_windows else sys.stdout
++        stream = (
++            wrap_stream_for_windows(sys.stdout) if wrap_for_windows else sys.stdout
++        )
+         stream.write(content)
+         return
+ 
+-    f = io.TextIOWrapper(buffer, encoding=encoding, newline=newline, write_through=True)
++    f = io.TextIOWrapper(
++        buffer, encoding=encoding, newline=newline, write_through=True
++    )
+     wrapped = wrap_stream_for_windows(f) if wrap_for_windows else f
+     wrapped.write(content)
+     f.detach()
+ 
+ 
+@@ -1816,11 +1822,13 @@
+     node: Node, *, future_imports: set[str] | None = None
+ ) -> set[TargetVersion]:
+     """Detect the version to target based on the nodes used."""
+     features = get_features_used(node, future_imports=future_imports)
+     return {
+-        version for version in TargetVersion if features <= VERSION_TO_FEATURES[version]
++        version
++        for version in TargetVersion
++        if features <= VERSION_TO_FEATURES[version]
+     }
+ 
+ 
+ def get_future_imports(node: Node) -> set[str]:
+     """Return a set of __future__ imports in the file."""
+
+________________________ BlackTestCase.test_piping_diff ________________________
+
+self = <tests.test_black.BlackTestCase testMethod=test_piping_diff>
+
+    def test_piping_diff(self) -> None:
+        diff_header = re.compile(
+            r"(STDIN|STDOUT)\t\d\d\d\d-\d\d-\d\d \d\d:\d\d:\d\d\.\d\d\d\d\d\d"
+            r"\+\d\d:\d\d"
+        )
+        source, _ = read_data("cases", "expression.py")
+        expected, _ = read_data("cases", "expression.diff")
+        args = [
+            "-",
+            "--fast",
+            f"--line-length={black.DEFAULT_LINE_LENGTH}",
+            "--diff",
+            f"--config={EMPTY_CONFIG}",
+        ]
+        result = BlackRunner().invoke(
+            black.main, args, input=BytesIO(source.encode("utf-8"))
+        )
+        self.assertEqual(result.exit_code, 0)
+        actual = diff_header.sub(DETERMINISTIC_HEADER, result.stdout)
+        actual = actual.rstrip() + "\n"  # the diff output has a trailing space
+>       self.assertEqual(expected, actual)
+E       AssertionError: '--- [5842 chars]+173,199 @@\n numpy[-(c + 1) :, d]\n numpy[:, [10467 chars]ER\n' != '--- [5842 chars]+173,201 @@\n numpy[-(c + 1) :, d]\n numpy[:, [10489 chars]ER\n'
+E       Diff is 17011 characters long. Set self.maxDiff to None to see it.
+
+tests/test_black.py:393: AssertionError
+_________________ BlackTestCase.test_skip_magic_trailing_comma _________________
+
+self = <tests.test_black.BlackTestCase testMethod=test_skip_magic_trailing_comma>
+
+    def test_skip_magic_trailing_comma(self) -> None:
+        source, _ = read_data("cases", "expression")
+        expected, _ = read_data(
+            "miscellaneous", "expression_skip_magic_trailing_comma.diff"
+        )
+        tmp_file = Path(black.dump_to_file(source))
+        diff_header = re.compile(
+            rf"{re.escape(str(tmp_file))}\t\d\d\d\d-\d\d-\d\d "
+            r"\d\d:\d\d:\d\d\.\d\d\d\d\d\d\+\d\d:\d\d"
+        )
+        try:
+            result = BlackRunner().invoke(
+                black.main, ["-C", "--diff", str(tmp_file), f"--config={EMPTY_CONFIG}"]
+            )
+            self.assertEqual(result.exit_code, 0)
+        finally:
+            os.unlink(tmp_file)
+        actual = result.stdout
+        actual = diff_header.sub(DETERMINISTIC_HEADER, actual)
+        actual = actual.rstrip() + "\n"  # the diff output has a trailing space
+        if expected != actual:
+            dump = black.dump_to_file(actual)
+            msg = (
+                "Expected diff isn't equal to the actual. If you made changes to"
+                " expression.py and this is an anticipated difference, overwrite"
+                " tests/data/miscellaneous/expression_skip_magic_trailing_comma.diff"
+                f" with {dump}"
+            )
+>           self.assertEqual(expected, actual, msg)
+E           AssertionError: '--- [5755 chars]56,197 @@\n numpy[-(c + 1) :, d]\n numpy[:, l[[10446 chars]ER\n' != '--- [5755 chars]56,199 @@\n numpy[-(c + 1) :, d]\n numpy[:, l[[10468 chars]ER\n'
+E           Diff is 16886 characters long. Set self.maxDiff to None to see it. : Expected diff isn't equal to the actual. If you made changes to expression.py and this is an anticipated difference, overwrite tests/data/miscellaneous/expression_skip_magic_trailing_comma.diff with /tmp/blk_aflswhcn.log
+
+tests/test_black.py:672: AssertionError
+_______________________ test_simple_format[composition] ________________________
+
+filename = 'composition'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'class C:\n    def test(self) -> None:\n        with patch("black.out", print):\n            self.assertEqual(\n      ...               key7: value7,\n                key8: value8,\n                key9: value9,\n            }\n        )\n'
+actual = 'class C:\n    def test(self) -> None:\n        with patch("black.out", print):\n            self.assertEqual(\n      ...               key7: value7,\n                key8: value8,\n                key9: value9,\n            }\n        )\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -960,22 +960,22 @@
+               /trailer
+               trailer
+                 LSQB
+  '['
+                 NUMBER
++ '\n            '
+  '21'
+                 RSQB
++ '\n        '
+  ']'
+               /trailer
+               trailer
+                 LSQB
+  '['
+                 NUMBER
+- '\n            '
+  '22'
+                 RSQB
+- '\n        '
+  ']'
+               /trailer
+             /power
+             NEWLINE
+  '\n'
+
+--- expected
++++ actual
+@@ -49,13 +49,13 @@
+             hey_this_is_a_very_long_call, it_has_funny_attributes, really=True
+         )[OneLevelIndex]
+         get_collection(
+             hey_this_is_a_very_long_call, it_has_funny_attributes, really=True
+         )[OneLevelIndex][TwoLevelIndex][ThreeLevelIndex][FourLevelIndex]
+-        d[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][21][
+-            22
+-        ]
++        d[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][
++            21
++        ][22]
+         assignment = (
+             some.rather.elaborate.rule() and another.rule.ending_with.index[123]
+         )
+ 
+     def easy_asserts(self) -> None:
+
+______________ test_simple_format[composition_no_trailing_comma] _______________
+
+filename = 'composition_no_trailing_comma'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'class C:\n    def test(self) -> None:\n        with patch("black.out", print):\n            self.assertEqual(\n      ...               key7: value7,\n                key8: value8,\n                key9: value9,\n            }\n        )\n'
+actual = 'class C:\n    def test(self) -> None:\n        with patch("black.out", print):\n            self.assertEqual(\n      ...               key7: value7,\n                key8: value8,\n                key9: value9,\n            }\n        )\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -960,22 +960,22 @@
+               /trailer
+               trailer
+                 LSQB
+  '['
+                 NUMBER
++ '\n            '
+  '21'
+                 RSQB
++ '\n        '
+  ']'
+               /trailer
+               trailer
+                 LSQB
+  '['
+                 NUMBER
+- '\n            '
+  '22'
+                 RSQB
+- '\n        '
+  ']'
+               /trailer
+             /power
+             NEWLINE
+  '\n'
+
+--- expected
++++ actual
+@@ -49,13 +49,13 @@
+             hey_this_is_a_very_long_call, it_has_funny_attributes, really=True
+         )[OneLevelIndex]
+         get_collection(
+             hey_this_is_a_very_long_call, it_has_funny_attributes, really=True
+         )[OneLevelIndex][TwoLevelIndex][ThreeLevelIndex][FourLevelIndex]
+-        d[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][21][
+-            22
+-        ]
++        d[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][
++            21
++        ][22]
+         assignment = (
+             some.rather.elaborate.rule() and another.rule.ending_with.index[123]
+         )
+ 
+     def easy_asserts(self) -> None:
+
+________________________ test_simple_format[docstring] _________________________
+
+filename = 'docstring'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '"""Module docstring.\n\n......................................................................................\n"""\n...\n\n\ndef foo():\n    """\n    Docstring with a backslash followed by a space\\ \n    and then another line\n    """\n'
+actual = '"""Module docstring.\n\n......................................................................................\n"""\n...\n\n\ndef foo():\n    """\n    Docstring with a backslash followed by a space\\ \n    and then another line\n    """\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -1153,11 +1153,11 @@
+       INDENT
+  ''
+       simple_stmt
+         STRING
+  '    '
+- '"""first line-----------------------------------------------------------------------\n\n    second line----------------------------------------------------------------------"""'
++ '"""first line-----------------------------------------------------------------------\n\n    second line----------------------------------------------------------------------\n    """'
+         NEWLINE
+  '\n'
+       /simple_stmt
+       DEDENT
+  ''
+
+--- expected
++++ actual
+@@ -213,11 +213,12 @@
+ 
+ 
+ def multiline_docstring_at_line_limit():
+     """first line-----------------------------------------------------------------------
+ 
+-    second line----------------------------------------------------------------------"""
++    second line----------------------------------------------------------------------
++    """
+ 
+ 
+ def stable_quote_normalization_with_immediate_inner_single_quote(self):
+     """'<text here>
+ 
+
+________________________ test_simple_format[docstring2] ________________________
+
+filename = 'docstring2'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'def docstring_almost_at_line_limit():\n    """long docstring............................................................g_over_line_limit2():\n    "We do not want to put the closing quote on a new line as that is invalid (see GH-3141)."\n'
+actual = 'def docstring_almost_at_line_limit():\n    """long docstring............................................................g_over_line_limit2():\n    "We do not want to put the closing quote on a new line as that is invalid (see GH-3141)."\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -223,11 +223,11 @@
+       INDENT
+  ''
+       simple_stmt
+         STRING
+  '    '
+- '"""first line-----------------------------------------------------------------------\n\n    second line----------------------------------------------------------------------"""'
++ '"""first line-----------------------------------------------------------------------\n\n    second line----------------------------------------------------------------------\n    """'
+         NEWLINE
+  '\n'
+       /simple_stmt
+       DEDENT
+  ''
+
+--- expected
++++ actual
+@@ -30,11 +30,12 @@
+ 
+ 
+ def multiline_docstring_at_line_limit():
+     """first line-----------------------------------------------------------------------
+ 
+-    second line----------------------------------------------------------------------"""
++    second line----------------------------------------------------------------------
++    """
+ 
+ 
+ def multiline_docstring_at_line_limit_with_prefix():
+     f"""first line----------------------------------------------------------------------
+ 
+
+_______________________ test_simple_format[expression0] ________________________
+
+filename = 'expression'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+actual = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -6067,11 +6067,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6089,10 +6089,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+@@ -6241,11 +6243,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6263,10 +6265,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+
+--- expected
++++ actual
+@@ -209,19 +209,21 @@
+     vars_to_remove
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(models.Customer.id.asc())
+     .all()
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(
+         models.Customer.id.asc(),
+     )
+     .all()
+
+_______________________ test_simple_format[expression1] ________________________
+
+filename = 'expression'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+actual = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -6067,11 +6067,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6089,10 +6089,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+@@ -6241,11 +6243,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6263,10 +6265,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+
+--- expected
++++ actual
+@@ -209,19 +209,21 @@
+     vars_to_remove
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(models.Customer.id.asc())
+     .all()
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(
+         models.Customer.id.asc(),
+     )
+     .all()
+
+_________________ test_simple_format[function_trailing_comma] __________________
+
+filename = 'function_trailing_comma'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'def f(\n    a,\n):\n    d = {\n        "key": "value",\n    }\n    tup = (1,)\n\n\ndef f2(\n    a,\n    b,\n):\n    d...    pass\n\n\nvariable: (  # annotation\n    because\n    # why not\n)\n\nvariable: (\n    because\n    # why not\n)\n'
+actual = 'def f(\n    a,\n):\n    d = {\n        "key": "value",\n    }\n    tup = (1,)\n\n\ndef f2(\n    a,\n    b,\n):\n    d...    pass\n\n\nvariable: (  # annotation\n    because\n    # why not\n)\n\nvariable: (\n    because\n    # why not\n)\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -726,13 +726,21 @@
+  ')'
+     /parameters
+     RARROW
+  ' '
+  '->'
+-    NAME
+- ' '
++    atom
++      LPAR
++ ' '
++ '('
++      NAME
++ '\n    '
+  'another_case_of_returning_a_deeply_nested_import_of_a_type_i_suppose_cause_why_not'
++      RPAR
++ '\n'
++ ')'
++    /atom
+     COLON
+  ':'
+     suite
+       NEWLINE
+  '\n'
+
+--- expected
++++ actual
+@@ -74,11 +74,13 @@
+     pass
+ 
+ 
+ def some_method_with_a_really_long_name(
+     very_long_parameter_so_yeah: str, another_long_parameter: int
+-) -> another_case_of_returning_a_deeply_nested_import_of_a_type_i_suppose_cause_why_not:
++) -> (
++    another_case_of_returning_a_deeply_nested_import_of_a_type_i_suppose_cause_why_not
++):
+     pass
+ 
+ 
+ def func() -> (
+     also_super_long_type_annotation_that_may_cause_an_AST_related_crash_in_black(
+
+_________________ test_simple_format[pattern_matching_extras] __________________
+
+filename = 'pattern_matching_extras'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'import match\n\nmatch something:\n    case [a as b]:\n        print(b)\n    case [a as b, c, d, e as f]:\n        pri...Foo(\n        normal=x, perhaps=[list, {"x": d, "y": 1.0}] as y, otherwise=something, q=t as u\n    ):\n        pass\n'
+actual = 'import match\n\nmatch something:\n    case [a as b]:\n        print(b)\n    case [a as b, c, d, e as f]:\n        pri...     perhaps=[list, {"x": d, "y": 1.0}] as y,\n        otherwise=something,\n        q=t as u,\n    ):\n        pass\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -751,37 +751,39 @@
+  '\n        '
+  'match'
+                 COMMA
+  ','
+                 NAME
+- ' '
++ '\n        '
+  'case'
+                 COMMA
+  ','
+                 NAME
+- ' '
++ '\n        '
+  'match'
+                 COMMA
+  ','
+                 NAME
+- ' '
++ '\n        '
+  'looooooooooooooooooooooooooooooooooooong'
+                 COMMA
+  ','
+                 NAME
+- ' '
++ '\n        '
+  'match'
+                 COMMA
+  ','
+                 NAME
+- ' '
++ '\n        '
+  'case'
+                 COMMA
+  ','
+                 NAME
+- ' '
+- 'match'
++ '\n        '
++ 'match'
++                COMMA
++ ','
+               /arglist
+               RPAR
+  '\n    '
+  ')'
+             /trailer
+@@ -1673,11 +1675,11 @@
+             /argument
+             COMMA
+  ','
+             argument
+               NAME
+- ' '
++ '\n        '
+  'perhaps'
+               EQUAL
+  '='
+               asexpr_test
+                 atom
+@@ -1728,22 +1730,22 @@
+             /argument
+             COMMA
+  ','
+             argument
+               NAME
+- ' '
++ '\n        '
+  'otherwise'
+               EQUAL
+  '='
+               NAME
+  'something'
+             /argument
+             COMMA
+  ','
+             argument
+               NAME
+- ' '
++ '\n        '
+  'q'
+               EQUAL
+  '='
+               asexpr_test
+                 NAME
+@@ -1754,10 +1756,12 @@
+                 NAME
+  ' '
+  'u'
+               /asexpr_test
+             /argument
++            COMMA
++ ','
+           /arglist
+           RPAR
+  '\n    '
+  ')'
+         /trailer
+
+--- expected
++++ actual
+@@ -37,11 +37,17 @@
+ 
+ 
+ match match(
+     case,
+     match(
+-        match, case, match, looooooooooooooooooooooooooooooooooooong, match, case, match
++        match,
++        case,
++        match,
++        looooooooooooooooooooooooooooooooooooong,
++        match,
++        case,
++        match,
+     ),
+     case,
+ ):
+     case case(
+         match=case,
+@@ -94,8 +100,11 @@
+         print("no match", "\n")
+ 
+ 
+ match bar1:
+     case Foo(
+-        normal=x, perhaps=[list, {"x": d, "y": 1.0}] as y, otherwise=something, q=t as u
++        normal=x,
++        perhaps=[list, {"x": d, "y": 1.0}] as y,
++        otherwise=something,
++        q=t as u,
+     ):
+         pass
+
+____________________ test_simple_format[preview_comments7] _____________________
+
+filename = 'preview_comments7'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'from .config import (\n    Any,\n    Bool,\n    ConfigType,\n    ConfigTypeAttributes,\n    Int,\n    Path,\n    #  S...ry very very very very very very very very very very"\n        " very long string literal"\n    )  # type: ignore\n}\n'
+actual = 'from .config import (\n    Any,\n    Bool,\n    ConfigType,\n    ConfigTypeAttributes,\n    Int,\n    Path,\n    #  S...ry very very very very very very very very very very"\n        " very long string literal"\n    )  # type: ignore\n}\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -925,14 +925,17 @@
+  '\n                '
+  '('
+                           atom
+                             STRING
+  '\n                    '
+- '"\'\' is an invalid value for Version. Error: This field is required."'
+-                            STRING
+- '\n                    '
+- '" see https://packaging.python.org/specifications/core-metadata"'
++ '"\'\' is an invalid value for Version. Error: This field is"'
++                            STRING
++ '\n                    '
++ '" required. see"'
++                            STRING
++ '\n                    '
++ '" https://packaging.python.org/specifications/core-metadata"'
+                           /atom
+                           RPAR
+  '\n                '
+  ')'
+                         /atom
+
+--- expected
++++ actual
+@@ -123,12 +123,13 @@
+             ),
+             # version errors.
+             (
+                 {"metadata_version": "1.2", "name": "example"},
+                 (
+-                    "'' is an invalid value for Version. Error: This field is required."
+-                    " see https://packaging.python.org/specifications/core-metadata"
++                    "'' is an invalid value for Version. Error: This field is"
++                    " required. see"
++                    " https://packaging.python.org/specifications/core-metadata"
+                 ),
+             ),
+             (
+                 {"metadata_version": "1.2", "name": "example", "version": "dog"},
+                 (
+
+____ test_simple_format[preview_hug_parens_with_braces_and_square_brackets] ____
+
+filename = 'preview_hug_parens_with_braces_and_square_brackets'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'def foo_brackets(request):\n    return JsonResponse({\n        "var_1": foo,\n        "var_2": bar,\n    })\n\n\ndef ...# Foobar\n        container in xs_by_y[foo]\n        # Foobar\n        for individual in container["nested"]\n    ])\n'
+actual = 'def foo_brackets(request):\n    return JsonResponse({\n        "var_1": foo,\n        "var_2": bar,\n    })\n\n\ndef ...# Foobar\n        container in xs_by_y[foo]\n        # Foobar\n        for individual in container["nested"]\n    ])\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -803,14 +803,14 @@
+       trailer
+         LPAR
+  '('
+         atom
+           LSQB
+- '\n    '
+  '['
+           listmaker
+             NAME
++ '\n    '
+  'x'
+             old_comp_for
+               NAME
+  ' '
+  'for'
+@@ -824,14 +824,14 @@
+  ' '
+  '"long line long line long line long line long line long line long line"'
+             /old_comp_for
+           /listmaker
+           RSQB
++ '\n'
+  ']'
+         /atom
+         RPAR
+- '\n'
+  ')'
+       /trailer
+     /power
+     NEWLINE
+  '\n'
+@@ -876,13 +876,21 @@
+  ' '
+  'x'
+                     NAME
+  ' '
+  'in'
+-                    STRING
+- ' '
++                    atom
++                      LPAR
++ ' '
++ '('
++                      STRING
++ '\n            '
+  '"long line long line long line long line long line long line long line"'
++                      RPAR
++ '\n        '
++ ')'
++                    /atom
+                   /old_comp_for
+                 /listmaker
+                 RSQB
+  '\n    '
+  ']'
+@@ -1495,11 +1503,11 @@
+               NAME
+  ' '
+  'y'
+               comp_for
+                 NAME
+- ' '
++ '\n    '
+  'for'
+                 exprlist
+                   NAME
+  ' '
+  'x'
+@@ -1558,41 +1566,47 @@
+  '\n# Edge case when deciding whether to hug the brackets without inner content.\n'
+  'very_very_very_long_variable'
+       EQUAL
+  ' '
+  '='
+-      power
+-        NAME
+- ' '
++      atom
++        LPAR
++ ' '
++ '('
++        power
++          NAME
++ '\n    '
+  'very_very_very_long_module'
+-        trailer
+-          DOT
++          trailer
++            DOT
+  '.'
+-          NAME
++            NAME
+  'VeryVeryVeryVeryLongClassName'
+-        /trailer
+-        trailer
+-          LPAR
+- '('
+-          atom
+-            LSQB
+- '\n    '
+- '['
++          /trailer
++          trailer
++            LPAR
++ '('
+             atom
+               LSQB
+  '['
++              atom
++                LSQB
++ '['
++                RSQB
++ ']'
++              /atom
+               RSQB
+  ']'
+             /atom
+-            RSQB
+- ']'
+-          /atom
+-          RPAR
+- '\n'
+- ')'
+-        /trailer
+-      /power
++            RPAR
++ ')'
++          /trailer
++        /power
++        RPAR
++ '\n'
++ ')'
++      /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+   /simple_stmt
+   for_stmt
+
+--- expected
++++ actual
+@@ -109,18 +109,20 @@
+     ]
+     # preserve me
+ )
+ 
+ func([x for x in "short line"])
+-func(
+-    [x for x in "long line long line long line long line long line long line long line"]
+-)
++func([
++    x for x in "long line long line long line long line long line long line long line"
++])
+ func([
+     x
+     for x in [
+         x
+-        for x in "long line long line long line long line long line long line long line"
++        for x in (
++            "long line long line long line long line long line long line long line"
++        )
+     ]
+ ])
+ 
+ foooooooooooooooooooo(
+     [{c: n + 1 for c in range(256)} for n in range(100)] + [{}], {size}
+@@ -158,16 +160,17 @@
+     "ccccccccccccccccccccccccccccccccc": 3,
+     **other,
+ })
+ 
+ foo(**{
+-    x: y for x, y in enumerate(["long long long long line", "long long long long line"])
++    x: y
++    for x, y in enumerate(["long long long long line", "long long long long line"])
+ })
+ 
+ # Edge case when deciding whether to hug the brackets without inner content.
+-very_very_very_long_variable = very_very_very_long_module.VeryVeryVeryVeryLongClassName(
+-    [[]]
++very_very_very_long_variable = (
++    very_very_very_long_module.VeryVeryVeryVeryLongClassName([[]])
+ )
+ 
+ for foo in ["a", "b"]:
+     output.extend([
+         individual
+
+_ test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1] _
+
+filename = 'preview_hug_parens_with_braces_and_square_brackets_no_ll1'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '# split out from preview_hug_parens_with_brackes_and_square_brackets, as it produces\n# different code on the second ... long line",\n    "long long long line",\n    "long long long long line",\n    "long long long long long line",\n]]]\n'
+actual = '# split out from preview_hug_parens_with_brackes_and_square_brackets, as it produces\n# different code on the second ... long line",\n    "long long long line",\n    "long long long long line",\n    "long long long long long line",\n]]]\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -330,51 +330,53 @@
+       trailer
+         LPAR
+  '('
+         atom
+           LBRACE
+- '\n    '
+  '{'
+           dictsetmaker
+             STRING
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
+           /dictsetmaker
+           RBRACE
++ '\n'
+  '}'
+         /atom
+         RPAR
+- '\n'
+  ')'
+       /trailer
+     /power
+     NEWLINE
+  '\n'
+@@ -386,51 +388,53 @@
+       trailer
+         LPAR
+  '('
+         atom
+           LPAR
+- '\n    '
+  '('
+           testlist_gexp
+             STRING
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
+           /testlist_gexp
+           RPAR
+- ')'
+-        /atom
+-        RPAR
+- '\n'
++ '\n'
++ ')'
++        /atom
++        RPAR
+  ')'
+       /trailer
+     /power
+     NEWLINE
+  '\n'
+@@ -442,51 +446,53 @@
+       trailer
+         LPAR
+  '('
+         atom
+           LSQB
+- '\n    '
+  '['
+           listmaker
+             STRING
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
+           /listmaker
+           RSQB
+- ']'
+-        /atom
+-        RPAR
+- '\n'
++ '\n'
++ ']'
++        /atom
++        RPAR
+  ')'
+       /trailer
+     /power
+     NEWLINE
+  '\n'
+@@ -498,55 +504,57 @@
+       trailer
+         LPAR
+  '('
+         argument
+           DOUBLESTAR
+- '\n    '
+  '**'
+           atom
+             LBRACE
+  '{'
+             dictsetmaker
+               STRING
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
+  '"fit---"'
++              COMMA
++ ','
+             /dictsetmaker
+             RBRACE
++ '\n'
+  '}'
+           /atom
+         /argument
+         RPAR
+- '\n'
+  ')'
+       /trailer
+     /power
+     NEWLINE
+  '\n'
+@@ -558,55 +566,57 @@
+       trailer
+         LPAR
+  '('
+         argument
+           STAR
+- '\n    '
+  '*'
+           atom
+             LPAR
+  '('
+             testlist_gexp
+               STRING
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
+- '"fit line"'
+-              COMMA
+- ','
+-              STRING
+- ' '
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
++ '"fit line"'
++              COMMA
++ ','
++              STRING
++ '\n    '
+  '"fit----"'
++              COMMA
++ ','
+             /testlist_gexp
+             RPAR
++ '\n'
+  ')'
+           /atom
+         /argument
+         RPAR
+- '\n'
+  ')'
+       /trailer
+     /power
+     NEWLINE
+  '\n'
+@@ -622,51 +632,53 @@
+         LSQB
+  ' '
+  '['
+         atom
+           LBRACE
+- '\n    '
+  '{'
+           dictsetmaker
+             STRING
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
+           /dictsetmaker
+           RBRACE
++ '\n'
+  '}'
+         /atom
+         RSQB
+- '\n'
+  ']'
+       /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+@@ -682,51 +694,53 @@
+         LSQB
+  ' '
+  '['
+         atom
+           LPAR
+- '\n    '
+  '('
+           testlist_gexp
+             STRING
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
+           /testlist_gexp
+           RPAR
++ '\n'
+  ')'
+         /atom
+         RSQB
+- '\n'
+  ']'
+       /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+@@ -742,51 +756,53 @@
+         LSQB
+  ' '
+  '['
+         atom
+           LSQB
+- '\n    '
+  '['
+           listmaker
+             STRING
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
+-            COMMA
+- ','
+-            STRING
+- ' '
+- '"fit line"'
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
++            STRING
++ '\n    '
++ '"fit line"'
++            COMMA
++ ','
+           /listmaker
+           RSQB
++ '\n'
+  ']'
+         /atom
+         RSQB
+- '\n'
+  ']'
+       /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+
+--- expected
++++ actual
+@@ -43,34 +43,82 @@
+     "long long long long long line",
+ ]])
+ 
+ 
+ # Do not hug if the argument fits on a single line.
+-func(
+-    {"fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit line"}
+-)
+-func(
+-    ("fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit line")
+-)
+-func(
+-    ["fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit line"]
+-)
+-func(
+-    **{"fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit---"}
+-)
+-func(
+-    *("fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit----")
+-)
+-array = [
+-    {"fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit line"}
+-]
+-array = [
+-    ("fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit line")
+-]
+-array = [
+-    ["fit line", "fit line", "fit line", "fit line", "fit line", "fit line", "fit line"]
+-]
++func({
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++})
++func((
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++))
++func([
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++])
++func(**{
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit---",
++})
++func(*(
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit----",
++))
++array = [{
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++}]
++array = [(
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++)]
++array = [[
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++    "fit line",
++]]
+ 
+ nested_array = [[[
+     "long line",
+     "long long line",
+     "long long long line",
+
+___________________ test_simple_format[preview_long_strings] ___________________
+
+filename = 'preview_long_strings'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'x = (\n    "This is a really long string that can\'t possibly be expected to fit all together"\n    " on one line. In...xxxxxxx_xxxx",\n}\nx = {\n    "xx_xxxxx_xxxxxxxxxx_xxxxxxxxx_xx": "xx:xxxxxxxxxxxxxxxxx_xxxxx_xxxxxxx_xxxxxxxxxx"\n}\n'
+actual = 'x = (\n    "This is a really long string that can\'t possibly be expected to fit all together"\n    " on one line. In...xxxxxxx_xxxx",\n}\nx = {\n    "xx_xxxxx_xxxxxxxxxx_xxxxxxxxx_xx": "xx:xxxxxxxxxxxxxxxxx_xxxxx_xxxxxxx_xxxxxxxxxx"\n}\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -829,14 +829,14 @@
+               STRING
+  '\n        '
+  '"This is a really long string that can\'t possibly be expected to fit all"'
+               STRING
+  '\n        '
+- '" together on one line. Also it is inside a set literal, so it\'s expected to be"'
+-              STRING
+- '\n        '
+- '" wrapped in parens when splitting to avoid implicit str concatenation."'
++ '" together on one line. Also it is inside a set literal, so it\'s expected to"'
++              STRING
++ '\n        '
++ '" be wrapped in parens when splitting to avoid implicit str concatenation."'
+             /atom
+             RPAR
+  '\n    '
+  ')'
+           /atom
+@@ -1096,17 +1096,17 @@
+  '\n# Test case for https://github.com/psf/black/issues/4912 - unassigned long string with trailing comma\n'
+  '('
+         atom
+           STRING
+  '\n    '
+- '"A long string literal that is not assigned to a variable, exceeds line length when"'
+-          STRING
+- '\n    '
+- '" string-processing is enabled, and has a trailing comma (to make it a one-item"'
+-          STRING
+- '\n    '
+- '" tuple)"'
++ '"A long string literal that is not assigned to a variable, exceeds line length"'
++          STRING
++ '\n    '
++ '" when string-processing is enabled, and has a trailing comma (to make it a"'
++          STRING
++ '\n    '
++ '" one-item tuple)"'
+         /atom
+         RPAR
+  '\n'
+  ')'
+       /atom
+@@ -1832,30 +1832,33 @@
+             FSTRING_END
+  '"'
+           /fstring
+           STRING
+  '\n    '
+- '" {black}. But boy they sure are handy. The problem is that some lines will need"'
++ '" {black}. But boy they sure are handy. The problem is that some lines will"'
+           fstring
+             FSTRING_START
+  '\n    '
+  'f"'
+             FSTRING_MIDDLE
+- " to have the 'f' whereas others do not. This "
++ " need to have the 'f' whereas others do not. This "
+             fstring_replacement_field
+               LBRACE
+  '{'
+               NAME
+  'line'
+               RBRACE
+  '}'
+             /fstring_replacement_field
+             FSTRING_MIDDLE
+- ', for example, needs one.'
++ ', for example, needs'
+             FSTRING_END
+  '"'
+           /fstring
++          STRING
++ '\n    '
++ '" one."'
+         /atom
+         RPAR
+  '\n'
+  ')'
+       /atom
+@@ -1948,14 +1951,14 @@
+  '('
+           arglist
+             atom
+               STRING
+  '\n    '
+- '"Long lines with inline comments which are apart of (and not the only member of) an"'
+-              STRING
+- '\n    '
+- '" argument list should have their comments appended to the reformatted string\'s"'
++ '"Long lines with inline comments which are apart of (and not the only member of)"'
++              STRING
++ '\n    '
++ '" an argument list should have their comments appended to the reformatted string\'s"'
+               STRING
+  '\n    '
+  '" enclosing left parentheses."'
+             /atom
+             COMMA
+@@ -2816,14 +2819,14 @@
+  ' '
+  '('
+         atom
+           STRING
+  '\n    '
+- '"This is a really \'long\' string with \\"embedded double quotes\\" and \'single\' quotes"'
+-          STRING
+- '\n    '
+- '\' that also handles checking for an odd number of backslashes \\\\", like\''
++ '"This is a really \'long\' string with \\"embedded double quotes\\" and \'single\'"'
++          STRING
++ '\n    '
++ '\' quotes that also handles checking for an odd number of backslashes \\\\", like\''
+           STRING
+  '\n    '
+  '" this...\\\\\\\\\\\\"'
+         /atom
+         RPAR
+@@ -2931,14 +2934,14 @@
+               STRING
+  '\n        '
+  '"This is a really long string that can\'t possibly be expected to fit all"'
+               STRING
+  '\n        '
+- '" together on one line. In fact it may even take up three or more lines... like"'
+-              STRING
+- '\n        '
+- '" four or five... but probably just three."'
++ '" together on one line. In fact it may even take up three or more lines..."'
++              STRING
++ '\n        '
++ '" like four or five... but probably just three."'
+             /atom
+             RPAR
+  '\n    '
+  ')'
+           /atom
+@@ -2979,20 +2982,20 @@
+  'string'
+               RBRACE
+  '}'
+             /fstring_replacement_field
+             FSTRING_MIDDLE
+- " that can't possibly be {{expected}} to"
++ " that can't possibly be {{expected}}"
+             FSTRING_END
+  '"'
+           /fstring
+           fstring
+             FSTRING_START
+  '\n    '
+  'f"'
+             FSTRING_MIDDLE
+- ' fit all together on one line. In '
++ ' to fit all together on one line. In '
+             fstring_replacement_field
+               LBRACE
+  '{'
+               NAME
+  'fact'
+
+--- expected
++++ actual
+@@ -115,12 +115,12 @@
+ 
+ S1 = {
+     "The is a short string",
+     (
+         "This is a really long string that can't possibly be expected to fit all"
+-        " together on one line. Also it is inside a set literal, so it's expected to be"
+-        " wrapped in parens when splitting to avoid implicit str concatenation."
++        " together on one line. Also it is inside a set literal, so it's expected to"
++        " be wrapped in parens when splitting to avoid implicit str concatenation."
+     ),
+     short_call("arg", {"key": "value"}),
+     (
+         "This is another really really (not really) long string that also can't be"
+         " expected to fit on one line and is, like the other string, inside a set"
+@@ -157,13 +157,13 @@
+     ),
+ )
+ 
+ # Test case for https://github.com/psf/black/issues/4912 - unassigned long string with trailing comma
+ (
+-    "A long string literal that is not assigned to a variable, exceeds line length when"
+-    " string-processing is enabled, and has a trailing comma (to make it a one-item"
+-    " tuple)"
++    "A long string literal that is not assigned to a variable, exceeds line length"
++    " when string-processing is enabled, and has a trailing comma (to make it a"
++    " one-item tuple)"
+ ),
+ 
+ func_with_keywords(
+     my_arg,
+     my_kwarg=(
+@@ -287,12 +287,13 @@
+     )
+ )
+ 
+ fstring = (
+     f"f-strings definitely make things more {difficult} than they need to be for"
+-    " {black}. But boy they sure are handy. The problem is that some lines will need"
+-    f" to have the 'f' whereas others do not. This {line}, for example, needs one."
++    " {black}. But boy they sure are handy. The problem is that some lines will"
++    f" need to have the 'f' whereas others do not. This {line}, for example, needs"
++    " one."
+ )
+ 
+ fstring_with_no_fexprs = (
+     f"Some regular string that needs to get split certainly but is NOT an fstring by"
+     f" any means whatsoever."
+@@ -302,12 +303,12 @@
+     "Long lines with inline comments should have their comments appended to the"
+     " reformatted string's enclosing right parentheses."
+ )
+ 
+ arg_comment_string = print(
+-    "Long lines with inline comments which are apart of (and not the only member of) an"
+-    " argument list should have their comments appended to the reformatted string's"
++    "Long lines with inline comments which are apart of (and not the only member of)"
++    " an argument list should have their comments appended to the reformatted string's"
+     " enclosing left parentheses.",  # This comment gets thrown to the top.
+     "Arg #2",
+     "Arg #3",
+     "Arg #4",
+     "Arg #5",
+@@ -430,12 +431,12 @@
+ backslashes = (
+     "This is a really long string with \"embedded\" double quotes and 'single' quotes"
+     " that also handles checking for an even number of backslashes \\\\"
+ )
+ backslashes = (
+-    "This is a really 'long' string with \"embedded double quotes\" and 'single' quotes"
+-    ' that also handles checking for an odd number of backslashes \\", like'
++    "This is a really 'long' string with \"embedded double quotes\" and 'single'"
++    ' quotes that also handles checking for an odd number of backslashes \\", like'
+     " this...\\\\\\"
+ )
+ 
+ short_string = "Hi there."
+ 
+@@ -445,19 +446,19 @@
+ 
+ 
+ def foo():
+     yield (
+         "This is a really long string that can't possibly be expected to fit all"
+-        " together on one line. In fact it may even take up three or more lines... like"
+-        " four or five... but probably just three."
++        " together on one line. In fact it may even take up three or more lines..."
++        " like four or five... but probably just three."
+     )
+ 
+ 
+ x = (
+     "This is a {really} long string that needs to be split without a doubt (i.e."
+-    f" most definitely). In short, this {string} that can't possibly be {{expected}} to"
+-    f" fit all together on one line. In {fact} it may even take up three or more"
++    f" most definitely). In short, this {string} that can't possibly be {{expected}}"
++    f" to fit all together on one line. In {fact} it may even take up three or more"
+     " lines... like four or five... but probably just four."
+ )
+ 
+ long_unmergable_string_with_pragma = (
+     "This is a really long string that can't be merged because it has a likely pragma at the end"  # type: ignore
+
+__________ test_simple_format[preview_long_strings__east_asian_width] __________
+
+filename = 'preview_long_strings__east_asian_width'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '# The following strings do not have not-so-many chars, but are long enough\n# when these are rendered in a monospace ...        " ប្រញាប់ឡើងទាន់គេមានបញ្ហាត្រូវថតឡើងវិញ "\n            ),\n            "km",\n        ),  # Khmer\n    ],\n]\n'
+actual = '# The following strings do not have not-so-many chars, but are long enough\n# when these are rendered in a monospace ...        " ប្រញាប់ឡើងទាន់គេមានបញ្ហាត្រូវថតឡើងវិញ "\n            ),\n            "km",\n        ),  # Khmer\n    ],\n]\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -12,14 +12,14 @@
+  ' '
+  '('
+         atom
+           STRING
+  '\n    '
+- '"코드포인트 수는 적으나 실제 터미널이나 에디터에서 렌더링될 땐 너무 길어서 줄바꿈이"'
++ '"코드포인트 수는 적으나 실제 터미널이나 에디터에서 렌더링될 땐 너무 길어서"'
+           STRING
+  '\n    '
+- '" 필요한 문자열"'
++ '" 줄바꿈이 필요한 문자열"'
+         /atom
+         RPAR
+  '\n'
+  ')'
+       /atom
+
+--- expected
++++ actual
+@@ -1,11 +1,11 @@
+ # The following strings do not have not-so-many chars, but are long enough
+ # when these are rendered in a monospace font (if the renderer respects
+ # Unicode East Asian Width properties).
+ hangul = (
+-    "코드포인트 수는 적으나 실제 터미널이나 에디터에서 렌더링될 땐 너무 길어서 줄바꿈이"
+-    " 필요한 문자열"
++    "코드포인트 수는 적으나 실제 터미널이나 에디터에서 렌더링될 땐 너무 길어서"
++    " 줄바꿈이 필요한 문자열"
+ )
+ hanzi = (
+     "中文測試：代碼點數量少，但在真正的終端模擬器或編輯器中呈現時太長，"
+     "因此需要換行的字符串。"
+ )
+
+_____________ test_simple_format[preview_long_strings__edge_case] ______________
+
+filename = 'preview_long_strings__edge_case'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'some_variable = "This string is long but not so long that it needs to be split just yet"\nsome_variable = "This strin...gbitherelollol",\n)\n[\n    f"longstringwithnospacesinthestringbitbutwithspacesintheformattyfstringbithere{ 1 }",\n]\n'
+actual = 'some_variable = (\n    "This string is long but not so long that it needs to be split just yet"\n)\nsome_variable = (...gbitherelollol",\n)\n[\n    f"longstringwithnospacesinthestringbitbutwithspacesintheformattyfstringbithere{ 1 }",\n]\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -4,27 +4,43 @@
+       NAME
+  'some_variable'
+       EQUAL
+  ' '
+  '='
+-      STRING
+- ' '
++      atom
++        LPAR
++ ' '
++ '('
++        STRING
++ '\n    '
+  '"This string is long but not so long that it needs to be split just yet"'
+-    /expr_stmt
+-    NEWLINE
+- '\n'
+-  /simple_stmt
+-  simple_stmt
+-    expr_stmt
+-      NAME
+- 'some_variable'
+-      EQUAL
+- ' '
+- '='
+-      STRING
+- ' '
++        RPAR
++ '\n'
++ ')'
++      /atom
++    /expr_stmt
++    NEWLINE
++ '\n'
++  /simple_stmt
++  simple_stmt
++    expr_stmt
++      NAME
++ 'some_variable'
++      EQUAL
++ ' '
++ '='
++      atom
++        LPAR
++ ' '
++ '('
++        STRING
++ '\n    '
+  '"This string is long but not so long that it needs to be split just yet"'
++        RPAR
++ '\n'
++ ')'
++      /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+   /simple_stmt
+   simple_stmt
+@@ -80,35 +96,45 @@
+  '='
+       atom
+         LPAR
+  ' '
+  '('
+-        STRING
+- '\n    '
+- '"This string is long, just long enough that it needs to be split, u get? So we stay"'
+-        RPAR
+- '\n'
+- ')'
+-      /atom
+-    /expr_stmt
+-    NEWLINE
+- '\n'
+-  /simple_stmt
+-  simple_stmt
+-    expr_stmt
+-      NAME
+- 'some_variable'
+-      EQUAL
+- ' '
+- '='
+-      atom
+-        LPAR
+- ' '
+- '('
+-        STRING
+- '\n    '
+- '"This string is long, just long enough that it needs to be split, u get? So we stay"'
++        atom
++          STRING
++ '\n    '
++ '"This string is long, just long enough that it needs to be split, u get? So we"'
++          STRING
++ '\n    '
++ '" stay"'
++        /atom
++        RPAR
++ '\n'
++ ')'
++      /atom
++    /expr_stmt
++    NEWLINE
++ '\n'
++  /simple_stmt
++  simple_stmt
++    expr_stmt
++      NAME
++ 'some_variable'
++      EQUAL
++ ' '
++ '='
++      atom
++        LPAR
++ ' '
++ '('
++        atom
++          STRING
++ '\n    '
++ '"This string is long, just long enough that it needs to be split, u get? So we"'
++          STRING
++ '\n    '
++ '" stay"'
++        /atom
+         RPAR
+  '\n'
+  ')'
+       /atom
+     /expr_stmt
+@@ -189,22 +215,21 @@
+  '\n    '
+  '" {} that I just can\'t think of any more good words to say about it at alll"'
+           /atom
+           trailer
+             DOT
++ '\n    '
+  '.'
+             NAME
+  'format'
+           /trailer
+           trailer
+             LPAR
+  '('
+             STRING
+- '\n        '
+  '"ha"'
+             RPAR
+- '\n    '
+  ')'
+           /trailer
+         /power
+         RPAR
+  '\n'
+@@ -274,15 +299,17 @@
+             STRING
+  '\n    '
+  '"This string is long but not so long that it needs hahahah toooooo be so greatttt"'
+             STRING
+  '\n    '
+- '" {} that I just can\'t think of any more good words to say about it at alllllllllll"'
++ '" {} that I just can\'t think of any more good words to say about it at"'
++            STRING
++ '\n    '
++ '" alllllllllll"'
+           /atom
+           trailer
+             DOT
+- '\n    '
+  '.'
+             NAME
+  'format'
+           /trailer
+           trailer
+@@ -520,13 +547,18 @@
+  'else'
+           atom
+             LPAR
+  ' '
+  '('
+-            STRING
++            atom
++              STRING
+  '\n        '
+- '"This is a really long string that will eventually need to be split right here."'
++ '"This is a really long string that will eventually need to be split right"'
++              STRING
++ '\n        '
++ '" here."'
++            /atom
+             RPAR
+  '\n    '
+  ')'
+           /atom
+         /test
+@@ -540,35 +572,27 @@
+   /simple_stmt
+   simple_stmt
+     return_stmt
+       NAME
+  'return'
+-      atom
+-        LPAR
+- ' '
+- '('
+-        fstring
+-          FSTRING_START
+- '\n    '
++      fstring
++        FSTRING_START
++ ' '
+  'f"'
+-          fstring_replacement_field
+-            LBRACE
++        fstring_replacement_field
++          LBRACE
+  '{'
+-            NAME
++          NAME
+  'x'
+-            RBRACE
++          RBRACE
+  '}'
+-          /fstring_replacement_field
+-          FSTRING_MIDDLE
++        /fstring_replacement_field
++        FSTRING_MIDDLE
+  '/b/c/d/d/d/dadfjsadjsaidoaisjdsfjaofjdfijaidfjaodfjaoifjodjafojdoajaaaaaaaaaaa'
+-          FSTRING_END
++        FSTRING_END
+  '"'
+-        /fstring
+-        RPAR
+- '\n'
+- ')'
+-      /atom
++      /fstring
+     /return_stmt
+     NEWLINE
+  '\n'
+   /simple_stmt
+   simple_stmt
+@@ -774,13 +798,21 @@
+       NAME
+  'msg'
+       PLUSEQUAL
+  ' '
+  '+='
+-      STRING
+- ' '
++      atom
++        LPAR
++ ' '
++ '('
++        STRING
++ '\n    '
+  '"This long string should not be split at any point ever since it is just righttt"'
++        RPAR
++ '\n'
++ ')'
++      /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+   /simple_stmt
+   simple_stmt
+
+--- expected
++++ actual
+@@ -1,18 +1,24 @@
+-some_variable = "This string is long but not so long that it needs to be split just yet"
+-some_variable = "This string is long but not so long that it needs to be split just yet"
++some_variable = (
++    "This string is long but not so long that it needs to be split just yet"
++)
++some_variable = (
++    "This string is long but not so long that it needs to be split just yet"
++)
+ some_variable = (
+     "This string is long, just long enough that it needs to be split, u get?"
+ )
+ some_variable = (
+     "This string is long, just long enough that it needs to be split, u get?"
+ )
+ some_variable = (
+-    "This string is long, just long enough that it needs to be split, u get? So we stay"
++    "This string is long, just long enough that it needs to be split, u get? So we"
++    " stay"
+ )
+ some_variable = (
+-    "This string is long, just long enough that it needs to be split, u get? So we stay"
++    "This string is long, just long enough that it needs to be split, u get? So we"
++    " stay"
+ )
+ some_variable = (
+     "This string is long, just long enough that it needs to be split, u get? So we"
+     " split"
+ )
+@@ -20,23 +26,22 @@
+     "This string is long, just long enough that it needs to be split, u get? So we"
+     " split"
+ )
+ some_variable = (
+     "This string is long but not so long that it needs hahahah toooooo be so greatttt"
+-    " {} that I just can't think of any more good words to say about it at alll".format(
+-        "ha"
+-    )
++    " {} that I just can't think of any more good words to say about it at alll"
++    .format("ha")
+ )
+ some_variable = (
+     "This string is long but not so long that it needs hahahah toooooo be so greatttt"
+     " {} that I just can't think of any more good words to say about it at allll"
+     .format("ha")
+ )
+ some_variable = (
+     "This string is long but not so long that it needs hahahah toooooo be so greatttt"
+-    " {} that I just can't think of any more good words to say about it at alllllllllll"
+-    .format("ha")
++    " {} that I just can't think of any more good words to say about it at"
++    " alllllllllll".format("ha")
+ )
+ some_variable = (
+     "This string is long but not so long that it needs hahahah toooooo be so greatttt"
+     " {} that I just can't think of any more good words to say about it at"
+     " allllllllllll".format("ha")
+@@ -63,16 +68,15 @@
+ )
+ ternary_expression = (
+     "Short String"
+     if some_condition
+     else (
+-        "This is a really long string that will eventually need to be split right here."
++        "This is a really long string that will eventually need to be split right"
++        " here."
+     )
+ )
+-return (
+-    f"{x}/b/c/d/d/d/dadfjsadjsaidoaisjdsfjaofjdfijaidfjaodfjaoifjodjafojdoajaaaaaaaaaaa"
+-)
++return f"{x}/b/c/d/d/d/dadfjsadjsaidoaisjdsfjaofjdfijaidfjaodfjaoifjodjafojdoajaaaaaaaaaaa"
+ return f"{x}/b/c/d/d/d/dadfjsadjsaidoaisjdsfjaofjdfijaidfjaodfjaoifjodjafojdoajaaaaaaaaaaaa"
+ assert (
+     str(result)
+     == "This long string should be split at some point right close to or around"
+     " hereeeeeee"
+@@ -93,11 +97,13 @@
+ )
+ msg += (
+     "This long string should be split at some point right close to or around"
+     " hereeeeeeee"
+ )
+-msg += "This long string should not be split at any point ever since it is just righttt"
++msg += (
++    "This long string should not be split at any point ever since it is just righttt"
++)
+ # Unsplittable strings in call/collection should not get extra parentheses (issue #3466)
+ f(
+     f"longstringwithnospacesinthestringbitbutwithspacesintheformattyfstringbithere{ 1 }",
+ )
+ f(
+
+_____________ test_simple_format[preview_long_strings__regression] _____________
+
+filename = 'preview_long_strings__regression'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'class A:\n    def foo():\n        result = type(message)("")\n\n\n# Don\'t merge multiline (e.g. triple-quoted) strin...rt get_the_current_value() == "hello world {}".format(\n        compute_text(first_argument, second_argument)\n    )\n'
+actual = 'class A:\n    def foo():\n        result = type(message)("")\n\n\n# Don\'t merge multiline (e.g. triple-quoted) strin...rt get_the_current_value() == "hello world {}".format(\n        compute_text(first_argument, second_argument)\n    )\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -211,36 +211,35 @@
+  '('
+         power
+           atom
+             STRING
+  '\n    '
+- '"Some really long string that just so happens to be the {} {} to force the \'format\'"'
++ '"Some really long string that just so happens to be the {} {} to force the"'
+             STRING
+  '\n    '
+- '" method to hang over the line length boundary. This is pretty annoying."'
++ '" \'format\' method to hang over the line length boundary. This is pretty annoying."'
+           /atom
+           trailer
+             DOT
++ '\n    '
+  '.'
+             NAME
+  'format'
+           /trailer
+           trailer
+             LPAR
+  '('
+             arglist
+               STRING
+- '\n        '
+  '"perfect"'
+               COMMA
+  ','
+               STRING
+  ' '
+  '"length"'
+             /arglist
+             RPAR
+- '\n    '
+  ')'
+           /trailer
+         /power
+         RPAR
+  '\n'
+@@ -300,17 +299,17 @@
+  '('
+                 power
+                   atom
+                     STRING
+  '\n            '
+- '"This is a regression test. xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx"'
++ '"This is a regression test. xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx"'
+                     STRING
+  '\n            '
+  '" xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx"'
+                     STRING
+  '\n            '
+- '" xxxx."'
++ '" xxx xxxx."'
+                   /atom
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -2488,13 +2487,18 @@
+  '='
+           atom
+             LPAR
+  ' '
+  '('
+-            STRING
++            atom
++              STRING
+  '  # xxxx xxxxxxxxxx xxxx xx xxxx xx xxx xxxxxxxx xxxxxx xxxxx.\n        '
+- '\'xxxx xxx xxxxxxxx_xxxx xx "xxxxxxxxxx".\\n xxx: xxxxxx xxxxxxxx_xxxx=xxxxxxxxxx\''
++ '\'xxxx xxx xxxxxxxx_xxxx xx "xxxxxxxxxx".\''
++              STRING
++ '\n        '
++ '"\\n xxx: xxxxxx xxxxxxxx_xxxx=xxxxxxxxxx"'
++            /atom
+             RPAR
+  '\n    '
+  ')'
+           /atom
+         /expr_stmt
+@@ -6225,30 +6229,33 @@
+             FSTRING_END
+  '"'
+           /fstring
+           STRING
+  '\n    '
+- '" {black}. But boy they sure are handy. The problem is that some lines will need"'
++ '" {black}. But boy they sure are handy. The problem is that some lines will"'
+           fstring
+             FSTRING_START
+  '\n    '
+  'f"'
+             FSTRING_MIDDLE
+- " to have the 'f' whereas others do not. This "
++ " need to have the 'f' whereas others do not. This "
+             fstring_replacement_field
+               LBRACE
+  '{'
+               NAME
+  'line'
+               RBRACE
+  '}'
+             /fstring_replacement_field
+             FSTRING_MIDDLE
+- ', for example, needs one.'
++ ', for example, needs'
+             FSTRING_END
+  '"'
+           /fstring
++          STRING
++ '\n    '
++ '" one."'
+         /atom
+         RPAR
+  '\n'
+  ')'
+       /atom
+@@ -6940,11 +6947,14 @@
+             LPAR
+  '('
+             atom
+               STRING
+  '\n        '
+- 'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor"'
++ 'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod"'
++              STRING
++ '\n        '
++ 'r" tempor"'
+               STRING
+  '\n        '
+  'r" incididunt ut labore"'
+             /atom
+             RPAR
+@@ -6978,11 +6988,14 @@
+  ' '
+  '('
+             atom
+               STRING
+  '\n        '
+- 'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor"'
++ 'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod"'
++              STRING
++ '\n        '
++ 'r" tempor"'
+               STRING
+  '\n        '
+  'r" incididunt ut labore"'
+             /atom
+             RPAR
+@@ -7027,11 +7040,14 @@
+  ' '
+  '('
+             atom
+               STRING
+  '\n        '
+- 'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor"'
++ 'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod"'
++              STRING
++ '\n        '
++ 'r" tempor"'
+               STRING
+  '\n        '
+  'r" incididunt"'
+             /atom
+             RPAR
+@@ -7060,15 +7076,23 @@
+  '\n    '
+  'argument'
+           EQUAL
+  '='
+           atom
+-            STRING
++            LPAR
++ '('
++            atom
++              STRING
++ '\n        '
+  'r"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod "'
+-            STRING
+- '\n    '
++              STRING
++ '\n        '
+  'r"tempor incididunt"'
++            /atom
++            RPAR
++ '\n    '
++ ')'
+           /atom
+         /argument
+         RPAR
+  '\n'
+  ')'
+
+--- expected
++++ actual
+@@ -24,23 +24,22 @@
+     "Iglu",
+     "Jaguar",
+ )
+ 
+ stupid_format_method_bug = (
+-    "Some really long string that just so happens to be the {} {} to force the 'format'"
+-    " method to hang over the line length boundary. This is pretty annoying.".format(
+-        "perfect", "length"
+-    )
++    "Some really long string that just so happens to be the {} {} to force the"
++    " 'format' method to hang over the line length boundary. This is pretty annoying."
++    .format("perfect", "length")
+ )
+ 
+ 
+ class A:
+     def foo():
+         os.system(
+-            "This is a regression test. xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx"
++            "This is a regression test. xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx"
+             " xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx xxx"
+-            " xxxx.".format("xxxxxxxxxx", "xxxxxx", "xxxxxxxxxx")
++            " xxx xxxx.".format("xxxxxxxxxx", "xxxxxx", "xxxxxxxxxx")
+         )
+ 
+ 
+ class A:
+     def foo():
+@@ -258,11 +257,12 @@
+ }
+ 
+ 
+ def foo():
+     xxx_xxx = (  # xxxx xxxxxxxxxx xxxx xx xxxx xx xxx xxxxxxxx xxxxxx xxxxx.
+-        'xxxx xxx xxxxxxxx_xxxx xx "xxxxxxxxxx".\n xxx: xxxxxx xxxxxxxx_xxxx=xxxxxxxxxx'
++        'xxxx xxx xxxxxxxx_xxxx xx "xxxxxxxxxx".'
++        "\n xxx: xxxxxx xxxxxxxx_xxxx=xxxxxxxxxx"
+     )
+ 
+ 
+ some_tuple = ("some string", "some string which should be joined")
+ 
+@@ -617,12 +617,13 @@
+ 
+ welcome_to_programming = r"hello, world!"
+ 
+ fstring = (
+     f"f-strings definitely make things more {difficult} than they need to be for"
+-    " {black}. But boy they sure are handy. The problem is that some lines will need"
+-    f" to have the 'f' whereas others do not. This {line}, for example, needs one."
++    " {black}. But boy they sure are handy. The problem is that some lines will"
++    f" need to have the 'f' whereas others do not. This {line}, for example, needs"
++    " one."
+ )
+ 
+ x = (
+     "This is a long string which contains an f-expr that should not split"
+     f" {{{[i for i in range(5)]}}}."
+@@ -709,32 +710,37 @@
+ 
+ # Regression test for https://github.com/psf/black/issues/3855.
+ # Wrap the whole implicit concatenation in parens, not only its first string.
+ some_function_name(
+     argument=(
+-        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor"
++        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod"
++        r" tempor"
+         r" incididunt ut labore"
+     )
+ )
+ some_function_name(
+     lambda: (
+-        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor"
++        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod"
++        r" tempor"
+         r" incididunt ut labore"
+     )
+ )
+ value = (
+     some_value
+     if condition
+     else (
+-        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor"
++        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod"
++        r" tempor"
+         r" incididunt"
+     )
+ )
+ # If the first string already fits, split at the concatenation without parens.
+ some_function_name(
+-    argument=r"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod "
+-    r"tempor incididunt"
++    argument=(
++        r"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod "
++        r"tempor incididunt"
++    )
+ )
+ 
+ 
+ # Regression test for https://github.com/psf/black/issues/3497.
+ # Keep the parens around a long implicit concatenation used as a def parameter
+
+_________________ test_simple_format[preview_raw_string_width] _________________
+
+filename = 'preview_raw_string_width'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'wide = (\n    r"你你你你你你你你你你你你你你你你你你你你你你你你你"\n    r"好好好好好好好好好好好好好好好好好好好好好好好好好"\n)\nexact = r"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"\n'
+actual = 'wide = (\n    r"你你你你你你你你你你你你你你你你你你你你你你你你你"\n    r"好好好好好好好好好好好好好好好好好好好好好好好好好"\n)\nexact = (\n    r"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"\n)\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -31,13 +31,21 @@
+       NAME
+  'exact'
+       EQUAL
+  ' '
+  '='
+-      STRING
++      atom
++        LPAR
+  ' '
++ '('
++        STRING
++ '\n    '
+  'r"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"'
++        RPAR
++ '\n'
++ ')'
++      /atom
+     /expr_stmt
+     NEWLINE
+  '\n'
+   /simple_stmt
+   ENDMARKER
+
+--- expected
++++ actual
+@@ -1,5 +1,7 @@
+ wide = (
+     r"你你你你你你你你你你你你你你你你你你你你你你你你你"
+     r"好好好好好好好好好好好好好好好好好好好好好好好好好"
+ )
+-exact = r"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
++exact = (
++    r"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
++)
+
+_________ test_simple_format[preview_redundant_comparison_parentheses] _________
+
+filename = 'preview_redundant_comparison_parentheses'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '# Issue #2581 exact repro\nassert (\n    name.rfc4514_string({NameOID.COMMON_NAME: "CommonName", NameOID.EMAIL_ADDRES...nis_missing = (\n    offloadable_content_blocks(result=tool_result, store=FileSystemStore(root=tmp))\n    is None\n)\n'
+actual = '# Issue #2581 exact repro\nassert (\n    name.rfc4514_string(\n        {NameOID.COMMON_NAME: "CommonName", NameOID.EM...nis_missing = (\n    offloadable_content_blocks(result=tool_result, store=FileSystemStore(root=tmp))\n    is None\n)\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -22,10 +22,11 @@
+             trailer
+               LPAR
+  '('
+               atom
+                 LBRACE
++ '\n        '
+  '{'
+                 dictsetmaker
+                   power
+                     NAME
+  'NameOID'
+@@ -62,10 +63,11 @@
+                 /dictsetmaker
+                 RBRACE
+  '}'
+               /atom
+               RPAR
++ '\n    '
+  ')'
+             /trailer
+           /power
+           EQEQUAL
+  '\n    '
+@@ -1849,10 +1851,182 @@
+   simple_stmt
+     assert_stmt
+       NAME
+  '\n# Multiline operands that fit on one line once joined\n'
+  'assert'
++      atom
++        LPAR
++ ' '
++ '('
++        comparison
++          power
++            NAME
++ '\n    '
++ 'offloadable_content_blocks'
++            trailer
++              LPAR
++ '('
++              arglist
++                argument
++                  NAME
++ '\n        '
++ 'result'
++                  EQUAL
++ '='
++                  NAME
++ 'tool_result'
++                /argument
++                COMMA
++ ','
++                argument
++                  NAME
++ ' '
++ 'store'
++                  EQUAL
++ '='
++                  power
++                    NAME
++ 'FileSystemStore'
++                    trailer
++                      LPAR
++ '('
++                      argument
++                        NAME
++ 'root'
++                        EQUAL
++ '='
++                        NAME
++ 'tmp_path'
++                      /argument
++                      RPAR
++ ')'
++                    /trailer
++                  /power
++                /argument
++              /arglist
++              RPAR
++ '\n    '
++ ')'
++            /trailer
++          /power
++          EQEQUAL
++ '\n    '
++ '=='
++          NAME
++ ' '
++ 'expected'
++        /comparison
++        RPAR
++ '\n'
++ ')'
++      /atom
++    /assert_stmt
++    NEWLINE
++ '\n'
++  /simple_stmt
++  if_stmt
++    NAME
++ 'if'
++    atom
++      LPAR
++ ' '
++ '('
++      comparison
++        power
++          NAME
++ '\n    '
++ 'offloadable_content_blocks'
++          trailer
++            LPAR
++ '('
++            arglist
++              argument
++                NAME
++ '\n        '
++ 'result'
++                EQUAL
++ '='
++                NAME
++ 'tool_result'
++              /argument
++              COMMA
++ ','
++              argument
++                NAME
++ ' '
++ 'store'
++                EQUAL
++ '='
++                power
++                  NAME
++ 'FileSystemStore'
++                  trailer
++                    LPAR
++ '('
++                    argument
++                      NAME
++ 'root'
++                      EQUAL
++ '='
++                      NAME
++ 'tmp_path'
++                    /argument
++                    RPAR
++ ')'
++                  /trailer
++                /power
++              /argument
++            /arglist
++            RPAR
++ '\n    '
++ ')'
++          /trailer
++        /power
++        NAME
++ '\n    '
++ 'in'
++        power
++          NAME
++ ' '
++ 'self'
++          trailer
++            DOT
++ '.'
++            NAME
++ 'allowed'
++          /trailer
++        /power
++      /comparison
++      RPAR
++ '\n'
++ ')'
++    /atom
++    COLON
++ ':'
++    suite
++      NEWLINE
++ '\n'
++      INDENT
++ ''
++      simple_stmt
++        NAME
++ '    '
++ 'pass'
++        NEWLINE
++ '\n'
++      /simple_stmt
++      DEDENT
++ ''
++    /suite
++  /if_stmt
++  simple_stmt
++    expr_stmt
++      NAME
++ 'is_missing'
++      EQUAL
++ ' '
++ '='
+       atom
+         LPAR
+  ' '
+  '('
+         comparison
+@@ -1890,11 +2064,11 @@
+                         NAME
+  'root'
+                         EQUAL
+  '='
+                         NAME
+- 'tmp_path'
++ 'tmp'
+                       /argument
+                       RPAR
+  ')'
+                     /trailer
+                   /power
+@@ -1902,178 +2076,10 @@
+               /arglist
+               RPAR
+  ')'
+             /trailer
+           /power
+-          EQEQUAL
+- '\n    '
+- '=='
+-          NAME
+- ' '
+- 'expected'
+-        /comparison
+-        RPAR
+- '\n'
+- ')'
+-      /atom
+-    /assert_stmt
+-    NEWLINE
+- '\n'
+-  /simple_stmt
+-  if_stmt
+-    NAME
+- 'if'
+-    atom
+-      LPAR
+- ' '
+- '('
+-      comparison
+-        power
+-          NAME
+- '\n    '
+- 'offloadable_content_blocks'
+-          trailer
+-            LPAR
+- '('
+-            arglist
+-              argument
+-                NAME
+- 'result'
+-                EQUAL
+- '='
+-                NAME
+- 'tool_result'
+-              /argument
+-              COMMA
+- ','
+-              argument
+-                NAME
+- ' '
+- 'store'
+-                EQUAL
+- '='
+-                power
+-                  NAME
+- 'FileSystemStore'
+-                  trailer
+-                    LPAR
+- '('
+-                    argument
+-                      NAME
+- 'root'
+-                      EQUAL
+- '='
+-                      NAME
+- 'tmp_path'
+-                    /argument
+-                    RPAR
+- ')'
+-                  /trailer
+-                /power
+-              /argument
+-            /arglist
+-            RPAR
+- ')'
+-          /trailer
+-        /power
+-        NAME
+- '\n    '
+- 'in'
+-        power
+-          NAME
+- ' '
+- 'self'
+-          trailer
+-            DOT
+- '.'
+-            NAME
+- 'allowed'
+-          /trailer
+-        /power
+-      /comparison
+-      RPAR
+- '\n'
+- ')'
+-    /atom
+-    COLON
+- ':'
+-    suite
+-      NEWLINE
+- '\n'
+-      INDENT
+- ''
+-      simple_stmt
+-        NAME
+- '    '
+- 'pass'
+-        NEWLINE
+- '\n'
+-      /simple_stmt
+-      DEDENT
+- ''
+-    /suite
+-  /if_stmt
+-  simple_stmt
+-    expr_stmt
+-      NAME
+- 'is_missing'
+-      EQUAL
+- ' '
+- '='
+-      atom
+-        LPAR
+- ' '
+- '('
+-        comparison
+-          power
+-            NAME
+- '\n    '
+- 'offloadable_content_blocks'
+-            trailer
+-              LPAR
+- '('
+-              arglist
+-                argument
+-                  NAME
+- 'result'
+-                  EQUAL
+- '='
+-                  NAME
+- 'tool_result'
+-                /argument
+-                COMMA
+- ','
+-                argument
+-                  NAME
+- ' '
+- 'store'
+-                  EQUAL
+- '='
+-                  power
+-                    NAME
+- 'FileSystemStore'
+-                    trailer
+-                      LPAR
+- '('
+-                      argument
+-                        NAME
+- 'root'
+-                        EQUAL
+- '='
+-                        NAME
+- 'tmp'
+-                      /argument
+-                      RPAR
+- ')'
+-                    /trailer
+-                  /power
+-                /argument
+-              /arglist
+-              RPAR
+- ')'
+-            /trailer
+-          /power
+           NAME
+  '\n    '
+  'is'
+           NAME
+  ' '
+
+--- expected
++++ actual
+@@ -1,8 +1,10 @@
+ # Issue #2581 exact repro
+ assert (
+-    name.rfc4514_string({NameOID.COMMON_NAME: "CommonName", NameOID.EMAIL_ADDRESS: "E"})
++    name.rfc4514_string(
++        {NameOID.COMMON_NAME: "CommonName", NameOID.EMAIL_ADDRESS: "E"}
++    )
+     == "CommonName=Santa Claus,E=santa@northpole.fi"
+ )
+ 
+ # Literals
+ assert a == "str"
+@@ -99,15 +101,19 @@
+     b"\x11\x01\x04\x00\x02\x00\x00\x00\x12\x00\x00\x00"
+ )
+ 
+ # Multiline operands that fit on one line once joined
+ assert (
+-    offloadable_content_blocks(result=tool_result, store=FileSystemStore(root=tmp_path))
++    offloadable_content_blocks(
++        result=tool_result, store=FileSystemStore(root=tmp_path)
++    )
+     == expected
+ )
+ if (
+-    offloadable_content_blocks(result=tool_result, store=FileSystemStore(root=tmp_path))
++    offloadable_content_blocks(
++        result=tool_result, store=FileSystemStore(root=tmp_path)
++    )
+     in self.allowed
+ ):
+     pass
+ is_missing = (
+     offloadable_content_blocks(result=tool_result, store=FileSystemStore(root=tmp))
+
+_____________ test_simple_format[trailing_comma_optional_parens3] ______________
+
+filename = 'trailing_comma_optional_parens3'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = 'if True:\n    if True:\n        if True:\n            return _(\n                "qweasdzxcqweasdzxcqweasdzxcqweasdzx...zxcqweasdzxcqweasdzxcqwe",\n            ) % {"reported_username": reported_username, "report_reason": report_reason}\n'
+actual = 'if True:\n    if True:\n        if True:\n            return _(\n                "qweasdzxcqweasdzxcqweasdzxcqweasdzx...             "reported_username": reported_username,\n                "report_reason": report_reason,\n            }\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -85,28 +85,32 @@
+                       LBRACE
+  ' '
+  '{'
+                       dictsetmaker
+                         STRING
++ '\n                '
+  '"reported_username"'
+                         COLON
+  ':'
+                         NAME
+  ' '
+  'reported_username'
+                         COMMA
+  ','
+                         STRING
+- ' '
++ '\n                '
+  '"report_reason"'
+                         COLON
+  ':'
+                         NAME
+  ' '
+  'report_reason'
++                        COMMA
++ ','
+                       /dictsetmaker
+                       RBRACE
++ '\n            '
+  '}'
+                     /atom
+                   /term
+                 /return_stmt
+                 NEWLINE
+
+--- expected
++++ actual
+@@ -3,6 +3,9 @@
+         if True:
+             return _(
+                 "qweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweas "
+                 + "qweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqwegqweasdzxcqweasdzxc.",
+                 "qweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqweasdzxcqwe",
+-            ) % {"reported_username": reported_username, "report_reason": report_reason}
++            ) % {
++                "reported_username": reported_username,
++                "report_reason": report_reason,
++            }
+
+=========================== short test summary info ============================
+FAILED tests/test_black.py::BlackTestCase::test_check_diff_use_together - Ass...
+FAILED tests/test_black.py::BlackTestCase::test_expression_diff - AssertionEr...
+FAILED tests/test_black.py::BlackTestCase::test_expression_ff - AssertionError
+FAILED tests/test_black.py::BlackTestCase::test_piping - AssertionError
+FAILED tests/test_black.py::BlackTestCase::test_piping_diff - AssertionError:...
+FAILED tests/test_black.py::BlackTestCase::test_skip_magic_trailing_comma - A...
+FAILED tests/test_format.py::test_simple_format[composition] - AssertionError
+FAILED tests/test_format.py::test_simple_format[composition_no_trailing_comma]
+FAILED tests/test_format.py::test_simple_format[docstring] - AssertionError
+FAILED tests/test_format.py::test_simple_format[docstring2] - AssertionError
+FAILED tests/test_format.py::test_simple_format[expression0] - AssertionError
+FAILED tests/test_format.py::test_simple_format[expression1] - AssertionError
+FAILED tests/test_format.py::test_simple_format[function_trailing_comma] - As...
+FAILED tests/test_format.py::test_simple_format[pattern_matching_extras] - As...
+FAILED tests/test_format.py::test_simple_format[preview_comments7] - Assertio...
+FAILED tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]
+FAILED tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]
+FAILED tests/test_format.py::test_simple_format[preview_long_strings] - Asser...
+FAILED tests/test_format.py::test_simple_format[preview_long_strings__east_asian_width]
+FAILED tests/test_format.py::test_simple_format[preview_long_strings__edge_case]
+FAILED tests/test_format.py::test_simple_format[preview_long_strings__regression]
+FAILED tests/test_format.py::test_simple_format[preview_raw_string_width] - A...
+FAILED tests/test_format.py::test_simple_format[preview_redundant_comparison_parentheses]
+FAILED tests/test_format.py::test_simple_format[trailing_comma_optional_parens3]
+24 failed, 769 passed, 3 skipped, 61 subtests passed in 102.77s (0:01:42)

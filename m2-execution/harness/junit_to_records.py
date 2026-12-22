@@ -65,6 +65,10 @@ def main():
     a = ap.parse_args()
     run_dir = Path(a.run_dir)
     meta = json.loads((run_dir / "meta.json").read_text())
+    config = dict(CONFIG)
+    extra = meta.get("record_extra_flags")
+    if extra:
+        config["extra_flags"] = CONFIG["extra_flags"] + list(extra)
     root = ET.parse(run_dir / "junit.xml").getroot()
     suite = root if root.tag == "testsuite" else root.find("testsuite")
 
@@ -97,7 +101,7 @@ def main():
                 continue
         rec = dict(base, test_id=nodeid, outcome=outcome, duration_s=dur,
                    error_signature=signature(el) if outcome in ("failed", "error") else "",
-                   started_at=iso(start), finished_at=iso(end), config=CONFIG)
+                   started_at=iso(start), finished_at=iso(end), config=config)
         if outcome == "skipped":
             rec["skip_reason"] = (el.get("message") or "").strip()
         found[nodeid] = rec
@@ -106,7 +110,7 @@ def main():
     for n in expected:                            # expected order, missing filled in
         records.append(found.get(n) or dict(
             base, test_id=n, outcome="missing", duration_s=None, error_signature="",
-            started_at=iso(start), finished_at=iso(end), config=CONFIG))
+            started_at=iso(start), finished_at=iso(end), config=config))
 
     bad = [(r["test_id"], e) for r in records if (e := validate(r))]
     out = run_dir / "attempt_records.jsonl"

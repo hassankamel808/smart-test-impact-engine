@@ -1,0 +1,151 @@
+black imported from: /out/stage/src/black/__init__.py
+selected test ids: 7
+F.....s                                                                  [100%]
+=================================== FAILURES ===================================
+_______________________ test_simple_format[expression1] ________________________
+
+filename = 'expression'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -> None:
+>       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+actual = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+
+    def _assert_format_equal(expected: str, actual: str) -> None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+>       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Tree Diff:
+--- expected tree
++++ actual tree
+@@ -6067,11 +6067,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6089,10 +6089,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+@@ -6241,11 +6243,11 @@
+               COMMA
+  ','
+               comparison
+                 power
+                   NAME
+- ' '
++ '\n        '
+  'models'
+                   trailer
+                     DOT
+  '.'
+                     NAME
+@@ -6263,10 +6265,12 @@
+  '=='
+                 NAME
+  ' '
+  'email_address'
+               /comparison
++              COMMA
++ ','
+             /arglist
+             RPAR
+  '\n    '
+  ')'
+           /trailer
+
+--- expected
++++ actual
+@@ -209,19 +209,21 @@
+     vars_to_remove
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(models.Customer.id.asc())
+     .all()
+ )
+ result = (
+     session.query(models.Customer.id)
+     .filter(
+-        models.Customer.account_id == account_id, models.Customer.email == email_address
++        models.Customer.account_id == account_id,
++        models.Customer.email == email_address,
+     )
+     .order_by(
+         models.Customer.id.asc(),
+     )
+     .all()
+
+=========================== short test summary info ============================
+FAILED tests/test_format.py::test_simple_format[expression1] - AssertionError
+1 failed, 5 passed, 1 skipped in 2.56s

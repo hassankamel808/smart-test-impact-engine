@@ -1,0 +1,10 @@
+diff --git a/src/black/__init__.py b/src/black/__init__.py
+index 488a193c408fa3625b6cb9d1dc1db70dc82512db..27edb49ac40a7828a9844367d0fd4a46134044bd 100644
+--- a/src/black/__init__.py
++++ b/src/black/__init__.py
+@@ -1956,3 +1956,5 @@ def patched_main() -> None:
+ 
+ if __name__ == "__main__":
+     patched_main()
++
++# demo change for the experiment workflow

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="1" tests="7" time="2.566" timestamp="2026-12-21T18:00:42.016971+00:00" hostname="e09d7ac09895"><testcase classname="tests.test_format" name="test_simple_format[expression1]" time="0.508"><failure message="AssertionError">filename = 'expression'
+
+    @pytest.mark.filterwarnings("ignore:invalid escape sequence.*:DeprecationWarning")
+    @pytest.mark.parametrize("filename", all_data_cases("cases"))
+    def test_simple_format(filename: str) -&gt; None:
+&gt;       check_file("cases", filename)
+
+tests/test_format.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_format.py:28: in check_file
+    assert_format(
+tests/util.py:109: in assert_format
+    _assert_format_inner(
+tests/util.py:173: in _assert_format_inner
+    _assert_format_equal(expected, actual)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+actual = '...\n"some_string"\nb"\\\\xa3"\nName\nNone\nTrue\nFalse\n1\n1.0\n1j\nTrue or False\nTrue or False or None\nTrue and F...^ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n)\nlast_call()\n# standalone comment at ENDMARKER\n'
+
+    def _assert_format_equal(expected: str, actual: str) -&gt; None:
+        if actual != expected and (conftest.PRINT_FULL_TREE or conftest.PRINT_TREE_DIFF):
+            bdv: DebugVisitor[Any]
+            actual_out: str = ""
+            expected_out: str = ""
+            if conftest.PRINT_FULL_TREE:
+                out("Expected tree:", fg="green")
+            try:
+                exp_node = black.lib2to3_parse(expected)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                expected_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_FULL_TREE:
+                out("Actual tree:", fg="red")
+            try:
+                exp_node = black.lib2to3_parse(actual)
+                bdv = DebugVisitor(print_output=conftest.PRINT_FULL_TREE)
+                list(bdv.visit(exp_node))
+                actual_out = "\n".join(bdv.list_output)
+            except Exception as ve:
+                err(str(ve))
+            if conftest.PRINT_TREE_DIFF:
+                out("Tree Diff:")
+                out(
+                    diff(expected_out, actual_out, "expected tree", "actual tree")
+                    or "Trees do not differ"
+                )
+    
+        if actual != expected:
+            out(diff(expected, actual, "expected", "actual"))
+    
+&gt;       assert actual == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+tests/util.py:86: AssertionError</failure></testcase><testcase classname="tests.test_format" name="test_empty" time="0.001" /><testcase classname="tests.test_docs" name="test_feature_lists_are_up_to_date" time="0.006" /><testcase classname="tests.test_black.BlackTestCase" name="test_is_filesystem_root" time="0.001" /><testcase classname="tests.test_trans" name="test_fexpr_spans" time="0.001" /><testcase classname="tests.test_tokenize" name="test_fstring" time="0.001" /><testcase classname="tests.test_no_ipynb" name="test_ipynb_diff_with_no_change_single" time="0.000"><skipped type="pytest.skip" message="Marked with disabled optional tests (no_jupyter)">/out/stage/tests/test_no_ipynb.py:14: Marked with disabled optional tests (no_jupyter)</skipped></testcase></testsuite></testsuites>

@@ -6,4 +6,6 @@ runs/
 negtest.*/
 docker/IMAGE_DIGEST.new
 work/
+*.bundleexperiments/exp-demo-*/
 *.bundle
+experiments/exp-demo-*/

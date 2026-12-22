@@ -1,0 +1,48 @@
+{
+ "author": "Member 2 (demo)",
+ "base_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+ "base_verification": "the pinned commit is an ancestor of the modified commit",
+ "bundle": {
+  "bundle_ref": "member3-demo",
+  "commit_count": 1,
+  "commits": [
+   {
+    "sha": "4fe71c64394b0e25f09104c6487bf750124222e0",
+    "subject": "demo: harmless change"
+   }
+  ],
+  "modified_commit": "4fe71c64394b0e25f09104c6487bf750124222e0",
+  "verified": "git bundle verify + unbundle (full pack read) with fsckObjects"
+ },
+ "changed_files": [
+  {
+   "path": "src/black/__init__.py",
+   "status": "M"
+  }
+ ],
+ "experiment_id": "exp-demo-bundle",
+ "imported_at": "2026-12-21T11:43:58Z",
+ "lines_added": 2,
+ "lines_deleted": 0,
+ "manifest_version": 1,
+ "modified_commit": "4fe71c64394b0e25f09104c6487bf750124222e0",
+ "normalized": [],
+ "patch_bytes": 356,
+ "patch_sha256": "f5a08e39bd2c51ca6e89e3913919ead1fc7f4fb1acbc3ca7586b212cb54854ca",
+ "prepared_file_count": 582,
+ "prepared_tree_sha256": "0033cd50abb5e9297a68697de177bdcd2e76b84cbb56e5fd068e80aeac21edef",
+ "selection_method": "demo: the smoke list, no real selection",
+ "skipped_paths": [],
+ "source_file": "member3-demo.bundle",
+ "source_kind": "bundle",
+ "source_sha256": "bd5f0866f25d9f14641573d63816e2343e48c0c67908619d1700d1f4be5b5ef2",
+ "source_size": 649,
+ "test_list": "test_list.txt",
+ "test_list_count": 7,
+ "test_list_sha256": "94a7c596bfc97dc0447c47ea690a0d7bc2d5fb3ff0507f7eaa76fa722e71f690",
+ "tooling": {
+  "git": "git version 2.53.0",
+  "importer_sha256": "eb4c2f01aaeab5a48a9032564254224063809a24bd82fbd859e98650576a57fa",
+  "python": "3.14.4"
+ }
+}
