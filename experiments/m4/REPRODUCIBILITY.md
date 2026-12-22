@@ -54,6 +54,25 @@ The pipeline was interrupted twice when the Codespace stopped. Both times it was
    - A fresh collection produces a **new** snapshot ID, because the manifest records the collection time. It should have the same inventory, outcomes and mapping counts.
    - testmon selections can vary between runs. This report has one run per pair.
 
+## 4a. Independent recollection on a second host (2026-12-22)
+
+All five parent snapshots and every parent and head inventory were collected again from the code at `3252678`, on a different host: a Windows 10 laptop (Intel i7-8550U) running Docker Engine 29.10.2 in WSL 2, with containers limited to 2 CPUs and 2 GB. The pinned image was loaded from the archive, and its image ID matched. The committed data in `revision-data/` was not replaced.
+
+| Check, all five fixes | Result |
+| --- | --- |
+| Parent and head inventories | identical |
+| Parent outcomes | same passed, failed and skipped counts; 0 failed |
+| Mapping status, covered files and fallback set per test | identical |
+| Selections regenerated from the new snapshots | `<fix>.json` and `summary.csv` byte-identical; validator 5/5 |
+| Snapshot IDs | different, as expected (section 4) |
+| Per-test line coverage | **not** identical: about 720 of 821,000 to 831,000 rows differ per snapshot (0.09%) |
+
+The differing rows are only in `src/black/comments.py`, `src/black/strings.py` and `src/black/files.py`. Most are in `list_comments`, which Black caches with `lru_cache`: its body is recorded only for the test that fills the cache, not for later tests that reuse the result. What changes the cache state between collections was not investigated further.
+
+The pipeline's last step (validation) exited 1 in this run, because `M4_REVISION_DATA` was outside the repository and provenance requires repository-relative paths. The selections were then regenerated and validated with the data inside a copy of the repository.
+
+**Correction (`b9526fa`).** With the relative `--revision-data` path shown in section 4, `dynamic_selection.py` used to write null or wrong inventory paths into the provenance files, which then failed validation. The selected tests were not affected. It is fixed, and the command now reproduces `dynamic-selection/` byte for byte. The selector suite now has 16 tests.
+
 ## 5. What is not independently reproduced here
 
 - The overhead measurements in [coverage-overhead-analysis.md](coverage-overhead-analysis.md) come from a different host (Apple Silicon, Colima with Rosetta) and were not rerun. The Codespace wall times above are from this host only. Don't mix the two in one table.

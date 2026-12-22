@@ -74,3 +74,4 @@ Whether Arm C may be executed in that case is M3's and the leader's decision. M4
 3. Copy `m4.fallback`, `m4.fallback_reason`, `m4.selection_status` and a reference to `m4_provenance.json` (snapshot ID) into `hybrid_results.json`.
 4. Decide the Arm C rule for a partial M4 input when static is unavailable.
 5. Confirm the new M4 `reason` values listed in [the contract](../../../contracts/m3-m4-hybrid-contract.md).
+6. Decide what Arm C does on a commit mismatch. It currently returns an empty selection (0 tests) and exits 0.
