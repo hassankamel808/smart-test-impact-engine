@@ -1,0 +1,7 @@
+revision: 0aa7ce6926f097d06e348edf89937d3f770b37f1
+pinned_revision: 0aa7ce6926f097d06e348edf89937d3f770b37f1
+source: git archive from /home/mohamed/black
+files: 583
+tree_sha256: 3401e75495fe02b21d3d301d17296aa9f0552f648a11685c3b81d91ac75c857b
+generated: src/_black_version.py (version 0.0.0+staged.0aa7ce6)
+dependencies: pyproject.toml identical to the pinned revision
