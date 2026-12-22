@@ -34,7 +34,8 @@ CANONICAL = ROOT / "canonical-coverage-snapshot"
 CANONICAL_MAPPING = ROOT / "canonical-mapping-status.csv"
 REVISION_DATA = ROOT / "revision-data"
 OUT = ROOT / "dynamic-selection"
-GENERATOR = "m4-dynamic-selection/2"
+GENERATOR = "m4-dynamic-selection/3"
+CACHE_DECORATORS = {"lru_cache", "cache", "cached_property"}
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 # Reason codes, strongest first. A test keeps the first reason it receives; all evidence is kept.
@@ -123,6 +124,42 @@ def function_spans(source):
 def innermost(spans, line):
     hits = [s for s in spans if s[1] <= line <= s[2]]
     return min(hits, key=lambda s: s[2] - s[1])[0] if hits else None
+
+
+def cached_spans(source):
+    """[(qualname, start, end)] for cached functions and the same-file functions they call.
+
+    A cached body is recorded only for the test that fills the cache, so later tests that depend on
+    it have no coverage of it. Calls are matched by name, transitively, which can only widen the
+    result. Spans include the decorator and def lines.
+    """
+    functions = []
+
+    def visit(node, prefix):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                name = f"{prefix}{child.name}"
+                if not isinstance(child, ast.ClassDef):
+                    functions.append((name, child))
+                visit(child, name + ".")
+            else:
+                visit(child, prefix)
+
+    def identifier(node):
+        node = node.func if isinstance(node, ast.Call) else node
+        return node.attr if isinstance(node, ast.Attribute) else getattr(node, "id", None)
+
+    visit(ast.parse(source), "")
+    pending = [f for f in functions if CACHE_DECORATORS & {identifier(d) for d in f[1].decorator_list}]
+    found = {}
+    while pending:
+        name, node = pending.pop()
+        if name in found:
+            continue
+        found[name] = (min([node.lineno, *(d.lineno for d in node.decorator_list)]), node.end_lineno)
+        called = {identifier(n) for n in ast.walk(node) if isinstance(n, (ast.Name, ast.Attribute))}
+        pending += [f for f in functions if f[1].name in called]
+    return [(name, start, end) for name, (start, end) in sorted(found.items())]
 
 
 # ---------------------------------------------------------------- inputs
@@ -261,6 +298,13 @@ def select(clone, base, head, snapshot, head_inventory=None, base_inventory=None
                 file_level(snap_path, f"syntax error: {error.msg}")
                 continue
             old, new = changed_lines(clone, base, old_path, head, new_path)
+            cached = {name for revision, file, lines in ((base, old_path, old), (head, new_path, new))
+                      for name, start, end in cached_spans(show(clone, revision, file))
+                      if any(start <= line <= end for line in lines)}
+            for name in sorted(cached):
+                full_suite("CACHED_FUNCTION_CHANGED", f"{path}:{name}")
+            if cached:
+                record["handling"] += "; full suite: cached function changed"
             by_function = defaultdict(lambda: {"base_lines": [], "head_lines": []})
             for line in old:
                 by_function[innermost(base_spans, line)]["base_lines"].append(line)

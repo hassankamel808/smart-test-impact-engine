@@ -71,7 +71,7 @@ The differing rows are only in `src/black/comments.py`, `src/black/strings.py` a
 
 The pipeline's last step (validation) exited 1 in this run, because `M4_REVISION_DATA` was outside the repository and provenance requires repository-relative paths. The selections were then regenerated and validated with the data inside a copy of the repository.
 
-**Correction (`b9526fa`).** With the relative `--revision-data` path shown in section 4, `dynamic_selection.py` used to write null or wrong inventory paths into the provenance files, which then failed validation. The selected tests were not affected. It is fixed, and the command now reproduces `dynamic-selection/` byte for byte. The selector suite now has 16 tests.
+**Correction (`b9526fa`).** With the relative `--revision-data` path shown in section 4, `dynamic_selection.py` used to write null or wrong inventory paths into the provenance files, which then failed validation. The selected tests were not affected. It is fixed, and the command now reproduces `dynamic-selection/` byte for byte. The selector suite now has 20 tests, including four for cached functions. That rule (`CACHED_FUNCTION_CHANGED`, selector version 3) does not change any of the five selections; only the `generator` line in the provenance files differs.
 
 ## 5. What is not independently reproduced here
 

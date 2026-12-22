@@ -177,6 +177,32 @@ class SelectionTests(unittest.TestCase):
         _, details = select(self.repo.root, self.base, head, snapshot_at(head), set(TESTS), set(TESTS))
         self.assertEqual(details["partial"][0]["code"], "SNAPSHOT_NOT_AT_BASE")
 
+    def cached_change(self, old, new):
+        source = ("from functools import lru_cache\n\n\n@lru_cache(maxsize=8)\ndef outer(x):\n    return helper(x)\n\n\n"
+                  "def helper(x):\n    return x + 1\n\n\ndef plain(x):\n    return x + 2\n")
+        self.repo.write("src/pkg/cached.py", source)
+        base = self.repo.commit("cached base")
+        self.repo.write("src/pkg/cached.py", source.replace(old, new))
+        head = self.repo.commit("cached head")
+        return select(self.repo.root, base, head, snapshot_at(base, "src/pkg/cached.py"), set(TESTS), set(TESTS))
+
+    def test_cached_function_change_forces_full_suite(self):
+        selection, details = self.cached_change("return helper(x)", "return helper(x) * 2")
+        self.assertEqual(details["full_suite"], [{"code": "CACHED_FUNCTION_CHANGED", "detail": "src/pkg/cached.py:outer"}])
+        self.assertEqual(set(selection.reason), set(TESTS))
+
+    def test_helper_called_by_cached_function_forces_full_suite(self):
+        _, details = self.cached_change("return x + 1", "return x + 10")
+        self.assertEqual(details["full_suite"], [{"code": "CACHED_FUNCTION_CHANGED", "detail": "src/pkg/cached.py:helper"}])
+
+    def test_removing_the_cache_decorator_forces_full_suite(self):
+        _, details = self.cached_change("@lru_cache(maxsize=8)\n", "")
+        self.assertEqual(details["full_suite"][0]["code"], "CACHED_FUNCTION_CHANGED")
+
+    def test_uncached_function_in_the_same_file_stays_function_level(self):
+        _, details = self.cached_change("return x + 2", "return x + 20")
+        self.assertEqual(details["full_suite"], [])
+
     def test_relative_revision_data_is_made_absolute(self):
         # A relative path used to give null or non-repository paths in the provenance files.
         args = parse_args(["clone", "--revision-data", "revision-data"])

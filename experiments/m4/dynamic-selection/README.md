@@ -35,6 +35,7 @@ Coverage comes from the snapshot at the fix's **parent** when `revision-data/sna
 | Changed path | Handling |
 | --- | --- |
 | Modified `src/**.py` or `action/main.py` | Changed lines are mapped to their innermost function: removed lines via the base AST, added lines via the head AST. A test is selected when its recorded lines hit that function's body in the snapshot. Decorator and `def` lines aren't part of the body. Changes outside any body, and functions missing from the snapshot, use file-level coverage of the file. |
+| Function cached with `lru_cache`, `cache` or `cached_property`, or a same-file function it calls | Full suite (`CACHED_FUNCTION_CHANGED` in the provenance). A cached body is recorded only for the test that fills the cache, so coverage would miss later tests |
 | Renamed source file | As modified, with the base and snapshot side read through the old path |
 | Deleted source file | File-level coverage of the deleted file at the snapshot |
 | Added source file, or file absent from the snapshot | Full suite, because there is no coverage history |

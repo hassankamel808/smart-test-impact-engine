@@ -271,7 +271,7 @@ These confirm the earlier pattern: coverage collection costs about 4.5–5× a p
 - The path rule is intentionally weak.
 - M4's changed-function extraction is interim until M3 provides symbols.
 - Coverage can't observe subprocess or platform-specific execution. Those tests are kept by fallback.
-- **Cached functions.** Black caches some functions with `lru_cache` (for example `list_comments` and `char_width`). In a single-process run, only the test that fills the cache records the function's body, so a change inside such a function could select too few tests. None of the five fixes changes one, but the selector has no special handling for this yet.
+- **Cached functions.** Black caches some functions with `lru_cache` (for example `list_comments` and `char_width`). In a single-process run, only the test that fills the cache records the function's body, so coverage alone could select too few tests. The selector therefore selects the full suite when a change touches a cached function or a same-file function it calls. Helpers in other files that are called only through a cached function are not detected. None of the five fixes triggers this rule.
 - There are no labels yet, so no recall is reported.
 
 **ML decision: no-go for supervised training in this phase** ([ml-go-no-go.md](../experiments/m4/ml-go-no-go.md)). There is one independent reference revision with repeated runs, plus five historical pairs without approved labels. Repeated executions aren't independent changes, and unapproved labels can't support a supervised evaluation. Reconsider only when all of these hold:

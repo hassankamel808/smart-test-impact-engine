@@ -1,5 +1,5 @@
 {
-    "generator": "m4-dynamic-selection/2",
+    "generator": "m4-dynamic-selection/3",
     "fix_id": "fix-5619",
     "base_commit": "ca3def85254274624c2e3909c9e36f832bb0cd05",
     "head_commit": "e6928088181fb55872fa9013383a4834002c20bf",
