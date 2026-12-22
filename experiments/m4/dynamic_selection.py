@@ -426,12 +426,20 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=4) + "\n", encoding="utf-8")
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("black_clone", type=Path)
     parser.add_argument("--revision-data", type=Path, default=REVISION_DATA,
-                        help="output of revision-pipeline/run_revisions.sh (parent snapshots and inventories)")
-    args = parser.parse_args()
+                        help="output of revision-pipeline/run_revisions.sh (parent snapshots and inventories); "
+                             "keep it inside this repository, because provenance records repository-relative paths")
+    args = parser.parse_args(argv)
+    # Provenance paths are made relative to the repository root, which needs an absolute path here.
+    args.revision_data = args.revision_data.resolve()
+    return args
+
+
+def main():
+    args = parse_args()
     clone, data = args.black_clone, args.revision_data
     OUT.mkdir(exist_ok=True)
 

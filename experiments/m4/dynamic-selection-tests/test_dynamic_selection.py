@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dynamic_selection import (  # noqa: E402
     CHANGED_TEST_DATA, CHANGED_TEST_FILE, COVERED_CHANGED_CODE, COVERED_CHANGED_FILE,
-    FULL_SUITE_FALLBACK, NEW_TEST_AT_HEAD, NO_TRUSTED_FOOTPRINT, Snapshot, select,
+    FULL_SUITE_FALLBACK, NEW_TEST_AT_HEAD, NO_TRUSTED_FOOTPRINT, Snapshot, parse_args, select,
 )
 
 MODULE = textwrap.dedent("""\
@@ -176,6 +176,11 @@ class SelectionTests(unittest.TestCase):
         head = self.repo.commit("head")
         _, details = select(self.repo.root, self.base, head, snapshot_at(head), set(TESTS), set(TESTS))
         self.assertEqual(details["partial"][0]["code"], "SNAPSHOT_NOT_AT_BASE")
+
+    def test_relative_revision_data_is_made_absolute(self):
+        # A relative path used to give null or non-repository paths in the provenance files.
+        args = parse_args(["clone", "--revision-data", "revision-data"])
+        self.assertEqual(args.revision_data, Path("revision-data").resolve())
 
 
 if __name__ == "__main__":

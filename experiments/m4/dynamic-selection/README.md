@@ -14,6 +14,20 @@ Each fix has three files:
 
 `test_id` is the exact pytest node ID. `test_file` is the part before the first `::`, and `test_name` is the last `::` segment. To hand one fix to M3's `src/hybrid_selector.py`, run `python experiments/m4/export_for_hybrid.py FIX_ID M3_CHECKOUT`.
 
+### Meaning of `total_tests`
+
+`total_tests` is the size of the **selection inventory**: the tests collected at the fix's **head** revision. It has the same meaning for all five fixes, and it is the denominator for every selection-size figure. Head is used because the selection runs there, so tests the fix adds are counted and tests it deletes are not. The parent inventory is used only with the parent's coverage and to detect added and deleted tests.
+
+| Fix | Parent inventory | Head inventory = `total_tests` | Selected |
+| --- | ---: | ---: | ---: |
+| fix-5687 | 787 | 796 | 253 |
+| fix-5619 | 784 | 786 | 542 |
+| fix-5666 | 784 | 784 | 38 |
+| fix-5683 | 782 | 783 | 110 |
+| fix-5686 | 781 | 782 | 284 |
+
+The inventory used is recorded in `<fix>.provenance.json` under `selection_inventory` (path, count and SHA-256). `validate_dynamic_selection.py` checks that `total_tests` equals its size. If no head inventory exists, the snapshot's own inventory is used instead and the result is `partial`; none of the five current outputs is in that state.
+
 ## Method
 
 Coverage comes from the snapshot at the fix's **parent** when `revision-data/snapshots/<parent>/` exists. Otherwise it comes from the canonical snapshot at `0aa7ce69`, and the result is `partial`. Changes come from `git diff --name-status -M base head`.
