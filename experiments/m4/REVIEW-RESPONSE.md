@@ -78,7 +78,7 @@ The workstation used for the first submission (Windows 10 1909) can't run Docker
 **Completed.**
 - The Dockerfile was an early version. Now `pytest-testmon==2.4.2` is installed `--require-hashes --no-deps` and its version is asserted at build time.
 - Runs exist for all five pairs: fresh state at the parent, a copied state at the head, exact IDs, timing and exit codes ([stage-d-handoff/selected-tests-testmon.csv](stage-d-handoff/selected-tests-testmon.csv), [revision-data/testmon/](revision-data/testmon/)).
-- There is one run per pair. Repeats are not yet done.
+- There are three runs per pair (two repeats added on 2026-12-22). All three selected identical test IDs ([testmon-repeats/](testmon-repeats/README.md)).
 
 **Q8. Are the historical benchmark and fault labels deferred to M5?**
 **Split.**
@@ -140,7 +140,7 @@ Each case is recorded in `provenance.changes[].handling` and tested on synthetic
 | P0-4 | M3 alignment and a shared contract | **Blocked on M3** | contract proposal and integration demo, Q4 |
 | P0-5 | Per-test evidence and provenance | **Completed** | Q5, provenance schema |
 | P0-6 | Approved scope and approval mechanism | **Partially completed**: the mechanism and record exist; approval **blocked on the leader** | Q6. The approval list is caller-supplied and never read from a snapshot. New tests show a manifest can't approve itself |
-| P1-7 | Pin testmon and run it | **Completed** (one run per pair) | Q7 |
+| P1-7 | Pin testmon and run it | **Completed** (three runs per pair) | Q7 |
 | P1-8 | Path, coverage and testmon on the same revisions | **Completed** for selection sizes; recall **blocked on M5** | [selection-summary.csv](stage-d-handoff/selection-summary.csv), report section 9 |
 | P1-9 | Revision-level handoff for M5 | **Completed** | [stage-d-handoff/README.md](stage-d-handoff/README.md) |
 | P1-10 | One fallback calculation | **Completed** | `mapping.py` is the only definition. Audit, timing, both selectors and the pipeline use it or its `mapping-status.csv` |

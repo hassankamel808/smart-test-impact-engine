@@ -1,6 +1,6 @@
 # testmon benchmark
 
-**Status: completed, with one run per revision pair (2026-12-19).** The results are in section 7 of [research/member-4-baselines-ml.md](../../research/member-4-baselines-ml.md).
+**Status: completed, with three runs per revision pair (2026-12-19 and 2026-12-22).** The results are in section 7 of [research/member-4-baselines-ml.md](../../research/member-4-baselines-ml.md).
 
 ## Pinning
 
@@ -20,6 +20,6 @@ Every revision image reports the same Black version. testmon treats a changed pa
 
 ## Limits
 
-- There is one run per pair. Repeats are needed to show testmon's own variability.
+- There are three runs per pair, with identical selections ([testmon-repeats/](testmon-repeats/README.md)). Three runs can't rule out rare variation.
 - testmon's tracing makes its runs slower than a plain run on this host. The selection sizes are comparable across selectors; the wall times are not.
 - testmon at the head reflects the fix's own test changes through its file tracking. M4's selector handles them by explicit rules. On these five pairs, every testmon selection is contained in M4's function-level selection.

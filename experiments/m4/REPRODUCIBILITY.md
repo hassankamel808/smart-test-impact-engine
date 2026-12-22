@@ -52,7 +52,7 @@ The pipeline was interrupted twice when the Codespace stopped. Both times it was
 4. Compare the results.
    - Selections are deterministic given the snapshots: rerunning `python3 dynamic_selection.py BLACK_CLONE --revision-data revision-data` reproduces `dynamic-selection/` byte for byte.
    - A fresh collection produces a **new** snapshot ID, because the manifest records the collection time. It should have the same inventory, outcomes and mapping counts.
-   - testmon selections can vary between runs. This report has one run per pair.
+   - testmon selections can vary between runs. In three runs per pair they were identical ([testmon-repeats/](testmon-repeats/README.md)).
 
 ## 4a. Independent recollection on a second host (2026-12-22)
 

@@ -127,9 +127,9 @@ As a result, only `fix-5666` (`trans.py` → `tests/test_trans.py`) avoids the f
 - **Fresh state at the parent:** a full run from an empty `.testmondata`.
 - **Update state at the head:** a fresh copy of that parent state, with its SHA-256 recorded, then `pytest --testmon` at the head.
 - The IDs that actually ran after testmon's deselection are recorded by a pytest hook ([record_items.py](../experiments/m4/revision-pipeline/record_items.py)), together with JUnit, the log, the exit status and the wall time.
-- Same image limits as the coverage runs. There is one run per pair; repeats would be needed to measure testmon's own variability.
+- Same image limits as the coverage runs. There are three independent runs per pair, each from a fresh parent state.
 
-**Status: completed (one run per pair).**
+**Status: completed (three runs per pair).** The table shows run 1, from the Codespace. Runs 2 and 3 were made on 2026-12-22 on a second host ([testmon-repeats/](../experiments/m4/testmon-repeats/README.md)). For all five pairs they ran exactly the same test IDs as run 1, at the parent and at the head, with exit code 0.
 
 | Fix | Parent run, fresh state: tests run / wall s | Head run, update state: tests selected / wall s | Exit codes | Parent state SHA-256 (prefix) |
 | --- | --- | --- | --- | --- |
@@ -266,7 +266,7 @@ These confirm the earlier pattern: coverage collection costs about 4.5–5× a p
 **Limitations**
 
 - Five pairs are enough for a baseline comparison, not for statistical claims.
-- There is one testmon run per pair.
+- There are three testmon runs per pair. They agree exactly, but three runs can't rule out rare variation.
 - Timings come from two different hosts and are reported separately.
 - The path rule is intentionally weak.
 - M4's changed-function extraction is interim until M3 provides symbols.
@@ -300,4 +300,3 @@ These confirm the earlier pattern: coverage collection costs about 4.5–5× a p
 | Approve the scope and snapshot IDs | Project leader | approve [m4-snapshot-approval.md](../decisions/m4-snapshot-approval.md) in the PR review |
 | Sign the M3/M4 contract; export `changed_symbols.json`; carry M4's status, fallback and provenance into `hybrid_results.json`; keep pytest node IDs and relative paths | M3 | [contract](../contracts/m3-m4-hybrid-contract.md), [integration findings](../experiments/m4/integration-demo/README.md) |
 | Fault labels and the recall and miss analysis | M5 | the section 10 inputs |
-| testmon repeats | M4 | rerun the testmon pair step N times per pair |
