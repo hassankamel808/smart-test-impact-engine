@@ -1,0 +1,9 @@
+{
+  "extra_field.json": "unexpected",
+  "missing_with_duration.json": "null",
+  "failed_without_signature.json": "non-empty",
+  "skipped_without_reason.json": "skip_reason",
+  "short_sha.json": "does not match",
+  "unknown_outcome.json": "timeout",
+  "passed_with_signature.json": "boom"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0.0",
+  "attempt_id": "fx-ref-g1-i1-t001-a1",
+  "attempt_number": 1,
+  "previous_attempt_id": null,
+  "repeat": {
+    "group_id": "fx-ref-g1",
+    "index": 1,
+    "total": 3
+  },
+  "scope": "test",
+  "repository": {
+    "name": "psf/black",
+    "url": "https://github.com/psf/black"
+  },
+  "revision": {
+    "base_sha": null,
+    "head_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+    "base_ref": null,
+    "head_ref": null
+  },
+  "strategy": {
+    "name": "reference_full",
+    "mode": "full_suite",
+    "arm": null,
+    "fallback_enabled": null,
+    "selector_version": null
+  },
+  "test_id": "tests/test_ranges.py::test_example",
+  "outcome": "passed",
+  "completeness": {
+    "status": "partial",
+    "reason": "x"
+  },
+  "timing": {
+    "started_at": "2026-11-21T10:00:00Z",
+    "duration_s": 0.12
+  },
+  "environment": {
+    "os": "Linux",
+    "os_version": "Ubuntu 24.04",
+    "arch": "x86_64",
+    "python": "3.12.3",
+    "tools": {
+      "pytest": "9.2.0",
+      "coverage": "7.17.3"
+    },
+    "container_image": null,
+    "image_digest": null,
+    "runner": "fixture",
+    "workers": 1
+  },
+  "failure": null,
+  "skip": null,
+  "artifacts": [],
+  "provenance": {
+    "produced_by": {
+      "tool": "make_fixtures.py",
+      "version": "1.0.0",
+      "command": null
+    },
+    "input_refs": [],
+    "recorded_at": "2026-11-21T10:00:01Z"
+  },
+  "notes": "FIXTURE - synthetic record, not real evidence"
+}

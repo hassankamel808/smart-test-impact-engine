@@ -1,0 +1,558 @@
+{
+ "schema": "stie-eval-input/1.0.0",
+ "provenance": {
+  "kind": "SYNTHETIC EXAMPLE - not evidence",
+  "note": "invented numbers to show the format and the N/A rules"
+ },
+ "revisions": [
+  {
+   "revision_id": "example-1",
+   "base_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "head_sha": "0000000000000000000000000000000000000001",
+   "changed_source": [
+    "src/black/example.py"
+   ],
+   "reference": {
+    "complete": true,
+    "tests": {
+     "t0": "passed",
+     "t1": "passed",
+     "t2": "passed",
+     "t3": "passed",
+     "t4": "passed",
+     "t5": "passed",
+     "t6": "passed",
+     "t7": "passed",
+     "t8": "passed",
+     "t9": "passed",
+     "t10": "passed",
+     "t11": "passed",
+     "t12": "passed",
+     "t13": "passed",
+     "t14": "passed",
+     "t15": "passed",
+     "t16": "passed",
+     "t17": "passed",
+     "t18": "passed",
+     "t19": "passed"
+    },
+    "full_suite_s": 150.0,
+    "full_suite_with_coverage_s": 480.0
+   },
+   "labels": [
+    "t1"
+   ],
+   "unstable_in_universe": [],
+   "arms": {
+    "A": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 7.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "B": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 9.0,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": false,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "C": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 6.0,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "D": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 9.0,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": true,
+     "fallback_tier": 1,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    }
+   }
+  },
+  {
+   "revision_id": "example-2",
+   "base_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "head_sha": "0000000000000000000000000000000000000002",
+   "changed_source": [
+    "src/black/example.py"
+   ],
+   "reference": {
+    "complete": true,
+    "tests": {
+     "t0": "passed",
+     "t1": "passed",
+     "t2": "passed",
+     "t3": "passed",
+     "t4": "passed",
+     "t5": "passed",
+     "t6": "passed",
+     "t7": "passed",
+     "t8": "passed",
+     "t9": "passed",
+     "t10": "passed",
+     "t11": "passed",
+     "t12": "passed",
+     "t13": "passed",
+     "t14": "passed",
+     "t15": "passed",
+     "t16": "passed",
+     "t17": "passed",
+     "t18": "passed",
+     "t19": "passed"
+    },
+    "full_suite_s": 150.0,
+    "full_suite_with_coverage_s": 480.0
+   },
+   "labels": [
+    "t7",
+    "t8"
+   ],
+   "unstable_in_universe": [],
+   "arms": {
+    "A": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 9.0,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "B": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8",
+      "t9"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 15.0,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": false,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "C": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 12.0,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "D": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 13.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": true,
+     "fallback_tier": 1,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    }
+   }
+  },
+  {
+   "revision_id": "example-3",
+   "base_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "head_sha": "0000000000000000000000000000000000000003",
+   "changed_source": [
+    "src/black/example.py"
+   ],
+   "reference": {
+    "complete": true,
+    "tests": {
+     "t0": "passed",
+     "t1": "passed",
+     "t2": "passed",
+     "t3": "passed",
+     "t4": "passed",
+     "t5": "passed",
+     "t6": "passed",
+     "t7": "passed",
+     "t8": "passed",
+     "t9": "passed",
+     "t10": "passed",
+     "t11": "passed",
+     "t12": "passed",
+     "t13": "passed",
+     "t14": "passed",
+     "t15": "passed",
+     "t16": "passed",
+     "t17": "passed",
+     "t18": "passed",
+     "t19": "passed"
+    },
+    "full_suite_s": 150.0,
+    "full_suite_with_coverage_s": 480.0
+   },
+   "labels": null,
+   "unstable_in_universe": [],
+   "arms": {
+    "A": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 4.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "B": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 4.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": false,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "C": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 4.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "D": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 4.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": true,
+     "fallback_tier": 1,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    }
+   }
+  },
+  {
+   "revision_id": "example-4",
+   "base_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "head_sha": "0000000000000000000000000000000000000004",
+   "changed_source": [
+    "src/black/example.py"
+   ],
+   "reference": {
+    "complete": true,
+    "tests": {
+     "t0": "passed",
+     "t1": "passed",
+     "t2": "passed",
+     "t3": "passed",
+     "t4": "passed",
+     "t5": "passed",
+     "t6": "passed",
+     "t7": "passed",
+     "t8": "passed",
+     "t9": "passed",
+     "t10": "passed",
+     "t11": "passed",
+     "t12": "passed",
+     "t13": "passed",
+     "t14": "passed",
+     "t15": "passed",
+     "t16": "passed",
+     "t17": "passed",
+     "t18": "passed",
+     "t19": "passed"
+    },
+    "full_suite_s": 150.0,
+    "full_suite_with_coverage_s": 480.0
+   },
+   "labels": [
+    "t2"
+   ],
+   "unstable_in_universe": [],
+   "arms": {
+    "A": {
+     "complete": true,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 4.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "B": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 7.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": false,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "C": {
+     "complete": false,
+     "mode": "shadow",
+     "selected": [
+      "t0",
+      "t1",
+      "t2"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 4.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": false,
+     "fallback_triggered": null,
+     "fallback_tier": null,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    },
+    "D": {
+     "complete": true,
+     "mode": "enforced",
+     "selected": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+     ],
+     "analysis_s": 2.0,
+     "execution_s": 7.5,
+     "execution_source": "measured",
+     "setup_s": 1.0,
+     "coverage_collection_s": 300.0,
+     "coverage_export_s": 5.0,
+     "amortization_runs": 1,
+     "fallback_enabled": true,
+     "fallback_triggered": true,
+     "fallback_tier": 1,
+     "fallback_would_trigger": null,
+     "no_footprint": [],
+     "unknown_evidence": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "missing_outcome.json": "outcome",
+  "failed_without_failure.json": "failure",
+  "skipped_without_skip.json": "skip",
+  "passed_with_failure.json": "failure",
+  "bad_sha.json": "does not match",
+  "retry_without_previous.json": "previous_attempt_id",
+  "partial_without_reason.json": "None",
+  "unprefixed_extra_field.json": "vendor_note",
+  "failed_with_infra_class.json": "timeout",
+  "infra_with_assertion_class.json": "assertion",
+  "negative_duration.json": "minimum",
+  "wrong_schema_version.json": "2.0.0",
+  "partial_status_with_passed_outcome.json": "partial",
+  "test_scope_without_test_id.json": "string"
+}

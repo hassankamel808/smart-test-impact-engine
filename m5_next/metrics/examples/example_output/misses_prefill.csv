@@ -1,0 +1,4 @@
+revision_id,base_sha,head_sha,changed_source,test_id,arm,selected,evidence_available_to_selector,fallback_status,fallback_reason_code,cause_category,supporting_evidence,issue_status,reviewer_m5,reviewer_m3,review_date
+example-2,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,0000000000000000000000000000000000000002,src/black/example.py,t7,A,no,,shadow (off),,,,open,,,
+example-2,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,0000000000000000000000000000000000000002,src/black/example.py,t8,A,no,,shadow (off),,,,open,,,
+example-2,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,0000000000000000000000000000000000000002,src/black/example.py,t8,C,no,,shadow (off),,,,open,,,

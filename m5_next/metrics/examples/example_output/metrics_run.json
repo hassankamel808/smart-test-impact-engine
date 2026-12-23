@@ -1,0 +1,21 @@
+{
+  "tool": "stie_metrics.py 1.0.0",
+  "command": "python stie_metrics.py --input metrics/examples/example_input.json --out metrics/examples/example_output --bootstrap 200 --seed 1",
+  "generated": "2026-12-10T20:12:08+00:00",
+  "input_sha256": "00a4667f09282fac577e0e5bb927d85c3ab943eb607e02bae1f815985055d8c1",
+  "input_provenance": {
+    "kind": "SYNTHETIC EXAMPLE - not evidence",
+    "note": "invented numbers to show the format and the N/A rules"
+  },
+  "bootstrap": 200,
+  "seed": 1,
+  "pairs": [
+    "C:A",
+    "D:B",
+    "B:A",
+    "D:C"
+  ],
+  "revisions": 4,
+  "rows": 16,
+  "misses_listed": 3
+}

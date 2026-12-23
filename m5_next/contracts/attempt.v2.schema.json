@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stie.example/contracts/attempt/2.0.0",
+  "title": "STIE test attempt record",
+  "description": "One execution attempt of one test (scope=test) or of a whole run that produced no per-test result (scope=run). Retries and repeats are separate records; a record is never overwritten. Extra fields are only allowed with an x_ prefix so that every deviation has to be made explicit.",
+  "type": "object",
+  "required": ["schema_version", "attempt_id", "attempt_number", "repeat", "scope", "repository", "revision", "strategy",
+               "test_id", "outcome", "completeness", "timing", "environment", "provenance"],
+  "additionalProperties": false,
+  "patternProperties": { "^x_": {} },
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "attempt_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{8,}$" },
+    "attempt_number": { "type": "integer", "minimum": 1 },
+    "previous_attempt_id": { "type": ["string", "null"] },
+    "repeat": {
+      "type": "object",
+      "required": ["group_id", "index", "total"],
+      "additionalProperties": false,
+      "properties": {
+        "group_id": { "type": "string", "minLength": 1 },
+        "index": { "type": "integer", "minimum": 1 },
+        "total": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "scope": { "enum": ["test", "run"] },
+    "repository": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"] }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "required": ["base_sha", "head_sha"],
+      "additionalProperties": false,
+      "properties": {
+        "base_sha": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha" }] },
+        "head_sha": { "$ref": "#/$defs/sha" },
+        "base_ref": { "type": ["string", "null"] },
+        "head_ref": { "type": ["string", "null"] }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "required": ["name", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["full_suite", "selected", "shadow", "enforced"] },
+        "arm": { "enum": ["A", "B", "C", "D", null] },
+        "fallback_enabled": { "type": ["boolean", "null"] },
+        "selector_version": { "type": ["string", "null"] }
+      }
+    },
+    "test_id": { "type": ["string", "null"], "minLength": 1 },
+    "outcome": { "enum": ["passed", "failed", "skipped", "infrastructure_error", "partial"] },
+    "completeness": {
+      "type": "object",
+      "required": ["status", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["complete", "partial"] },
+        "reason": { "type": ["string", "null"] },
+        "phases_completed": { "type": "array", "items": { "enum": ["setup", "call", "teardown"] } }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": ["started_at", "duration_s"],
+      "additionalProperties": false,
+      "properties": {
+        "started_at": { "$ref": "#/$defs/timestamp" },
+        "duration_s": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["os", "python", "tools"],
+      "additionalProperties": false,
+      "properties": {
+        "os": { "type": "string", "minLength": 1 },
+        "os_version": { "type": ["string", "null"] },
+        "arch": { "type": ["string", "null"] },
+        "python": { "type": "string", "minLength": 1 },
+        "tools": { "type": "object", "additionalProperties": { "type": "string" } },
+        "container_image": { "type": ["string", "null"] },
+        "image_digest": { "type": ["string", "null"] },
+        "runner": { "type": ["string", "null"] },
+        "workers": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "failure": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/failure" }] },
+    "skip": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/skip" }] },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["junit", "log", "coverage", "patch", "other"] },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["produced_by", "recorded_at"],
+      "additionalProperties": false,
+      "properties": {
+        "produced_by": {
+          "type": "object",
+          "required": ["tool", "version"],
+          "additionalProperties": false,
+          "properties": {
+            "tool": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "command": { "type": ["string", "null"] }
+          }
+        },
+        "input_refs": { "type": "array", "items": { "type": "string" } },
+        "recorded_at": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "notes": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    { "if": { "properties": { "scope": { "const": "test" } }, "required": ["scope"] },
+      "then": { "properties": { "test_id": { "type": "string" } } } },
+    { "if": { "properties": { "attempt_number": { "minimum": 2 } }, "required": ["attempt_number"] },
+      "then": { "required": ["previous_attempt_id"], "properties": { "previous_attempt_id": { "type": "string" } } } },
+    { "if": { "properties": { "attempt_number": { "const": 1 } }, "required": ["attempt_number"] },
+      "then": { "properties": { "previous_attempt_id": { "type": "null" } } } },
+    { "if": { "properties": { "outcome": { "const": "passed" } }, "required": ["outcome"] },
+      "then": { "properties": {
+          "completeness": { "properties": { "status": { "const": "complete" } } },
+          "failure": { "type": "null" }, "skip": { "type": "null" },
+          "timing": { "properties": { "duration_s": { "type": "number" } } } } } },
+    { "if": { "properties": { "outcome": { "const": "failed" } }, "required": ["outcome"] },
+      "then": { "required": ["failure"],
+        "properties": {
+          "completeness": { "properties": { "status": { "const": "complete" } } },
+          "failure": { "type": "object", "properties": { "class": { "enum": ["assertion", "product_exception", "test_exception", "unknown"] } } },
+          "skip": { "type": "null" },
+          "timing": { "properties": { "duration_s": { "type": "number" } } } } } },
+    { "if": { "properties": { "outcome": { "const": "skipped" } }, "required": ["outcome"] },
+      "then": { "required": ["skip"],
+        "properties": {
+          "completeness": { "properties": { "status": { "const": "complete" } } },
+          "skip": { "type": "object" }, "failure": { "type": "null" } } } },
+    { "if": { "properties": { "outcome": { "const": "infrastructure_error" } }, "required": ["outcome"] },
+      "then": { "required": ["failure"],
+        "properties": {
+          "failure": { "type": "object", "properties": { "class": { "enum": ["fixture_missing", "import_error", "dependency_error", "environment_error", "runner_infra", "network", "disk", "oom", "timeout", "crash"] } } },
+          "skip": { "type": "null" } } } },
+    { "if": { "properties": { "outcome": { "const": "partial" } }, "required": ["outcome"] },
+      "then": { "properties": {
+          "completeness": { "type": "object", "properties": { "status": { "const": "partial" }, "reason": { "type": "string", "minLength": 1 } } },
+          "skip": { "type": "null" } } } },
+    { "if": { "properties": { "completeness": { "properties": { "status": { "const": "partial" } }, "required": ["status"] } }, "required": ["completeness"] },
+      "then": { "properties": { "outcome": { "enum": ["partial", "infrastructure_error"] } } } }
+  ],
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" },
+    "failure": {
+      "type": "object",
+      "required": ["class", "error_type", "error_signature"],
+      "additionalProperties": false,
+      "properties": {
+        "class": { "enum": ["assertion", "product_exception", "test_exception", "unknown",
+                            "fixture_missing", "import_error", "dependency_error", "environment_error",
+                            "runner_infra", "network", "disk", "oom", "timeout", "crash"] },
+        "error_type": { "type": ["string", "null"] },
+        "error_signature": { "type": "string", "minLength": 1 },
+        "message_excerpt": { "type": ["string", "null"], "maxLength": 500 }
+      }
+    },
+    "skip": {
+      "type": "object",
+      "required": ["reason", "category"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": { "type": "string", "minLength": 1 },
+        "category": { "enum": ["platform", "permission", "optional_dependency", "runtime_version", "marker", "other"] }
+      }
+    }
+  }
+}
