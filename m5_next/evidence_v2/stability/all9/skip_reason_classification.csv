@@ -1,0 +1,4 @@
+test_id,classification,skip_reason,skip_category,runs
+tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus,consistently_skipped,Windows process pool worker limit,platform,9
+tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir,consistently_skipped,Marked with disabled optional tests (no_jupyter),optional_dependency,9
+tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single,consistently_skipped,Marked with disabled optional tests (no_jupyter),optional_dependency,9

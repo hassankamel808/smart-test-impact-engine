@@ -1,0 +1,187 @@
+{
+  "schema": "stie-integration-baseline-manifest/1.0.0",
+  "generated_utc": "2026-12-23T19:56:40+00:00",
+  "owner": "M5 (Omar)",
+  "source_commits": {
+    "m5_evidence_branch_base": "496a9e59048807db902d9146779ff41b04e3603e",
+    "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
+    "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
+    "m3_new_member_3_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
+    "m4_review_response_branch": "960ffec96c7eb192a032f792d27185e747fa398f",
+    "black_pinned_baseline": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
+  },
+  "canonical_docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "schema_versions": {
+    "m2_attempt_v1": "1.0.0 (attempt.v1.schema.json, formalized from M2 junit_to_records.py)",
+    "m5_attempt_v2": "2.0.0 (attempt.v2.schema.json, DRAFT pending L-1 approval)",
+    "m3_selection_output": "m3-selection/1-draft",
+    "m5_eval_input": "stie-eval-input/1.1.0 (backward compatible with 1.0.0)",
+    "oracle_overlay_manifest": "stie-oracle-overlay-manifest/1.0.0"
+  },
+  "tool_versions": {
+    "stie_metrics.py": "1.1.0",
+    "stage_d_to_eval_input.py": "1.1.0",
+    "stage_d_reconcile.py": "1.1.0",
+    "unstable_tests.py": "1.0.0",
+    "bugsinpy_correct.py": "as committed on m5-evidence",
+    "python_local_verification": "CPython 3.15.2 (Windows .venv, non-canonical; canonical Docker image is Python 3.12.16, pytest 9.2.0)"
+  },
+  "artifact_status": {
+    "m2_canonical_9_runs": "VERIFIED (7164/7164 valid v1.0.0; 793 pass, 3 skip, 0 unstable in 9-run sample)",
+    "m4_five_fix_parent_snapshots": "SUPPLIED (origin/m4-review-response @ 960ffec); formal Hassan approval PENDING",
+    "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/new_member_3 @ 04211f1); Arm C QUARANTINED (partial, no fallback); Arm D partial + PATH_BASED fallback; per-test fallback_flag missing; M2 execution PENDING",
+    "common_test_oracle_replay": "SPECIFIED (Step 5); M2 Docker 3+3 execution & Hassan L-8 approval PENDING",
+    "legacy_stage_d_windows_pilot": "QUARANTINED_SUPPLEMENTARY (11 one-replay labels; NOT canonical oracle; 292 vs 354 gap explained as function-only vs class-based IDs)",
+    "bugsinpy_pilot": "CORRECTED_SUPPLEMENTARY (10/10 bug-level, 10/11 triggers valid, 1 fixture_error; _black_version.py workaround disclosed)",
+    "integrated_ad_metrics": "BLOCKED pending canonical oracle labels (P0.1) and M3/M2 execution alignment (P0.2)",
+    "joint_miss_review": "NOT STARTED (taxonomy/template ready; blocked on P0.1 + P0.2)",
+    "m1_cli_html_handoff": "PENDING formal M1 assignment"
+  },
+  "evidence_v2_files": [
+    {
+      "path": "PRODUCER_CONSUMER_COMPATIBILITY_MATRIX.md",
+      "bytes": 2462,
+      "sha256": "b1d089c88b7cb79eabe338fa271078f3cb9312c34b904585db831aba0ee25299"
+    },
+    {
+      "path": "STEPS_1_TO_17_STATUS.md",
+      "bytes": 4776,
+      "sha256": "fdbe76d53526f24fb9bc4eb90c9cbf3079dd4acfcdb8a3cf56addac5e2e16ffd"
+    },
+    {
+      "path": "bugsinpy/bugsinpy_corrections.json",
+      "bytes": 6434,
+      "sha256": "9adccf84121221cd2413bd7c1163f99a7472fa0f9a813b355e02334cfc70961b"
+    },
+    {
+      "path": "bugsinpy/bugsinpy_pilot_corrected.csv",
+      "bytes": 1439,
+      "sha256": "84248187fa687225bc1a6621007c0022e6fa389439f4c0838da7d77c92803023"
+    },
+    {
+      "path": "bugsinpy/bugsinpy_pilot_corrected.md",
+      "bytes": 5920,
+      "sha256": "28276dd3ef30163692b0b0ea46db43b801bda6e8bc298166c839c8b2eb51f3c7"
+    },
+    {
+      "path": "bugsinpy/bugsinpy_trigger_status.csv",
+      "bytes": 4389,
+      "sha256": "11b6233856a06b5f2f6e77c771a1a7680baa4846c4d23dbb59dbc9d43579324f"
+    },
+    {
+      "path": "m3_audit/m3_5x4_audit_report.md",
+      "bytes": 5834,
+      "sha256": "40c0872286940b2dd24c927d29179ed5002fbe183d8ce00b5df909f8d267aaa8"
+    },
+    {
+      "path": "m3_audit/m3_5x4_completeness_matrix.csv",
+      "bytes": 7814,
+      "sha256": "0dbf0b4be32ffa8d4d64ff8784aee40855f43dfd6afada4c9deeefaa40583bde"
+    },
+    {
+      "path": "m3_audit/m3_5x4_completeness_matrix.json",
+      "bytes": 35527,
+      "sha256": "315d487b28ddade27154ddb4f99dfe16c60aafbbcb34ee7051b49f8879851add"
+    },
+    {
+      "path": "oracle_spec/ORACLE_REPLAY_SPEC.md",
+      "bytes": 4865,
+      "sha256": "b7efcefa581b5c7d0ee70d4db1240a78f750097223afccbec8be9c52c053898c"
+    },
+    {
+      "path": "oracle_spec/oracle_overlay_manifest.json",
+      "bytes": 6177,
+      "sha256": "95e378e97b331ca02378ac63600a303891c538ef49ad464496b2dd28eba484de"
+    },
+    {
+      "path": "stability/all9/per_test_repeated_runs.csv",
+      "bytes": 182372,
+      "sha256": "eae8e959d23674b8c01409a044525e8840cee038f6e51d3fb2f3c7d0df64d2c7"
+    },
+    {
+      "path": "stability/all9/repeat_summary.md",
+      "bytes": 1796,
+      "sha256": "cd026e08f351c5a375a906df9b7e220cf0c9576bc47e306fe3f242d067357f29"
+    },
+    {
+      "path": "stability/all9/skip_reason_classification.csv",
+      "bytes": 497,
+      "sha256": "682283124be0564e8cac8c067098cb5d5d47f8b19e70194ffd1f56fcfda0a4d5"
+    },
+    {
+      "path": "stability/all9/unstable_tests.csv",
+      "bytes": 167,
+      "sha256": "76fff04235d2c18589c9e837793f2cd88f017a4736881d1d9892fcb4e52660de"
+    },
+    {
+      "path": "stability/restricted_007_009/per_test_repeated_runs.csv",
+      "bytes": 124396,
+      "sha256": "f24a32e079c4620c6cdeff50ac1136c5e700fa6865f690b646c28bf20dc77d87"
+    },
+    {
+      "path": "stability/restricted_007_009/repeat_summary.md",
+      "bytes": 1116,
+      "sha256": "8f7e17da0fb04d08bc71832098ff788cb79ed1e2d017b2683bfa55a6f9802988"
+    },
+    {
+      "path": "stability/restricted_007_009/skip_reason_classification.csv",
+      "bytes": 497,
+      "sha256": "a8ae6689e13bf542648c390b502ee3c7514b99c36238ef667b42687da15046d7"
+    },
+    {
+      "path": "stability/restricted_007_009/unstable_tests.csv",
+      "bytes": 167,
+      "sha256": "76fff04235d2c18589c9e837793f2cd88f017a4736881d1d9892fcb4e52660de"
+    },
+    {
+      "path": "stage_d_5rev/five_revision_reconciliation.csv",
+      "bytes": 2784,
+      "sha256": "511f1b8595237bcd12e90f7d4abbbd2c10142d4190318169145a768548b1981f"
+    },
+    {
+      "path": "stage_d_5rev/five_revision_reconciliation.json",
+      "bytes": 6994,
+      "sha256": "9dbd40afe3b5032deb8f69eac51b639bb97f84fddeb454ed30929f8a1d203400"
+    },
+    {
+      "path": "stage_d_pilot_v11/arm_summary.csv",
+      "bytes": 2939,
+      "sha256": "9902f5dacc10c639070723d9b9b7f454cf0788fdcd7c87063d49736270553ff5"
+    },
+    {
+      "path": "stage_d_pilot_v11/diag_42047e10_cov",
+      "bytes": 48859,
+      "sha256": "e188e04e43bd15f39a6187b2db85cd1dc533d42afc22f563ed7a395c1492f998"
+    },
+    {
+      "path": "stage_d_pilot_v11/diag_42047e10_static",
+      "bytes": 72622,
+      "sha256": "e8d99118925908b70e1a6cc7a12e318fae528f30266ef441cab674a7401b3fde"
+    },
+    {
+      "path": "stage_d_pilot_v11/eval_input_stage_d_pilot_v11.json",
+      "bytes": 1564668,
+      "sha256": "b4e449a2d58705e619aaddbc0f744bc69efafca983ce3b5a9c3c6382ef357745"
+    },
+    {
+      "path": "stage_d_pilot_v11/integrated_metrics.csv",
+      "bytes": 17630,
+      "sha256": "5897895b03b67d6dde2c8ea2920faa1a32200725df9dfa7991815fa768bae572"
+    },
+    {
+      "path": "stage_d_pilot_v11/metrics_run.json",
+      "bytes": 1430,
+      "sha256": "d74c9ed947a792b9fd4454db7effc08732643346a5510dbee0e517d369d38724"
+    },
+    {
+      "path": "stage_d_pilot_v11/misses_prefill.csv",
+      "bytes": 2045,
+      "sha256": "d265091915970620514e18a5a7ac61b1b177abad047dfcb5267fce24a29db757"
+    },
+    {
+      "path": "stage_d_pilot_v11/paired_comparisons.csv",
+      "bytes": 717,
+      "sha256": "caf06ad4e3e41b5133cff98831e6a08ef144f5022b103680a50d8ab4d3012e7b"
+    }
+  ]
+}

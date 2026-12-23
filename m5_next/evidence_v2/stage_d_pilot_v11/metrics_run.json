@@ -1,0 +1,30 @@
+{
+  "tool": "stie_metrics.py 1.1.0",
+  "command": "python stie_metrics.py --input C:\\Users\\iTECH\\stie-m5-upload\\m5_next\\evidence_v2\\stage_d_pilot_v11\\eval_input_stage_d_pilot_v11.json --out C:\\Users\\iTECH\\stie-m5-upload\\m5_next\\evidence_v2\\stage_d_pilot_v11 --pairs coverage:path static:coverage --strict-duplicates",
+  "generated": "2026-12-23T19:54:31+00:00",
+  "input_schema": "stie-eval-input/1.1.0",
+  "input_sha256": "b4e449a2d58705e619aaddbc0f744bc69efafca983ce3b5a9c3c6382ef357745",
+  "input_provenance": {
+    "kind": "PILOT (Stage D), not the A-D experiment",
+    "notes": [
+      "arms are path/coverage/static selectors, all shadow",
+      "footprints come from the pinned commit, not each fix's parent revision",
+      "reference suite = test IDs in each case's buggy-run XML (Windows, Python 3.15.2)",
+      "JUnit <error> and <failure> are kept distinct (error vs failed); duplicate node IDs are logged",
+      "execution time is estimated from per-test times; analysis/setup/coverage/storage/rerun times are not available",
+      "all labels are from one-replay Windows pilot; NOT the canonical common-test oracle"
+    ]
+  },
+  "duplicate_json_keys_count": 0,
+  "duplicate_json_keys_sample": [],
+  "strict_duplicates": true,
+  "bootstrap": 0,
+  "seed": 1,
+  "pairs": [
+    "coverage:path",
+    "static:coverage"
+  ],
+  "revisions": 8,
+  "rows": 24,
+  "misses_listed": 11
+}

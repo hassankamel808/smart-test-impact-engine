@@ -1,0 +1,163 @@
+{
+  "generated_by": "bugsinpy_correct.py 1.0.0",
+  "generated_at": "2026-12-23T19:54:30+00:00",
+  "note": "Original attempt JSONs are unchanged; this file annotates them.",
+  "corrections": [
+    {
+      "attempt_file": "attempt-black-1.json",
+      "attempt_file_sha256": "5d3e821f6ae2751fb9e69eb16defa52c6e47b41401e7df9ea710b78e5867aec9",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:invokeBlack"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-4.json",
+      "attempt_file_sha256": "f918da61415a01fb3148d0f752ec19cf72b25f103227b4e867e7d10202548d71",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_beginning_backslash",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:assertFormatEqual"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-6.json",
+      "attempt_file_sha256": "e4636dd38b2163f62bd6d62bedf35e8ab90837750279586b5dbf13f21c6d52a3",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "reproduced, but only 1 of 2 trigger tests are valid",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+          "trigger_status": "fixture_error",
+          "failure_kind_on_buggy": "fixture_missing",
+          "error_signature": "FileNotFoundError@/home/omarmohey/pilot/work/black-6/v0/black/tests/data/async_as_identifier.py"
+        },
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_python37",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:invokeBlack"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-7.json",
+      "attempt_file_sha256": "6394b4df25ed6104f8af6ac8ea4d54a9b3059c825581cb4bd9c0c1aba3a5f10a",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_tuple_assign",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:assertFormatEqual"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-10.json",
+      "attempt_file_sha256": "5ac21130afa206865377ae33d3a9db800c1fbaf8f8a3ec956d92fc6daaaeb1bf",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_comment_indentation",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:assertFormatEqual"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-12.json",
+      "attempt_file_sha256": "9f0b39f8481ad99122badcec6968a42257cb96f5a311e22e06ea99b3cd4f6302",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_bracket_match",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "product_exception",
+          "error_signature": "KeyError@black.py:mark"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-15.json",
+      "attempt_file_sha256": "7272d9d5469da11d2823004bec100d192b5010b8fc70593a9f88335c45c41553",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_fmtonoff2",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:assertFormatEqual"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-16.json",
+      "attempt_file_sha256": "0a2cdf3e81fb21ab2c67022766d469675a6f3d86871c96ec2aa919aa05db6404",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "product_exception",
+          "error_signature": "ValueError@black.py:gen_python_files_in_dir"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-20.json",
+      "attempt_file_sha256": "f32a2bd74db61bb25d531afcb5b75b47a3cb56ba9c5a613018127886c5b69d35",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_expression_diff",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:test_expression_diff"
+        }
+      ]
+    },
+    {
+      "attempt_file": "attempt-black-23.json",
+      "attempt_file_sha256": "70167a11f005dee429a24ec7111e4c2f65b3d8ecef29a6f4ba202aa036166de6",
+      "original_reproduced": true,
+      "corrected_bug_status": "reproduced",
+      "change": "",
+      "triggers": [
+        {
+          "trigger_test_id": "tests/test_black.py::BlackTestCase::test_python2",
+          "trigger_status": "valid_reproduction",
+          "failure_kind_on_buggy": "assertion",
+          "error_signature": "AssertionError@test_black.py:assertFormatEqual"
+        }
+      ]
+    }
+  ]
+}

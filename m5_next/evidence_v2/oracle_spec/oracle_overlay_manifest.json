@@ -1,0 +1,188 @@
+{
+  "schema": "stie-oracle-overlay-manifest/1.0.0",
+  "status": "PROPOSED_AWAITING_HASSAN_APPROVAL_AND_M2_EXECUTION",
+  "repository": "psf/black",
+  "canonical_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "repeats_per_side": 3,
+  "execution_mode": "restricted (M2 security/run_restricted.sh)",
+  "fault_label_rule": {
+    "valid_fault_revealing": "Fails with JUnit <failure> (or explicit product assertion/exception) on 3/3 overlay runs (base source + head test/fixture files) AND passes on 3/3 fixed-head runs, with zero infrastructure/setup errors and no instability across repeats.",
+    "excluded_classes": [
+      "pre_existing_failure (fails on fixed head)",
+      "setup_or_collection_error (JUnit <error>)",
+      "skipped (in canonical Linux environment)",
+      "flaky_or_inconsistent (outcome varies across the 3 repeats on either side)",
+      "infrastructure_error (timeout, OOM, container failure)"
+    ]
+  },
+  "legacy_pilot_disclaimer": "The 11 fault-revealing pairs from M5's earlier Windows/Python 3.15.2 single-replay Stage D pilot are NOT canonical oracle labels and MUST NOT be merged into the five-revision A-D evaluation denominator.",
+  "fixes": [
+    {
+      "fix_id": "fix-5687",
+      "base_sha": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+      "head_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+      "prod_files": [
+        {
+          "path": "src/black/strings.py",
+          "git_status": "M"
+        }
+      ],
+      "overlay_files": [
+        {
+          "path": "tests/data/cases/docstring_doctest_custom_option.py",
+          "git_status": "A",
+          "head_sha256": "a8b21acaafc1914da939cf927823c5b41dddcf753e4d157fb0a6d33b70978c63",
+          "bytes": 100
+        },
+        {
+          "path": "tests/data/cases/docstring_doctest_malformed.py",
+          "git_status": "A",
+          "head_sha256": "e8c520c92fde18fe6cdb02419379eb13d297a56122b1a7a0bf72b9864c9c4672",
+          "bytes": 60
+        },
+        {
+          "path": "tests/data/cases/docstring_doctest_tabs.py",
+          "git_status": "A",
+          "head_sha256": "c4e39422c1773fb761c7f737d7aa9dcf9b6df18e967ab6fb6e538db73618b233",
+          "bytes": 3543
+        },
+        {
+          "path": "tests/data/cases/docstring_doctest_whitespace.py",
+          "git_status": "A",
+          "head_sha256": "65a367d8ebf530daec167c476ff1b2bf9cabe7b280bee27cecb579b0887f21b6",
+          "bytes": 943
+        },
+        {
+          "path": "tests/test_black.py",
+          "git_status": "M",
+          "head_sha256": "79fbbfa3908cd033b336a2d8fa784afb24eaa4c0f550c1c5bea87855e650b029",
+          "bytes": 189984
+        }
+      ],
+      "other_files": [
+        {
+          "path": "CHANGES.md",
+          "git_status": "M"
+        },
+        {
+          "path": "docs/the_black_code_style/current_style.md",
+          "git_status": "M"
+        }
+      ]
+    },
+    {
+      "fix_id": "fix-5619",
+      "base_sha": "ca3def85254274624c2e3909c9e36f832bb0cd05",
+      "head_sha": "e6928088181fb55872fa9013383a4834002c20bf",
+      "prod_files": [
+        {
+          "path": "src/black/__init__.py",
+          "git_status": "M"
+        },
+        {
+          "path": "src/black/linegen.py",
+          "git_status": "M"
+        },
+        {
+          "path": "src/black/mode.py",
+          "git_status": "M"
+        }
+      ],
+      "overlay_files": [
+        {
+          "path": "tests/data/cases/preview_walrus_in_subscript_py310.py",
+          "git_status": "A",
+          "head_sha256": "6d5cae750e3e62522041a9604f1afb22254981a8d2f449b1406632ea5a54e359",
+          "bytes": 500
+        },
+        {
+          "path": "tests/data/cases/preview_walrus_in_subscript_py38.py",
+          "git_status": "A",
+          "head_sha256": "8e88d92e6d5d4645d47720245e572c2606dbf8410ac2e40cf56ed32ad55f1467",
+          "bytes": 543
+        }
+      ],
+      "other_files": [
+        {
+          "path": "CHANGES.md",
+          "git_status": "M"
+        }
+      ]
+    },
+    {
+      "fix_id": "fix-5666",
+      "base_sha": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+      "head_sha": "4799e3405c070545855722647cbc965eb527b41e",
+      "prod_files": [
+        {
+          "path": "src/black/trans.py",
+          "git_status": "M"
+        }
+      ],
+      "overlay_files": [
+        {
+          "path": "tests/data/cases/preview_long_strings__regression.py",
+          "git_status": "M",
+          "head_sha256": "782e5d9a0e21e9a92d60896e375be7c27d22be539a87ba11a1385efa186b4db5",
+          "bytes": 52863
+        }
+      ],
+      "other_files": [
+        {
+          "path": "CHANGES.md",
+          "git_status": "M"
+        }
+      ]
+    },
+    {
+      "fix_id": "fix-5683",
+      "base_sha": "4724f13b7c6e246fc015d809f14b3de605819496",
+      "head_sha": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+      "prod_files": [
+        {
+          "path": "src/black/__init__.py",
+          "git_status": "M"
+        }
+      ],
+      "overlay_files": [
+        {
+          "path": "tests/test_ipynb.py",
+          "git_status": "M",
+          "head_sha256": "6ebe3a33d65af1ec3dc178662a13484b2d84f22e217488e66761498e113ff3c5",
+          "bytes": 22244
+        }
+      ],
+      "other_files": [
+        {
+          "path": "CHANGES.md",
+          "git_status": "M"
+        }
+      ]
+    },
+    {
+      "fix_id": "fix-5686",
+      "base_sha": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+      "head_sha": "0b5c7a41467e4090a366afc4c2bae701e6ede31e",
+      "prod_files": [
+        {
+          "path": "src/black/lines.py",
+          "git_status": "M"
+        }
+      ],
+      "overlay_files": [
+        {
+          "path": "tests/data/cases/type_ignore_parenthesized_expression.py",
+          "git_status": "A",
+          "head_sha256": "7d6b6d20c7f990f74c5de7408aaf30ac029e48c56b9e87f680ef5a04610c9abf",
+          "bytes": 2563
+        }
+      ],
+      "other_files": [
+        {
+          "path": "CHANGES.md",
+          "git_status": "M"
+        }
+      ]
+    }
+  ]
+}

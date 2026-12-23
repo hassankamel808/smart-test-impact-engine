@@ -1,0 +1,11 @@
+project,bug_id,buggy_commit,fixed_commit,original_reproduced,corrected_bug_status,valid_trigger_tests,trigger_tests_total,setup_total_s,harness_workaround_applied,change_vs_original
+black,1,26c9465a22,c0a7582e3d,yes,reproduced,tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment,1,1027.776,yes,
+black,4,65ea568e33,c7495b9aa0,yes,reproduced,tests/test_black.py::BlackTestCase::test_beginning_backslash,1,817.896,yes,
+black,6,8c8adedc2a,f8617f975d,yes,reproduced,tests/test_black.py::BlackTestCase::test_python37,2,735.84,yes,"reproduced, but only 1 of 2 trigger tests are valid"
+black,7,18119d3846,de806405d2,yes,reproduced,tests/test_black.py::BlackTestCase::test_tuple_assign,1,759.602,yes,
+black,10,f6643c4f0c,66aa676278,yes,reproduced,tests/test_black.py::BlackTestCase::test_comment_indentation,1,989.752,yes,
+black,12,8b340e2102,b53cb94743,yes,reproduced,tests/test_black.py::BlackTestCase::test_bracket_match,1,976.53,yes,
+black,15,8a8c58252c,df2ae3bbe6,yes,reproduced,tests/test_black.py::BlackTestCase::test_fmtonoff2,1,932.27,yes,
+black,16,fb34c9e195,42a3fe5331,yes,reproduced,tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory,1,923.477,yes,
+black,20,2e52a2b3ec,06e95b1e9b,yes,reproduced,tests/test_black.py::BlackTestCase::test_expression_diff,1,989.518,yes,
+black,23,8de552eb4f,6316e293ac,yes,reproduced,tests/test_black.py::BlackTestCase::test_python2,1,971.106,yes,

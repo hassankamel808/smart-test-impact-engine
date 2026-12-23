@@ -1,0 +1,12 @@
+revision_id,base_sha,head_sha,changed_source,test_id,arm,selected,evidence_available_to_selector,fallback_status,fallback_reason_code,cause_category,supporting_evidence,issue_status,reviewer_m5,reviewer_m3,review_date
+stage_d_2231c387,N/A,2231c387,src/black/ranges.py,tests/test_format.py::test_simple_format[line_ranges_one_line_clauses],path,no,,shadow (off),,,,open,,,
+stage_d_42047e10,N/A,42047e10,src/black/linegen.py;src/black/trans.py,tests/test_format.py::test_simple_format[preview_return_annotation_brackets_string],path,no,,shadow (off),,,,open,,,
+stage_d_4799e340,N/A,4799e340,src/black/trans.py,tests/test_format.py::test_simple_format[preview_long_strings__regression],path,no,,shadow (off),,,,open,,,
+stage_d_4b236483,N/A,4b236483,src/black/linegen.py;src/black/lines.py;src/black/nodes.py,tests/test_format.py::test_simple_format[comments_in_lambda_default],path,no,,shadow (off),,,,open,,,
+stage_d_4b236483,N/A,4b236483,src/black/linegen.py;src/black/lines.py;src/black/nodes.py,tests/test_format.py::test_simple_format[skip_magic_trailing_comma],path,no,,shadow (off),,,,open,,,
+stage_d_58fc8385,N/A,58fc8385,src/black/nodes.py,tests/test_format.py::test_simple_format[fmtskip_header_stub_body],path,no,,shadow (off),,,,open,,,
+stage_d_58fc8385,N/A,58fc8385,src/black/nodes.py,tests/test_format.py::test_simple_format[line_ranges_async_stub_body],path,no,,shadow (off),,,,open,,,
+stage_d_87e6d4c3,N/A,87e6d4c3,src/black/ranges.py,tests/test_format.py::test_simple_format[line_ranges_stacked_decorators],path,no,,shadow (off),,,,open,,,
+stage_d_a3cb9e12,N/A,a3cb9e12,src/black/ranges.py,tests/test_format.py::test_line_ranges_line_by_line[fmt_skip_in_brackets],path,no,,shadow (off),,,,open,,,
+stage_d_a3cb9e12,N/A,a3cb9e12,src/black/ranges.py,tests/test_format.py::test_simple_format[line_ranges_fmt_skip_in_brackets],path,no,,shadow (off),,,,open,,,
+stage_d_c65b1dc5,N/A,c65b1dc5,src/black/trans.py,tests/test_format.py::test_simple_format[preview_long_strings__small_line_length],path,no,,shadow (off),,,,open,,,

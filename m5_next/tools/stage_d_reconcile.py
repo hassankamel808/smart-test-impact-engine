@@ -23,8 +23,9 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SELECTORS = ("path", "coverage", "static")
+OUTCOME_SEVERITY = {"error": 4, "failed": 3, "passed": 2, "skipped": 1}
 
 
 def nodeid(tc):
@@ -35,17 +36,32 @@ def nodeid(tc):
     return "::".join(["/".join(parts[: i + 1]) + ".py"] + parts[i + 1:] + [tc.get("name")])
 
 
+def classify_testcase(tc):
+    """Distinguish JUnit <error> (setup/teardown/collection) from <failure> (assertion/body)."""
+    if tc.find("error") is not None:
+        return "error"
+    if tc.find("failure") is not None:
+        return "failed"
+    if tc.find("skipped") is not None:
+        return "skipped"
+    return "passed"
+
+
 def read_outcomes(path):
+    """Return outcomes dict preserving error vs failed; worst outcome wins on duplicate IDs."""
     out = {}
     for tc in ET.parse(path).getroot().iter("testcase"):
         n = nodeid(tc)
-        if n:
-            out[n] = "failed" if (tc.find("failure") is not None or tc.find("error") is not None) else ("skipped" if tc.find("skipped") is not None else "passed")
+        if not n:
+            continue
+        outcome = classify_testcase(tc)
+        if n not in out or OUTCOME_SEVERITY[outcome] > OUTCOME_SEVERITY[out[n]]:
+            out[n] = outcome
     return out
 
 
 def read_xml(path):
-    """-> (set of all test IDs, set of failing IDs, set of skipped IDs, number of testcases without a usable ID)"""
+    """-> (set of all test IDs, set of failing/erroring IDs, set of skipped IDs, number of testcases without a usable ID)"""
     allt, fail, skip, unusable = set(), set(), set(), 0
     for tc in ET.parse(path).getroot().iter("testcase"):
         n = nodeid(tc)
@@ -53,9 +69,10 @@ def read_xml(path):
             unusable += 1
             continue
         allt.add(n)
-        if tc.find("failure") is not None or tc.find("error") is not None:
+        outcome = classify_testcase(tc)
+        if outcome in ("failed", "error"):
             fail.add(n)
-        elif tc.find("skipped") is not None:
+        elif outcome == "skipped":
             skip.add(n)
     return allt, fail, skip, unusable
 

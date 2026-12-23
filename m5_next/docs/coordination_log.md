@@ -1,49 +1,51 @@
 # Coordination log (one row per question; record answers verbatim)
 
 Status values: Open / Answered / Decided. "Decided" is only for decisions that the leader made.
+Updated: 2026-12-23 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-response` (`960ffec`), `origin/new_member_3` (`04211f1`), and `m5-evidence` (`496a9e5` + local `evidence_v2/`).
 
-## M2 - attempt contract and reference evidence
+## M2 - attempt contract, Docker image, and reference evidence
 | ID | Question | Asked | Answer | Status | Evidence |
 |---|---|---|---|---|---|
-| M2-1 | Is the flat v1.0.0 record the canonical format? | | Yes, with two corrections: schema_version in all 7164 records; skip_reason only on skipped records (27 = 3 per run) | Answered | docs/coordination/M2_reply_verbatim.md, point 1 |
+| M2-1 | Is the flat v1.0.0 record the canonical format? | | Yes, with two corrections: schema_version in all 7164 records; skip_reason only on skipped records (27 = 3 per run) | Answered | `docs/coordination/M2_reply_verbatim.md`, point 1 |
 | M2-2 | Are started_at / finished_at suite-level? | | Yes: JUnit suite timestamp truncated to seconds; finished_at = start + suite time. meta.json has separate host-side times | Answered | point 2 |
 | M2-3 | Meaning of the `error` outcome | | pytest setup, teardown or collection error; none in nine runs; worst outcome wins; xfail = skipped with reason | Answered | point 3 |
 | M2-4 | Python and pytest versions in the records? | | Not in records or meta.json; implied by image_id (Python 3.12.16, pytest 9.2.0); keep out of 1.0.0 | Answered | point 4 |
 | M2-5 | Is run_id + test_id the uniqueness key? | | Yes within the nine runs; not enforced across machines; repeat_index restarts per set | Answered | point 5 |
 | M2-6 | Agree with the 1.0.0 / 2.0.0 split and adapter? | | No objection; final decision is M5's and the leader's | Answered | point 6 |
-| M2-7 | Canonical-image full-suite runs at the head of each revision in M4's set, and "base + head-test overlay" runs for labels (3 repeats each, restricted runner) | | | Open | message to M2 |
+| M2-7 | Execute common-test oracle replay in canonical Docker image `sha256:97ad1d4c...` (5 fixes × 2 trees × 3 repeats = 30 runs, restricted runner) and confirm current-head pytest node-ID mapping | | Spec & overlay manifest ready (`evidence_v2/oracle_spec/`); awaiting Hassan L-8 approval & M2 execution | Open | `m5_next/evidence_v2/oracle_spec/ORACLE_REPLAY_SPEC.md` |
+| M2-8 | Download link for `black-ref-0aa7ce6.tar.gz` (`IMAGE_ARCHIVE.md` currently says `<link, to be filled>`) | | Needed only if any member outside M2 needs to run inside the exact pinned image (rebuilding is disallowed: exit 77) | Open | `m2-execution/docker/IMAGE_ARCHIVE.md` |
 
-## M4 - coverage provenance and baseline data (received 2026-12-12; also on branch `codespace-zany-broccoli-...`, folder `experiments/m4/`)
+## M4 - coverage provenance and baseline data (`origin/m4-review-response` @ `960ffec`)
 | ID | Request | Answer / file received | Status |
 |---|---|---|---|
-| M4-1 | fix_shas.csv with parents | Received: five fixes (5619, 5666, 5683, 5686, 5687), single-parent commits | Answered |
-| M4-2 | Parent-revision coverage snapshots | NOT produced. Needs one image per parent revision and Docker; only the pinned-commit snapshot exists. Documented in the handoff README | Answered (not available); commitment or formal infeasibility date open |
-| M4-3 | Selected IDs: path, Coverage.py, testmon | Path and Coverage.py received (coverage-only, coverage-conservative); testmon NOT produced | Partly answered |
-| M4-4 | Snapshot provenance | Received (snapshot-provenance.json; scope src + action/main.py, ctrace, Python 3.12.16) | Answered |
-| M4-5 | Shared revision and test inventory | Revisions final; test inventory covers the pinned commit only (796) | Partly answered |
-| M4-6 | Which M4 selector is arm A and which is arm B? (coverage-only vs coverage-conservative; file-level vs function-level) | | Open |
-| M4-7 | Will parent snapshots and testmon be produced, and by when? If not, a written statement | | Open |
-| M4-8 | Is the five-fix set the official revision set? (M5's Stage D pilot used eight other fixes; only 5666 overlaps) | | Open |
-| M4-9 | blackd tests map only to src/blackd and are never selected; considered for the fallback? How are tests added by a fix handled? | | Open |
-| M4-10 | Overhead evidence (paired timings, Colima/Rosetta host): which figures does M4 consider canonical, and how do collection, export and storage map to M5's metrics? | | Open |
+| M4-1 | fix_shas.csv with parents | Received: five fixes (`5619`, `5666`, `5683`, `5686`, `5687`), single-parent commits | Answered |
+| M4-2 | Parent-revision coverage snapshots | **COMPLETED by M4 (2026-12-19)** in Docker images built `FROM` the pinned M2 image (`experiments/m4/revision-data/snapshots/`); formal Hassan approval pending (`decisions/m4-snapshot-approval.md`) | Answered (approval pending) |
+| M4-3 | Selected IDs: path, Coverage.py, testmon | **COMPLETED by M4**: path, coverage-only, coverage-conservative, function-level dynamic selection, and testmon (2 repeats per fix pair, pytest-testmon 2.4.2) | Answered |
+| M4-4 | Snapshot provenance | Received (`dynamic-selection/<fix>.provenance.json` + parent `manifest.json`) | Answered |
+| M4-5 | Shared revision and test inventory | **COMPLETED by M4**: per-revision parent and head inventories (`experiments/m4/revision-data/inventories/`), 796 canonical control match | Answered |
+| M4-6 | Which M4 selector is arm A and which is arm B? | M3 wired M4's dynamic function-level selection into Arms A and B (`match_m4=True` across all 5 fixes); confirm formally | Open |
+| M4-7 | Formal snapshot approval record | Awaiting Hassan's PR review + choice `(a)` vs `(b)` in `decisions/m4-snapshot-approval.md` | Open |
+| M4-8 | Confirm five-fix set is official revision set | Using M4's five fixes as main integration set; M5's 8-case Windows pilot kept separate/supplementary | Open |
+| M4-9 | `blackd` process-pool tests and new-at-head tests | New-at-head tests explicitly selected by M4 (`NEW_TEST_AT_HEAD`, `CHANGED_TEST_FILE`, `CHANGED_TEST_DATA`); `blackd` policy decision open (L-6) | Partly answered |
+| M4-10 | Canonical Docker overhead evidence mapping | M4 paired timings exist (`experiments/m4/overhead-evidence/`); local Windows `3.17x` is non-canonical supplementary only | Open |
 
-## M3 - static / hybrid selector (branch `member_3`: phases 1-4 and hybrid_selector; one sample run, base = pinned commit, head = HEAD, 56 tests selected)
+## M3 - static / hybrid selector (`origin/new_member_3` @ `04211f1`)
 | ID | Request | Status |
 |---|---|---|
-| M3-1 | Output fields agreed (arm id, selected IDs, per-test reason code, fallback flag/reason/tier, analysis duration, completeness) | Open |
-| M3-2 | Run for the five revisions in fix_shas.csv, using M4's function-level coverage output as input | Open |
-| M3-3 | Handling of blackd tests and of tests added by the fix | Open |
-| M3-4 | Joint miss-review format, calibration round and dates | Open |
+| M3-1 | Output fields agreed & validated (5×4 audit complete in `evidence_v2/m3_audit/`; missing per-test boolean `fallback_flag`, `selection_strategy="HYBRID"` on A/B, `execution_safe=false` on A/C/D, CRLF in copied inventory `.txt` files) | Open (fixes requested) |
+| M3-2 | Run for the five revisions in `fix_shas.csv` | **Delivered** (`experiments/m3/evaluation/20261223-015502/`); audited read-only; Arm C quarantined (`partial`, no fallback); Arm D `partial` + `PATH_BASED` fallback |
+| M3-3 | Handling of `blackd` tests and tests added by the fix | Open |
+| M3-4 | Joint miss-review format, calibration round and dates (starts after M2 oracle labels & M3 fixes) | Open |
 
 ## Leader - decisions
 | ID | Decision | Status |
 |---|---|---|
-| L-1 | Approve the v1.0.0 (M2) / v2.0.0 (richer) contract split | Open |
-| L-2 | Production scope: src (black, blackd, blib2to3) + action/main.py. M4's document says the lead confirmed it; M5 asks for direct confirmation | Open |
-| L-4 | Canonical environment: M2's image sha256:97ad1d4c... (Python 3.12.16, pytest 9.2.0, Linux, serial); reference runs 007..009 | Open |
-| L-5 | 354 vs 292: the audit's numbers equal the function-style-only counts (292 + 62 class-based = 354; 328 + 204 = 532). Confirm the matching rule | Open |
-| L-6 | blackd tests: mandatory fallback, static rule, or accept the risk | Open |
-| L-7 | Revision set for the integrated evaluation (M4's five fixes; M5's eight Stage D cases as supplementary) | Open |
-| L-8 | Approve the label oracle (head tests overlaid on the base tree, canonical image, 3 repeats) | Open |
+| L-1 | Approve the `v1.0.0` (M2) / `v2.0.0` (richer) contract split | Open |
+| L-2 | Production scope: `src` (`black`, `blackd`, `blib2to3`) + `action/main.py` | Open |
+| L-4 | Canonical environment: M2's Docker image `sha256:97ad1d4c...` (Python 3.12.16, pytest 9.2.0, Linux, serial; 793 pass, 3 skip, 796 total); reference runs `007..009`. Non-Docker Windows runs (780 pass, 16 skip) remain supplementary only | Open |
+| L-5 | `354` vs `292`: legacy `d_42047e10` audit reproduced as function-style-only (`292 + 62 class-based = 354`; `328 + 204 = 532`). Confirm matching rule | Open |
+| L-6 | `blackd` tests: mandatory fallback, static rule, or accept the risk | Open |
+| L-7 | Revision set for the integrated evaluation (M4's five fixes; M5's eight Windows Stage D cases as supplementary) | Open |
+| L-8 | Approve the common-test oracle replay spec (`evidence_v2/oracle_spec/ORACLE_REPLAY_SPEC.md`) | Open |
 | L-9 | Do tests added or changed by the fix always run? | Open |
-| L-10 | Thresholds and preregistration (minimum recall, maximum fallback rate, minimum reduction) | Open |
+| L-10 | Thresholds and preregistration (after pilot review, before main run) | Open |

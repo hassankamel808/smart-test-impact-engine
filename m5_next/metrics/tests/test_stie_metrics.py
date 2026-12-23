@@ -211,3 +211,102 @@ def test_miss_evidence_pack_suggests_but_never_fills_the_cause(tmp_path):
         rows = list(_csv.DictReader(fh))
     assert [r["suggested_category"] for r in rows] == ["unmapped_change", "missing_or_incomplete_footprint", "dynamic_behavior", "stale_snapshot"]
     assert all(r["cause_category"] == "" for r in rows)
+
+
+# ---------------- v1.1.0 regression tests (P1.1)
+
+def test_duration_weighted_reduction_and_missing_duration():
+    durs = {f"t{i}": float(i + 1) for i in range(10)}  # total = 55
+    r = rev(arms={"A": arm(selected=["t0", "t9"])})    # selected dur = 1 + 10 = 11 -> 1 - 11/55 = 0.8
+    r["reference"]["test_durations_s"] = durs
+    row, na, *_ = one(r)
+    assert row["duration_weighted_reduction"] == pytest.approx(0.8)
+
+    r2 = rev(arms={"A": arm(selected=["t0"])})
+    r2["reference"]["test_durations_s"] = {"t0": 1.0}  # missing 9 tests
+    row2, na2, *_ = one(r2)
+    assert "duration_weighted_reduction" not in row2
+    assert "duration_weighted_reduction" in na2
+
+
+def test_relative_time_saved_reported_separately():
+    r = rev(arms={"A": arm(execution_s=40.0, analysis_s=2.0, setup_s=1.0, coverage_collection_s=300.0, coverage_export_s=5.0)})
+    row, *_ = one(r)
+    assert row["selected_run_relative_time_saved"] == pytest.approx((100.0 - 40.0) / 100.0)
+    assert row["end_to_end_relative_time_saved"] == pytest.approx((100.0 - 348.0) / 100.0)
+
+
+def test_storage_db_rerun_worker_metrics_and_na():
+    r = rev(arms={"A": arm(storage_bytes=1024, db_size_bytes=2048, rerun_cost_s=12.5, worker_seconds=45.0)})
+    row, na, *_ = one(r)
+    assert row["storage_bytes"] == 1024
+    assert row["db_size_bytes"] == 2048
+    assert row["rerun_cost_s"] == 12.5
+    assert row["worker_seconds"] == 45.0
+
+    row2, na2, *_ = one(rev(arms={"A": arm()}))
+    for k in ("storage_bytes", "db_size_bytes", "rerun_cost_s", "worker_seconds"):
+        assert row2[k] is None and k in na2
+
+
+def test_duplicate_ids_reported_and_rejected_in_strict_mode():
+    r = rev(labels=["t1", "t1", "t2"], arms={"A": arm(selected=["t0", "t0", "t1"])})
+    row, *_ = one(r)
+    assert row["duplicate_selected_ids_count"] == 1
+    assert row["duplicate_selected_ids"] == "t0"
+    assert row["duplicate_labels_count"] == 1
+    assert row["duplicate_labels"] == "t1"
+    with pytest.raises(ValueError, match="Duplicate node IDs"):
+        m.compute(r, "A", r["arms"]["A"], strict_duplicates=True)
+
+
+def test_duplicate_json_object_keys_detected():
+    raw = '{"schema":"stie-eval-input/1.1.0","a":1,"a":2}'
+    data, dup_keys = m.parse_json_no_duplicate_keys(raw)
+    assert data["a"] == 2 and dup_keys == ["a"]
+
+
+def test_paired_end_to_end_speedup_comparison():
+    r1 = rev(arms={"A": arm(execution_s=50.0, analysis_s=0.0, setup_s=0.0, coverage_collection_s=0.0, coverage_export_s=0.0),
+                   "C": arm(execution_s=20.0, analysis_s=5.0, setup_s=0.0, coverage_collection_s=0.0, coverage_export_s=0.0)})
+    # A e2e_speedup = 100/50 = 2.0 (saved 0.50); C e2e_speedup = 100/25 = 4.0 (saved 0.75)
+    _, _, paired, _ = m.evaluate({"revisions": [r1]}, [("C", "A")], None, 0, 1)
+    p = paired[0]
+    assert p["end_to_end_speedup_pairs"] == 1
+    assert p["end_to_end_speedup_ratio_median"] == pytest.approx(2.0)
+    assert p["end_to_end_relative_time_saved_diff_median"] == pytest.approx(0.25)
+
+
+def test_stage_d_xml_preserves_error_vs_failure_and_logs_duplicates(tmp_path):
+    import stage_d_to_eval_input as sd
+    xml = tmp_path / "sample.xml"
+    xml.write_text(
+        '<testsuite>'
+        '<testcase classname="tests.test_a" name="test_fail" time="1.0"><failure message="boom"/></testcase>'
+        '<testcase classname="tests.test_a" name="test_err" time="2.0"><error message="setup"/></testcase>'
+        '<testcase classname="tests.test_a" name="test_dup" time="0.5"/>'
+        '<testcase classname="tests.test_a" name="test_dup" time="1.5"><error message="teardown"/></testcase>'
+        '<testcase classname="tests.test_a" name="test_skip" time="0.1"><skipped message="win"/></testcase>'
+        '</testsuite>',
+        encoding="utf-8",
+    )
+    outcomes, times, dup_ids = sd.read(str(xml))
+    assert outcomes["tests/test_a.py::test_fail"] == "failed"
+    assert outcomes["tests/test_a.py::test_err"] == "error"
+    assert outcomes["tests/test_a.py::test_dup"] == "error"
+    assert outcomes["tests/test_a.py::test_skip"] == "skipped"
+    assert times["tests/test_a.py::test_dup"] == 1.5
+    assert dup_ids == ["tests/test_a.py::test_dup"]
+
+    # Ensure error outcomes are counted separately and NOT selectable in universe
+    r = {"revision_id": "rx", "base_sha": "b"*40, "head_sha": "h"*40,
+         "reference": {"complete": True, "tests": outcomes, "test_durations_s": times, "duplicate_test_ids": dup_ids, "full_suite_s": 5.0},
+         "labels": ["tests/test_a.py::test_fail"], "arms": {"A": arm(selected=["tests/test_a.py::test_fail", "tests/test_a.py::test_err"])}}
+    row, *_ = m.compute(r, "A", r["arms"]["A"])
+    assert row["reference_failed"] == 1
+    assert row["reference_error"] == 2
+    assert row["reference_skipped"] == 1
+    assert row["reference_duplicate_ids_count"] == 1
+    assert row["universe_size"] == 1
+    assert row["selected_count"] == 1
+    assert row["selected_not_selectable"] == 1
