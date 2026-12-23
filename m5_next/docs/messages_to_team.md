@@ -16,7 +16,10 @@ For Step 6 and Step 8 of Hassan's integration plan, I wrote the exact common-tes
 Once Hassan approves L-8, could you:
 1. Run the **30 canonical restricted Docker runs** (for each of the 5 fixes: 3 runs on the clean `head_sha` + 3 runs on `base_sha` with only the listed `tests/` files from `head_sha` overlaid, verifying every overlaid file's SHA-256), returning `attempt_records.jsonl`, `junit.xml`, `pytest_stdout.log`, exit codes, and `meta.json`?
 2. Confirm current-head pytest node-ID mapping compatibility between M3's `selected_ids.txt`, M4's per-revision inventories, and your restricted runner (Step 8 — no need to rerun the 9 reference runs)?
-3. Share the download link for `black-ref-0aa7ce6.tar.gz` (currently `<link, to be filled>` in `m2-execution/docker/IMAGE_ARCHIVE.md`) in case any team member needs to load the exact image digest locally without rebuilding?
+3. Here are the two `docker image inspect` outputs from my independent load of `black-ref-0aa7ce6.tar.gz` (Docker Desktop 29.10.2 / WSL2 Ubuntu, `overlayfs`; archive SHA-256 `c4616f494c46054a75b7e1b24fb58c17691b05107e0159db048e409a8714eab4` — exact match, no rebuild):
+   - `docker image inspect black-ref:0aa7ce6 --format '{{.Id}}'` -> `sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef` (EXACT MATCH with `IMAGE_DIGEST.txt`)
+   - `docker image inspect black-ref:0aa7ce6 --format '{{json .RootFS.Layers}}' | sha256sum` -> `5a6f9e3a00446ab914c6b8c331406f387bdd668f8d3454dd394b68dad02998db  -` (EXACT MATCH with `IMAGE_ARCHIVE.md`)
+   Logged in `m5_next/evidence_v2/m2_docker_image_verification.md`.
 
 ---
 

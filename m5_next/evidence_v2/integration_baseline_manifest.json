@@ -1,13 +1,13 @@
 {
   "schema": "stie-integration-baseline-manifest/1.0.0",
-  "generated_utc": "2026-12-23T19:56:40+00:00",
+  "generated_utc": "2026-12-23T21:23:44+00:00",
   "owner": "M5 (Omar)",
   "source_commits": {
-    "m5_evidence_branch_base": "496a9e59048807db902d9146779ff41b04e3603e",
+    "m5_evidence_branch_base": "6a5f2196a392f4c9851ae57b0ce9731dee17803f",
     "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
     "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
     "m3_new_member_3_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
-    "m4_review_response_branch": "960ffec96c7eb192a032f792d27185e747fa398f",
+    "m4_review_response_branch": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
     "black_pinned_baseline": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
   },
   "canonical_docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
@@ -49,6 +49,11 @@
       "sha256": "fdbe76d53526f24fb9bc4eb90c9cbf3079dd4acfcdb8a3cf56addac5e2e16ffd"
     },
     {
+      "path": "m2_docker_image_verification.md",
+      "bytes": 1962,
+      "sha256": "d6fe2618fe50797ed09e6f16b69f1f073efd6436c6601849e1b15a1c88d210b1"
+    },
+    {
       "path": "bugsinpy/bugsinpy_corrections.json",
       "bytes": 6434,
       "sha256": "9adccf84121221cd2413bd7c1163f99a7472fa0f9a813b355e02334cfc70961b"
@@ -71,7 +76,7 @@
     {
       "path": "m3_audit/m3_5x4_audit_report.md",
       "bytes": 5834,
-      "sha256": "40c0872286940b2dd24c927d29179ed5002fbe183d8ce00b5df909f8d267aaa8"
+      "sha256": "40e0f3d4168d6ee8ec8feb7f9dce3e2ab90a69bddda715a4c810656b1d6f335e"
     },
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.csv",
@@ -81,12 +86,12 @@
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.json",
       "bytes": 35527,
-      "sha256": "315d487b28ddade27154ddb4f99dfe16c60aafbbcb34ee7051b49f8879851add"
+      "sha256": "21a31172fa63eb966b82db987c1fe99eb5193e9b3eb13e6feda8b8e26ba2443d"
     },
     {
       "path": "oracle_spec/ORACLE_REPLAY_SPEC.md",
       "bytes": 4865,
-      "sha256": "b7efcefa581b5c7d0ee70d4db1240a78f750097223afccbec8be9c52c053898c"
+      "sha256": "acfb4f54d4b1c987b0449fc7924e1d0acc363c723fcfe85599ab3aafecbc3c39"
     },
     {
       "path": "oracle_spec/oracle_overlay_manifest.json",
@@ -141,7 +146,7 @@
     {
       "path": "stage_d_5rev/five_revision_reconciliation.json",
       "bytes": 6994,
-      "sha256": "9dbd40afe3b5032deb8f69eac51b639bb97f84fddeb454ed30929f8a1d203400"
+      "sha256": "42c9d67c5adb8327b39c9f5d5d60c0b88da7e75d0052b6778b1663b7dc528152"
     },
     {
       "path": "stage_d_pilot_v11/arm_summary.csv",

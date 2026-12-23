@@ -9,7 +9,7 @@
 
 ## 1. Separated team responsibilities
 - **M5 (Omar):** Oracle design, overlay manifest + file hashes, validation of M2's replay outputs, final fault-label ledger (`experiments/m5/fault_labels.json`).
-- **M4 (Aly Tamer):** Verified parent/fix SHAs, parent snapshots, provenance, and per-revision inventories (`origin/m4-review-response` @ `960ffec96c7e`).
+- **M4 (Aly Tamer):** Verified parent/fix SHAs, parent snapshots, provenance, and per-revision inventories (`origin/m4-review-response` @ `1bbf2cca4c0b`).
 - **M2 (Mohamed Gamal):** Controlled Docker execution in the restricted harness — **3 runs on the overlay tree** (`base` source + `head` test/fixture files) and **3 runs on the fixed head tree** — returning raw `attempt_records.jsonl`, `junit.xml`, stdout/stderr, exit codes, and `meta.json`.
 - **Team Leader (Hassan):** Formal approval of the ground-truth method (L-8) and limitations.
 

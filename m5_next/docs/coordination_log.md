@@ -13,7 +13,7 @@ Updated: 2026-12-23 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-res
 | M2-5 | Is run_id + test_id the uniqueness key? | | Yes within the nine runs; not enforced across machines; repeat_index restarts per set | Answered | point 5 |
 | M2-6 | Agree with the 1.0.0 / 2.0.0 split and adapter? | | No objection; final decision is M5's and the leader's | Answered | point 6 |
 | M2-7 | Execute common-test oracle replay in canonical Docker image `sha256:97ad1d4c...` (5 fixes × 2 trees × 3 repeats = 30 runs, restricted runner) and confirm current-head pytest node-ID mapping | | Spec & overlay manifest ready (`evidence_v2/oracle_spec/`); awaiting Hassan L-8 approval & M2 execution | Open | `m5_next/evidence_v2/oracle_spec/ORACLE_REPLAY_SPEC.md` |
-| M2-8 | Download link for `black-ref-0aa7ce6.tar.gz` (`IMAGE_ARCHIVE.md` currently says `<link, to be filled>`) | | Needed only if any member outside M2 needs to run inside the exact pinned image (rebuilding is disallowed: exit 77) | Open | `m2-execution/docker/IMAGE_ARCHIVE.md` |
+| M2-8 | Download link & independent load verification of `black-ref-0aa7ce6.tar.gz` | 2026-12-23 | Received Google Drive link from M2; loaded on Docker Desktop 29.10.2 (WSL2 Ubuntu, `overlayfs`). Archive SHA-256 (`c4616f49...`), Image ID (`sha256:97ad1d4c...`), and Layer Fingerprint (`5a6f9e3a...`) ALL matched M2's recorded values byte-for-byte. | Answered (verified) | `m5_next/evidence_v2/m2_docker_image_verification.md` |
 
 ## M4 - coverage provenance and baseline data (`origin/m4-review-response` @ `960ffec`)
 | ID | Request | Answer / file received | Status |
