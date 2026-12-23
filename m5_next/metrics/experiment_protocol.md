@@ -26,7 +26,7 @@ Same base/head SHAs, same test phase, same selectable universe, same canonical e
 M4's `m5-revision-candidates.md` asks M5 to approve a "common-head-test oracle". Proposal: (1) copy the head's test files and fixtures (`tests/**`) onto the base tree and change nothing else (the base source keeps the defect); (2) run this tree and the head tree in the canonical image, at least three repeats each; (3) a test is fault-revealing if it fails in every repeat on the base-plus-oracle tree and passes in every repeat on the head tree; tests failing on both are excluded; (4) record both untouched inventories and the exact overlay diff. This is the same construction as the Stage D reverse-fix replay, but run in the canonical environment. Needs the leader's approval and M2 to run it.
 
 ## 5c. Revision set (decision requested)
-M4's five fixes (5619, 5666, 5683, 5686, 5687) and M5's eight Stage D cases (Windows pilot) overlap in one revision (5666). The integrated A to D comparison needs one agreed set with full-suite reference runs at each head in the canonical image. Only fix 5687's head is the pinned commit that M2 has already run.
+M4's five fixes (`fix-5619`, `fix-5666`, `fix-5683`, `fix-5686`, `fix-5687`) are the working integration revision set (`origin/m4-review-response` @ `960ffec`, with parent-revision snapshots, per-revision inventories, and head full-suite runs; formal snapshot approval pending in `decisions/m4-snapshot-approval.md`). M5's earlier eight Stage D Windows pilot cases overlap in only one revision (`fix-5666` / `4799e340`) and are kept strictly separate as quarantined supplementary evidence. M2's canonical 3+3 oracle overlay replay (`m5_next/evidence_v2/oracle_spec/ORACLE_REPLAY_SPEC.md`) is required to establish canonical fault-revealing labels across all five fixes.
 
 ## 5d. Tests added or changed by the fix (decision requested)
 A selector working from a snapshot of another revision cannot select a test that does not exist in that snapshot. Two readings are reported side by side: recall over all labels (M04, new tests count as misses) and recall within the arm's inventory (M04b). The leader decides whether "changed or added tests always run" is part of the arms.
@@ -52,8 +52,10 @@ Label concentration in one test module; Stage D footprints taken at the pinned c
 ## 12. Data management
 Records follow `attempt.v1.schema.json` (M2 reference runs) and `attempt.v2.schema.json` (selector arms), converted by `m2_v1_to_v2.py`. Every output states command, versions and input SHA-256. Raw files are never edited; corrections are new files.
 
-## 12b. Sources of the baselines
-Path and coverage baselines come from M4's handoff (`snapshot-provenance.json`: one canonical snapshot at the pinned commit; selections for the five fixes are a qualified pilot because the footprints are not from the parents). Stage D results computed by M5's own Windows scripts are labelled as such and are not M4's baselines.
+## 12b. Sources of the baselines and selector outputs
+- **M4 baselines (`origin/m4-review-response` @ `960ffec`):** parent-revision Docker coverage snapshots (built `FROM` M2's pinned image), per-revision inventories, `path`, `coverage-only`, `coverage-conservative`, `testmon` (2 repeats), and function-level `dynamic-selection/` for all five fixes. Formal leader approval is pending (`decisions/m4-snapshot-approval.md`).
+- **M3 A–D outputs (`origin/new_member_3` @ `04211f1`):** delivered for all 5 fixes × 4 arms and audited read-only in `m5_next/evidence_v2/m3_audit/`. Arm C is explicitly quarantined (`analysis_completeness: "partial"`, no fallback, `execution_safe: false`); Arm D is `partial` with `PATH_BASED` fallback and `execution_safe: false`.
+- **M5 legacy Windows Stage D pilot:** computed on Windows / Python 3.15.2 with pinned-commit coverage; strictly separated and never merged with canonical five-revision metrics.
 
 ## 13. Open items
-Threshold approval (leader); M3 and M4 output formats; parent-revision coverage (M4); canonical environment approval (leader); miss-review schedule (M3).
+Threshold preregistration (Hassan, L-10); M4 snapshot formal approval (Hassan); M2 canonical 30-run oracle overlay replay (M2-7 after L-8 approval); M3 per-test `fallback_flag`, `execution_safe`, and contract sign-off (Step 9); canonical environment and contract split approval (Hassan, L-1 / L-4); joint miss-review execution with M3 (Step 10).
