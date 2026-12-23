@@ -15,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dynamic_selection import (  # noqa: E402
     CHANGED_TEST_DATA, CHANGED_TEST_FILE, COVERED_CHANGED_CODE, COVERED_CHANGED_FILE,
-    FULL_SUITE_FALLBACK, NEW_TEST_AT_HEAD, NO_TRUSTED_FOOTPRINT, Snapshot, parse_args, select,
+    FULL_SUITE_FALLBACK, NEW_TEST_AT_HEAD, NO_TRUSTED_FOOTPRINT, Snapshot, cached_functions, parse_args,
+    production_sources, select,
 )
 
 MODULE = textwrap.dedent("""\
@@ -198,6 +199,43 @@ class SelectionTests(unittest.TestCase):
     def test_removing_the_cache_decorator_forces_full_suite(self):
         _, details = self.cached_change("@lru_cache(maxsize=8)\n", "")
         self.assertEqual(details["full_suite"][0]["code"], "CACHED_FUNCTION_CHANGED")
+
+    def test_helper_in_another_module_called_by_cached_function_forces_full_suite(self):
+        helper = "def far_helper(x):\n    return x + 1\n\n\ndef unrelated(x):\n    return x + 2\n"
+        self.repo.write("src/pkg/helpers.py", helper)
+        self.repo.write("src/pkg/cached.py", "from functools import cache\nfrom pkg import helpers\n\n\n"
+                                             "@cache\ndef outer(x):\n    return middle(x)\n\n\n"
+                                             "def middle(x):\n    return helpers.far_helper(x)\n")
+        base = self.repo.commit("cached base")
+        snapshot = snapshot_at(base, "src/pkg/helpers.py")
+        self.repo.write("src/pkg/helpers.py", helper.replace("x + 1", "x + 10"))
+        head = self.repo.commit("helper changed")
+        selection, details = select(self.repo.root, base, head, snapshot, set(TESTS), set(TESTS))
+        self.assertEqual(details["full_suite"],
+                         [{"code": "CACHED_FUNCTION_CHANGED", "detail": "src/pkg/helpers.py:far_helper"}])
+        self.assertEqual(set(selection.reason), set(TESTS))
+        self.repo.write("src/pkg/helpers.py", helper.replace("x + 2", "x + 20"))
+        head = self.repo.commit("unrelated changed")
+        self.assertNotIn("unrelated", [n for n, _, _ in cached_functions(
+            production_sources(self.repo.root, head))["src/pkg/helpers.py"]])
+
+    def test_import_alias_is_a_known_cache_blind_spot(self):
+        # Documents the remaining limitation: calls are matched by name, so an alias is not followed.
+        found = cached_functions({
+            "src/pkg/a.py": "from functools import cache\nfrom pkg.b import far as near\n\n\n"
+                            "@cache\ndef outer(x):\n    return near(x)\n",
+            "src/pkg/b.py": "def far(x):\n    return x\n"})
+        self.assertEqual({path: [n for n, _, _ in spans] for path, spans in found.items()},
+                         {"src/pkg/a.py": ["outer"]})
+
+    def test_partial_evidence_never_gives_a_narrow_selection(self):
+        self.repo.write("src/pkg/mod.py", MODULE.replace("x = 1", "x = 10"))
+        head = self.repo.commit("head")
+        for snapshot, inventory in ((snapshot_at(head), set(TESTS)), (snapshot_at(self.base), None)):
+            selection, details = select(self.repo.root, self.base, head, snapshot, inventory, set(TESTS))
+            self.assertTrue(details["partial"])
+            self.assertEqual(details["full_suite"][-1]["code"], "PARTIAL_EVIDENCE")
+            self.assertEqual(set(selection.reason), set(TESTS))
 
     def test_uncached_function_in_the_same_file_stays_function_level(self):
         _, details = self.cached_change("return x + 2", "return x + 20")

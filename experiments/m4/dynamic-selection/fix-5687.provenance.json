@@ -1,5 +1,5 @@
 {
-    "generator": "m4-dynamic-selection/3",
+    "generator": "m4-dynamic-selection/4",
     "fix_id": "fix-5687",
     "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
     "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
@@ -154,6 +154,16 @@
         }
     ],
     "partial_reasons": [],
+    "known_limitations": [
+        {
+            "code": "CACHED_FUNCTIONS",
+            "detail": "A cached function body is recorded only for the test that fills the cache. Changes to cached functions, or to production functions they call by name, select the full suite. Import aliases, callbacks and dynamic dispatch are not followed, so a relevant test can still be missed there; run the full suite where that risk applies."
+        },
+        {
+            "code": "COVERAGE_ROW_VARIATION",
+            "detail": "Recollecting the five parent snapshots on a second host changed about 0.09% of per-test coverage rows. The five dynamic selections were byte-identical; this says nothing about other selectors or other revisions."
+        }
+    ],
     "new_tests_at_head": [
         "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]",
         "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]",

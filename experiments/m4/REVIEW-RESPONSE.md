@@ -203,3 +203,25 @@ Details and logs: [integration-demo/README.md](integration-demo/README.md). Run:
 1. **Approve or amend** [decisions/m4-snapshot-approval.md](../../decisions/m4-snapshot-approval.md), and choose (a) or (b) for strict validation of revision images.
 2. **Agree with M3** the Arm C rule for partial input, and the items above.
 3. **Ask M5** to choose the label oracle. Every suite passes at every revision, so labels can't come from natural failures.
+
+---
+
+## Follow-up to the leader's checkpoint review (2026-12-23)
+
+**Leader decisions received by message.** Formal approval still depends on the leader completing [the approval record](../../decisions/m4-snapshot-approval.md), which M4 has not edited.
+
+- **Snapshots:** option **(b)**, compatible and listed, not strict. Strict validation is unchanged.
+- **Arm C:** full suite when M4 is partial and M3's static result is unavailable, and on a commit mismatch. M3 implements and tests it.
+
+| Item | What M4 did | Still open |
+| --- | --- | --- |
+| Tests at `960ffec`, C4, C5, C14, C16 | All checks run on a clean clone, exit 0 ([head-verification/](head-verification/README.md)) | none |
+| C3, C15: cached functions | The rule now follows calls by name across modules, with regression tests, including one that documents the remaining blind spot | import aliases, callbacks and dynamic dispatch are not followed |
+| C6, C18: image lineage | The pipeline now verifies layers, label and source for every image. All 10 second-host images pass | the original Codespace images were not re-examined |
+| C12: stale or incomplete evidence | A partial M4 result now always selects the full suite (`PARTIAL_EVIDENCE`), and the validator enforces it | Arm C and commit mismatch: **M3** |
+| Limits in the provenance | Every provenance file has `known_limitations` | none |
+| C10, C11, C20 | No change by M4 | contract, reason values, integration rerun: **M3** |
+| C19, C21 | No change by M4 | scope, canonical snapshot and approval record: **leader** |
+| C9: recall and miss analysis | No claims made | fault oracle and labels: **M5** |
+
+The five `<fix>.json` selections and traces are unchanged by these edits. Only the provenance files changed (`generator` and `known_limitations`). The agreed Hybrid fields and the contract are unchanged.

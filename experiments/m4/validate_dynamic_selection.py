@@ -78,6 +78,8 @@ def check(result_path, validator, provenance_validator=None):
         errors.append(f"{len(outside)} selected IDs are not in the selection inventory")
     if (provenance["selection_status"] == "complete") != (not provenance["partial_reasons"]):
         errors.append("selection_status disagrees with partial_reasons")
+    if result["selection_status"] == "partial" and set(ids) != inventory:
+        errors.append("a partial result must select the full inventory")
 
     trace = json.loads(trace_path.read_text(encoding="utf-8"))
     if set(trace["tests"]) != set(ids):

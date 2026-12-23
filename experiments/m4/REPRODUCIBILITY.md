@@ -73,6 +73,16 @@ The pipeline's last step (validation) exited 1 in this run, because `M4_REVISION
 
 **Correction (`b9526fa`).** With the relative `--revision-data` path shown in section 4, `dynamic_selection.py` used to write null or wrong inventory paths into the provenance files, which then failed validation. The selected tests were not affected. It is fixed, and the command now reproduces `dynamic-selection/` byte for byte. The selector suite now has 20 tests, including four for cached functions. That rule (`CACHED_FUNCTION_CHANGED`, selector version 3) does not change any of the five selections; only the `generator` line in the provenance files differs.
 
+## 4b. Verification of the latest code (2026-12-23)
+
+[verify_head.sh](verify_head.sh) runs every check on a clean clone from GitHub at one exact commit and records the commands, logs and exit codes. Results: [head-verification/](head-verification/README.md).
+
+## 4c. Image lineage
+
+The pipeline used to record the M2 image ID in `images.csv` without checking it, also for cached images. [verify_lineage.sh](revision-pipeline/verify_lineage.sh) now checks every revision image, cached or new: its first layers must be exactly the pinned M2 image's layers, its label must name the revision, and every file committed at that revision must be in `/app` with the same content. It exits 78 otherwise.
+
+All 10 images built on the second host pass ([image-lineage-second-host.csv](head-verification/image-lineage-second-host.csv)). These are the images used for section 4a and the testmon repeats. **The original Codespace images, which the committed snapshots come from, were not re-examined**, so their lineage still rests on `images.csv`.
+
 ## 5. What is not independently reproduced here
 
 - The overhead measurements in [coverage-overhead-analysis.md](coverage-overhead-analysis.md) come from a different host (Apple Silicon, Colima with Rosetta) and were not rerun. The Codespace wall times above are from this host only. Don't mix the two in one table.

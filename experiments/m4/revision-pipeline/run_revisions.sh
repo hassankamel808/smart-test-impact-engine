@@ -105,6 +105,11 @@ build_revision_image() {
     rm -rf "$context"
   fi
   local id; id=$(docker image inspect --format '{{.Id}}' "$tag")
+  # A cached image is verified too: its tag alone does not prove what it was built from.
+  local lineage; lineage=$(bash "$HERE/verify_lineage.sh" "$BLACK" "$sha" "$tag" "$BASE_TAG")
+  [[ -f "$DATA/image-lineage.csv" ]] || \
+    echo "revision,image_id,base_image_id,base_layers,added_layers,source_files,result" > "$DATA/image-lineage.csv"
+  grep -qxF "$lineage" "$DATA/image-lineage.csv" || echo "$lineage" >> "$DATA/image-lineage.csv"
   [[ -f "$DATA/images.csv" ]] || echo "revision,tag,image_id,base_image_id,recorded_at" > "$DATA/images.csv"
   grep -q "^$sha,$tag,$id," "$DATA/images.csv" || \
     echo "$sha,$tag,$id,$DIGEST,$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$DATA/images.csv"

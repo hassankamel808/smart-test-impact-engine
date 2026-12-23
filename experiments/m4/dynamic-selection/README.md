@@ -30,12 +30,12 @@ The inventory used is recorded in `<fix>.provenance.json` under `selection_inven
 
 ## Method
 
-Coverage comes from the snapshot at the fix's **parent** when `revision-data/snapshots/<parent>/` exists. Otherwise it comes from the canonical snapshot at `0aa7ce69`, and the result is `partial`. Changes come from `git diff --name-status -M base head`.
+Coverage comes from the snapshot at the fix's **parent** when `revision-data/snapshots/<parent>/` exists. Otherwise it comes from the canonical snapshot at `0aa7ce69`, and the result is `partial` and selects the full suite. Changes come from `git diff --name-status -M base head`.
 
 | Changed path | Handling |
 | --- | --- |
 | Modified `src/**.py` or `action/main.py` | Changed lines are mapped to their innermost function: removed lines via the base AST, added lines via the head AST. A test is selected when its recorded lines hit that function's body in the snapshot. Decorator and `def` lines aren't part of the body. Changes outside any body, and functions missing from the snapshot, use file-level coverage of the file. |
-| Function cached with `lru_cache`, `cache` or `cached_property`, or a same-file function it calls | Full suite (`CACHED_FUNCTION_CHANGED` in the provenance). A cached body is recorded only for the test that fills the cache, so coverage would miss later tests |
+| Function cached with `lru_cache`, `cache` or `cached_property`, or any production function it calls by name, in any file | Full suite (`CACHED_FUNCTION_CHANGED` in the provenance). A cached body is recorded only for the test that fills the cache, so coverage would miss later tests. Import aliases, callbacks and dynamic dispatch are not followed |
 | Renamed source file | As modified, with the base and snapshot side read through the old path |
 | Deleted source file | File-level coverage of the deleted file at the snapshot |
 | Added source file, or file absent from the snapshot | Full suite, because there is no coverage history |
@@ -65,6 +65,6 @@ A test keeps the first reason it receives, in this order. The trace keeps all ev
 
 ## Status
 
-`selection_status` is `complete` only when the snapshot is at the base revision, the head inventory is known, and every changed fixture was resolved. Otherwise it is `partial`, and `provenance.partial_reasons` lists the reasons. `fallback` is always `true`, because the mandatory fallback tests are always added. `fallback_reason` summarises every widening and caveat in text, and the provenance file has the same information structured.
+`selection_status` is `complete` only when the snapshot is at the base revision, the head inventory is known, and every changed fixture was resolved. Otherwise it is `partial`, `provenance.partial_reasons` lists the reasons, and **the full suite is selected** (`PARTIAL_EVIDENCE`), so a partial result is never a narrow selection. `provenance.known_limitations` repeats the limits that apply to every result. `fallback` is always `true`, because the mandatory fallback tests are always added. `fallback_reason` summarises every widening and caveat in text, and the provenance file has the same information structured.
 
 Edge cases are covered by `python -m unittest discover -s dynamic-selection-tests -v` (run from `experiments/m4`), on synthetic Git repositories.

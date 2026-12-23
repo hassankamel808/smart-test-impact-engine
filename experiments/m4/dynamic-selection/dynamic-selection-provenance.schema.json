@@ -88,6 +88,7 @@
         "new_tests_at_head": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/test_id"}},
         "deleted_tests": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/test_id"}},
         "not_selectable_at_head": {"type": "array"},
+        "known_limitations": {"type": "array", "items": {"$ref": "#/$defs/reason"}},
         "counts_by_reason": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}}
     }
 }

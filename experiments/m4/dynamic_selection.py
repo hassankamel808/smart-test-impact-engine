@@ -34,7 +34,7 @@ CANONICAL = ROOT / "canonical-coverage-snapshot"
 CANONICAL_MAPPING = ROOT / "canonical-mapping-status.csv"
 REVISION_DATA = ROOT / "revision-data"
 OUT = ROOT / "dynamic-selection"
-GENERATOR = "m4-dynamic-selection/3"
+GENERATOR = "m4-dynamic-selection/4"
 CACHE_DECORATORS = {"lru_cache", "cache", "cached_property"}
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
@@ -46,6 +46,20 @@ CHANGED_TEST_DATA = "CHANGED_TEST_DATA"
 NEW_TEST_AT_HEAD = "NEW_TEST_AT_HEAD"
 NO_TRUSTED_FOOTPRINT = "NO_TRUSTED_FOOTPRINT"
 FULL_SUITE_FALLBACK = "FULL_SUITE_FALLBACK"
+
+
+# Copied into every provenance file, so a consumer sees them without reading the report.
+KNOWN_LIMITATIONS = [
+    {"code": "CACHED_FUNCTIONS",
+     "detail": "A cached function body is recorded only for the test that fills the cache. Changes to cached "
+               "functions, or to production functions they call by name, select the full suite. Import aliases, "
+               "callbacks and dynamic dispatch are not followed, so a relevant test can still be missed there; "
+               "run the full suite where that risk applies."},
+    {"code": "COVERAGE_ROW_VARIATION",
+     "detail": "Recollecting the five parent snapshots on a second host changed about 0.09% of per-test coverage "
+               "rows. The five dynamic selections were byte-identical; this says nothing about other selectors "
+               "or other revisions."},
+]
 
 
 # ---------------------------------------------------------------- git helpers
@@ -126,40 +140,63 @@ def innermost(spans, line):
     return min(hits, key=lambda s: s[2] - s[1])[0] if hits else None
 
 
-def cached_spans(source):
-    """[(qualname, start, end)] for cached functions and the same-file functions they call.
-
-    A cached body is recorded only for the test that fills the cache, so later tests that depend on
-    it have no coverage of it. Calls are matched by name, transitively, which can only widen the
-    result. Spans include the decorator and def lines.
-    """
+def functions_in(source):
+    """[(qualname, node, names a caller may use)] for every def; a class name also means its constructor."""
     functions = []
 
-    def visit(node, prefix):
+    def visit(node, prefix, owner):
         for child in ast.iter_child_nodes(node):
-            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                name = f"{prefix}{child.name}"
-                if not isinstance(child, ast.ClassDef):
-                    functions.append((name, child))
-                visit(child, name + ".")
+            if isinstance(child, ast.ClassDef):
+                visit(child, f"{prefix}{child.name}.", child.name)
+            elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                names = {child.name}
+                if owner and child.name in {"__init__", "__new__", "__post_init__"}:
+                    names.add(owner)
+                functions.append((prefix + child.name, child, names))
+                visit(child, f"{prefix}{child.name}.", None)
             else:
-                visit(child, prefix)
+                visit(child, prefix, owner)
 
+    visit(ast.parse(source), "", None)
+    return functions
+
+
+def cached_functions(sources):
+    """{path: [(qualname, start, end)]}: cached functions and everything they call, over all given files.
+
+    A cached body is recorded only for the test that fills the cache, so later tests that depend on
+    it have no coverage of it or of what it calls. Calls are matched by name, transitively and across
+    modules. That can only widen the result, but it does not follow import aliases, callbacks or other
+    dynamic dispatch. Spans include the decorator and def lines.
+    """
     def identifier(node):
         node = node.func if isinstance(node, ast.Call) else node
         return node.attr if isinstance(node, ast.Attribute) else getattr(node, "id", None)
 
-    visit(ast.parse(source), "")
-    pending = [f for f in functions if CACHE_DECORATORS & {identifier(d) for d in f[1].decorator_list}]
+    functions = []
+    for path, source in sources.items():
+        try:
+            functions += [(path, *entry) for entry in functions_in(source)]
+        except SyntaxError:
+            continue  # a changed file that does not parse is handled by file-level coverage
+    pending = [f for f in functions if CACHE_DECORATORS & {identifier(d) for d in f[2].decorator_list}]
     found = {}
     while pending:
-        name, node = pending.pop()
-        if name in found:
+        path, name, node, _ = pending.pop()
+        if (path, name, node.lineno) in found:
             continue
-        found[name] = (min([node.lineno, *(d.lineno for d in node.decorator_list)]), node.end_lineno)
+        found[path, name, node.lineno] = (min([node.lineno, *(d.lineno for d in node.decorator_list)]), node.end_lineno)
         called = {identifier(n) for n in ast.walk(node) if isinstance(n, (ast.Name, ast.Attribute))}
-        pending += [f for f in functions if f[1].name in called]
-    return [(name, start, end) for name, (start, end) in sorted(found.items())]
+        pending += [f for f in functions if f[3] & called]
+    result = defaultdict(list)
+    for (path, name, _), (start, end) in sorted(found.items()):
+        result[path].append((name, start, end))
+    return result
+
+
+def production_sources(clone, revision):
+    paths = git(clone, "ls-tree", "-r", "--name-only", "-z", revision, "--", "src", "action").stdout.split("\0")
+    return {path: show(clone, revision, path) for path in paths if in_scope(path)}
 
 
 # ---------------------------------------------------------------- inputs
@@ -267,6 +304,13 @@ def select(clone, base, head, snapshot, head_inventory=None, base_inventory=None
                           {"file": path, "cause": cause, "covered_line_count": len(hit),
                            "snapshot_commit": snapshot.commit})
 
+    cached_at = {}
+
+    def cached(revision, path):
+        if revision not in cached_at:
+            cached_at[revision] = cached_functions(production_sources(clone, revision))
+        return cached_at[revision][path]
+
     for status, old_path, new_path in name_status(clone, base, head):
         path = new_path or old_path
         category = classify(path)
@@ -298,12 +342,12 @@ def select(clone, base, head, snapshot, head_inventory=None, base_inventory=None
                 file_level(snap_path, f"syntax error: {error.msg}")
                 continue
             old, new = changed_lines(clone, base, old_path, head, new_path)
-            cached = {name for revision, file, lines in ((base, old_path, old), (head, new_path, new))
-                      for name, start, end in cached_spans(show(clone, revision, file))
-                      if any(start <= line <= end for line in lines)}
-            for name in sorted(cached):
+            cached_changes = {name for revision, file, lines in ((base, old_path, old), (head, new_path, new))
+                              for name, start, end in cached(revision, file)
+                              if any(start <= line <= end for line in lines)}
+            for name in sorted(cached_changes):
                 full_suite("CACHED_FUNCTION_CHANGED", f"{path}:{name}")
-            if cached:
+            if cached_changes:
                 record["handling"] += "; full suite: cached function changed"
             by_function = defaultdict(lambda: {"base_lines": [], "head_lines": []})
             for line in old:
@@ -377,16 +421,19 @@ def select(clone, base, head, snapshot, head_inventory=None, base_inventory=None
     for test, reason in sorted(snapshot.fallback.items()):
         selection.add(test, NO_TRUSTED_FOOTPRINT, {"fallback_reason": reason})
 
-    if details["full_suite"]:
-        for test in sorted(target):
-            selection.add(test, FULL_SUITE_FALLBACK, {"causes": [c["code"] for c in details["full_suite"]]})
-
     if snapshot.commit != base:
         details["partial"].insert(0, {"code": "SNAPSHOT_NOT_AT_BASE",
                                       "detail": f"footprints from {snapshot.commit}, base is {base}"})
     if head_inventory is None:
         details["partial"].append({"code": "HEAD_INVENTORY_UNAVAILABLE",
                                    "detail": "tests added or removed by the fix cannot be listed"})
+    if details["partial"]:
+        # Incomplete evidence must never produce a narrow selection that could be executed.
+        full_suite("PARTIAL_EVIDENCE", ", ".join(p["code"] for p in details["partial"]))
+
+    if details["full_suite"]:
+        for test in sorted(target):
+            selection.add(test, FULL_SUITE_FALLBACK, {"causes": [c["code"] for c in details["full_suite"]]})
     return selection, details
 
 
@@ -454,6 +501,7 @@ def build_outputs(fix_id, base, head, changed_files, snapshot, selection, detail
         "full_suite_fallback": details["full_suite"],
         "mandatory_fallback": [{"test_id": t, "reason": r} for t, r in sorted(snapshot.fallback.items())],
         "partial_reasons": details["partial"],
+        "known_limitations": KNOWN_LIMITATIONS,
         "new_tests_at_head": details["new_tests_at_head"],
         "deleted_tests": details["deleted_tests"],
         "not_selectable_at_head": sorted(selection.outside_target),
