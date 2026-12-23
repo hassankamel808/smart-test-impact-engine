@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "dynamic-selection.schema.json",
+    "title": "Hybrid selector input (agreed M3/M4 format)",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["base_commit", "head_commit", "changed_files_count", "changed_files", "total_tests",
+                 "selected_tests_count", "selected_tests", "selection_status", "fallback", "fallback_reason"],
+    "properties": {
+        "base_commit": {"type": "string"},
+        "head_commit": {"type": "string"},
+        "changed_files_count": {"type": "integer", "minimum": 0},
+        "changed_files": {"type": "array", "items": {"type": "string"}},
+        "total_tests": {"type": "integer", "minimum": 0},
+        "selected_tests_count": {"type": "integer", "minimum": 0},
+        "selected_tests": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["test_id", "test_name", "test_file", "selection_method", "reason"],
+                "properties": {
+                    "test_id": {"type": "string"},
+                    "test_name": {"type": "string"},
+                    "test_file": {"type": "string"},
+                    "selection_method": {"enum": ["COVERAGE", "PATH", "PATH_AND_COVERAGE"]},
+                    "reason": {"enum": ["COVERED_CHANGED_CODE", "COVERED_CHANGED_FILE", "NO_TRUSTED_FOOTPRINT",
+                                        "PATH_MATCH", "PATH_AND_COVERAGE"]}
+                }
+            }
+        },
+        "selection_status": {"enum": ["complete", "partial"]},
+        "fallback": {"type": "boolean"},
+        "fallback_reason": {"type": ["string", "null"]}
+    }
+}

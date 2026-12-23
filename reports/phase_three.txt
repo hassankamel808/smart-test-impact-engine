@@ -1,0 +1,456 @@
+# Phase 3 Report: Static Dependency Analysis
+
+**Project:** Smart Test Impact Engine – Distributed CI/CD Platform with Predictive Test Selection  
+**Phase:** Phase 3 – Static Dependency Analysis  
+**Responsible Module:** M03 – Static Analysis and Hybrid Engine  
+**Status:** Implemented – Core Dependency Analysis
+
+## 1. Introduction
+
+Phase 3 focuses on analyzing dependencies between functions within the target Python repository to identify functions that may be affected by code changes.
+
+While Phase 2 identifies which functions or symbols have been added, modified, or deleted, Phase 3 investigates how these functions are connected to other parts of the application.
+
+The main objective is to build a static dependency graph and use it to identify direct and indirect dependencies of changed functions. This information can later support test selection by identifying potentially affected test functions.
+
+## 2. Objectives
+
+The main objectives of this phase are:
+
+- Analyze Python source files across the repository.
+- Extract function and method definitions.
+- Identify function calls inside each function.
+- Extract and resolve project-level imports.
+- Build relationships between calling functions and called functions.
+- Construct a reverse dependency graph.
+- Read changed symbols from the Phase 2 report.
+- Identify direct and transitive affected functions.
+- Generate a structured dependency analysis report.
+- Track unresolved function calls to highlight analysis limitations.
+
+## 3. Implementation Overview
+
+The implementation is organized into multiple stages, each responsible for a specific part of the dependency analysis process.
+
+### 3.1. Repository Scanning and Module Identification
+
+The `get_python_files()` function scans the project directory recursively to discover Python files.
+
+To avoid unnecessary analysis, the implementation excludes common directories that are not relevant to project-level dependency analysis, including:
+
+- `.git`
+- `.venv`
+- `venv`
+- `__pycache__`
+- `site-packages`
+- `node_modules`
+- `.tox`
+- `build`
+- `dist`
+
+The `get_module_name()` function converts each Python file path into a module name based on its location relative to the project root.
+
+For example:
+
+| File Path | Module Name |
+|---|---|
+| `src/calculator.py` | `src.calculator` |
+| `src/user_service.py` | `src.user_service` |
+| `tests/test_calculator.py` | `tests.test_calculator` |
+
+This naming convention provides consistent identifiers for functions across different files.
+
+### 3.2. Function and Method Definition Extraction
+
+The implementation uses Python's AST module to analyze source-code structure.
+
+Two main classes are responsible for this process:
+
+**DefinitionIndexer**
+
+This class traverses the AST and extracts function and method definitions.
+
+For each discovered function, it records:
+
+- Function ID.
+- Function name.
+- Qualified name.
+- Module name.
+- Source file path.
+- Starting and ending line numbers.
+- Function type.
+- Containing class, when applicable.
+- Function calls found inside its body.
+
+The implementation also supports nested functions by maintaining a function scope stack.
+
+For example:
+
+```python
+def process_order():
+
+    def calculate_total():
+        return 100
+
+    return calculate_total()
+```
+
+The functions can be identified using qualified names:
+
+- `process_order`
+- `process_order.calculate_total`
+
+**CallCollector**
+
+This class collects function-call AST nodes inside each function body.
+
+It deliberately avoids traversing nested function definitions while collecting calls for the parent function. This prevents calls inside a nested function from incorrectly being attributed to its enclosing function.
+
+### 3.3. Import Extraction and Resolution
+
+Understanding dependencies requires identifying functions imported from other modules.
+
+The `extract_imports()` function examines Python import statements and records imported symbols and module aliases.
+
+The implementation supports two main import forms:
+
+**ImportFrom**
+
+```python
+from src.calculator import add
+```
+
+**Import**
+
+```python
+import src.calculator as calculator
+```
+
+The `resolve_import_module()` function attempts to resolve imported modules against the modules discovered in the repository.
+
+It supports:
+
+- Relative imports.
+- Absolute imports.
+- Matching modules using their repository module names.
+- Simplified module matching when an import does not directly match a discovered module name.
+
+This information is later used to resolve function calls across different files.
+
+### 3.4. Function Call Resolution
+
+The `resolve_call()` function attempts to determine which project function is being called.
+
+The implementation handles several common call patterns:
+
+| Call Pattern | Example |
+|---|---|
+| Direct function call | `multiply()` |
+| Imported function | `add()` |
+| Module alias | `calculator.multiply()` |
+| Imported class method | `Calculator.calculate()` |
+| Instance or class method | `self.calculate()` or `cls.calculate()` |
+| Class method reference | `Calculator.calculate()` |
+
+For each successfully resolved call, the system identifies the corresponding target function using its function ID.
+
+Calls that cannot be resolved are recorded in the `unresolved_calls` collection.
+
+This is important because Python supports dynamic behavior that cannot always be determined through static AST analysis alone.
+
+### 3.5. Building the Dependency Graph
+
+After extracting function definitions and resolving calls, the system constructs a dependency graph.
+
+Each edge represents a relationship between two functions:
+
+**Caller → Callee**
+
+For example:
+
+```python
+def calculate_total():
+    return calculate_tax()
+
+def calculate_tax():
+    return 20
+```
+
+The resulting dependency relationships are:
+
+```text
+calculate_total → calculate_tax
+```
+
+The implementation stores these relationships in a set to avoid duplicate edges.
+
+The resulting graph represents the function-level dependencies discovered through static analysis.
+
+### 3.6. Reverse Dependency Graph
+
+To identify which functions may be affected by a changed function, the system constructs a reverse dependency graph using `build_reverse_graph()`.
+
+The reverse graph changes the direction of the relationship:
+
+**Callee → Callers**
+
+For example:
+
+```text
+calculate_tax → calculate_total
+```
+
+This structure makes it possible to efficiently identify functions that depend on a changed function.
+
+If `calculate_tax()` changes, the system can identify `calculate_total()` as a potentially affected function.
+
+### 3.7. Reading Changed Symbols from Phase 2
+
+The `extract_changed_functions()` function reads the Phase 2 `symbol_analysis.json` report.
+
+It extracts symbols from the following categories:
+
+- Added.
+- Modified.
+- Deleted.
+
+Each symbol is converted into a standardized function identifier using the module name and qualified name.
+
+The resulting information includes:
+
+- Function ID.
+- Function name.
+- File path.
+- Starting and ending line numbers.
+- Symbol type.
+- Change category.
+
+This provides the connection between Phase 2 and Phase 3.
+
+### 3.8. Identifying Direct and Transitive Impacts
+
+The `find_affected_functions()` function uses Breadth-First Search (BFS) to traverse the reverse dependency graph.
+
+The algorithm starts with the changed functions and searches for functions that directly or indirectly depend on them.
+
+For example:
+
+```text
+test_checkout()
+       |
+       v
+process_order()
+       |
+       v
+calculate_total()
+       |
+       v
+calculate_tax()
+```
+
+If `calculate_tax()` is modified, the analyzer can identify:
+
+- `calculate_total()` as a direct dependent.
+- `process_order()` as a transitive dependent.
+- `test_checkout()` as another transitive dependent.
+
+The algorithm also calculates the dependency distance:
+
+| Distance | Meaning |
+|---|---|
+| 1 | Direct dependency |
+| 2 | Dependency through one intermediate function |
+| 3 | Dependency through two intermediate functions |
+
+The resulting affected functions are sorted by dependency distance, file path, and source line.
+
+This provides an ordered view of the potential impact of a code change.
+
+## 4. Analysis Workflow
+
+The complete Phase 3 workflow is:
+
+1. Read the Phase 2 symbol analysis report.
+2. Extract added, modified, and deleted symbols.
+3. Scan the repository and discover Python modules.
+4. Parse available Python files using AST.
+5. Extract function and method definitions.
+6. Extract imports and module aliases.
+7. Resolve function calls between project modules.
+8. Build the forward dependency graph.
+9. Construct the reverse dependency graph.
+10. Run BFS starting from the changed functions.
+11. Identify direct and transitive affected functions.
+12. Collect unresolved calls and generate the final report.
+
+## 5. Output Structure
+
+The implementation generates an `impact_report.json` file containing the dependency analysis results.
+
+The report includes the following fields:
+
+| Field | Description |
+|---|---|
+| `base_commit` | Original Git revision from Phase 2 |
+| `head_commit` | Updated Git revision from Phase 2 |
+| `changed_functions` | Functions and symbols identified as changed |
+| `affected_functions` | Functions that depend directly or indirectly on changed functions |
+| `dependency_edges_count` | Number of resolved dependency relationships |
+| `functions_analyzed` | Number of indexed function definitions |
+| `unresolved_calls` | Function calls that could not be resolved |
+| `analysis_status` | Indicates whether unresolved calls were detected |
+
+Each affected function includes its function ID, name, file path, line range, and dependency distance.
+
+### Illustrative Output
+
+```json
+{
+    "base_commit": "HEAD~1",
+    "head_commit": "HEAD",
+    "changed_functions": [
+        {
+            "function_id": "src.calculator::add",
+            "name": "add",
+            "file": "src/calculator.py",
+            "line_start": 1,
+            "line_end": 3,
+            "type": "function",
+            "change_type": "modified"
+        }
+    ],
+    "affected_functions": [
+        {
+            "function_id": "src.calculator::collect",
+            "name": "collect",
+            "file": "src/calculator.py",
+            "line_start": 18,
+            "line_end": 22,
+            "distance": 1
+        },
+        {
+            "function_id": "tests.test_calculator::test_add",
+            "name": "test_add",
+            "file": "tests/test_calculator.py",
+            "line_start": 4,
+            "line_end": 5,
+            "distance": 1
+        }
+    ],
+    "dependency_edges_count": 8,
+    "functions_analyzed": 13,
+    "unresolved_calls": [],
+    "analysis_status": "complete"
+}
+```
+
+*Note: This is an illustrative example of the output structure, not an actual execution result.*
+
+## 6. Technologies and Algorithms
+
+| Technology / Algorithm | Purpose |
+|---|---|
+| Python | Main implementation language |
+| AST | Parsing and analyzing Python source code |
+| `ast.NodeVisitor` | Traversing AST nodes |
+| `ast.parse()` | Building the AST representation |
+| `ast.unparse()` | Converting call expressions into readable strings |
+| `pathlib` | Repository and file path handling |
+| `defaultdict` and `set` | Storing dependency relationships |
+| `deque` | Implementing the BFS queue |
+| Breadth-First Search (BFS) | Finding direct and transitive dependencies |
+| JSON | Reading Phase 2 data and generating the impact report |
+
+## 7. Execution
+
+The analyzer can be executed using:
+
+```bash
+python dependency_analyzer.py \
+    --report ../output/symbol_analysis.json \
+    --root ../../static_analysis_member_3/e-commerce \
+    --output ../output/impact_report.json
+```
+
+The command-line arguments allow the user to specify:
+
+- `--report`: Path to the Phase 2 symbol analysis report.
+- `--root`: Root directory of the Python repository.
+- `--output`: Destination of the generated impact report.
+
+After execution, the program displays a summary containing:
+
+- Total functions analyzed.
+- Number of dependency edges.
+- Number of changed functions.
+- Number of potentially affected functions.
+- Number of unresolved calls.
+- Location of the generated report.
+
+It also prints the details of the affected functions, including their source locations and dependency distances.
+
+## 8. Current Limitations and Future Improvements
+
+The current implementation provides the core static dependency analysis functionality. However, static analysis cannot always resolve every Python dependency.
+
+The following limitations have been identified:
+
+### 8.1. Dynamic Function Calls
+
+Python supports dynamic calls, reflection, and runtime-generated references. These relationships may not be visible through AST analysis.
+
+**Future improvement:** Add conservative fallback mechanisms for unresolved project-level calls.
+
+### 8.2. External and Built-in Calls
+
+Some calls refer to external libraries or object methods rather than project-defined functions.
+
+Although built-in function names are filtered, not every external or object-method call can currently be classified accurately.
+
+**Future improvement:** Improve call classification to distinguish project dependencies from external, standard-library, and object-method calls.
+
+### 8.3. Import Resolution
+
+The current import resolver supports common import patterns but does not implement complete Python import resolution.
+
+**Future improvement:** Improve package resolution, import aliases, and class or method resolution.
+
+### 8.4. Deleted Functions
+
+The current repository analysis scans the source files available in the working directory, while deleted functions may no longer exist in the current version.
+
+**Future improvement:** Build dependency information from both Base and Head revisions to handle deleted functions and dependencies more accurately.
+
+### 8.5. Conservative Impact Analysis
+
+Some dependencies may remain unresolved, which means the analyzer may not identify every potentially affected function.
+
+**Future improvement:** Use conservative selection and safety fallback rules when dependency information is incomplete.
+
+## 9. Integration with Other Project Phases
+
+Phase 3 connects the outputs of Phase 1 and Phase 2 with the later test-selection components.
+
+| Phase | Responsibility | Output |
+|---|---|---|
+| Phase 1 | Detect changed files | `change_report.json` |
+| Phase 2 | Identify changed symbols | `symbol_analysis.json` |
+| Phase 3 | Analyze function dependencies and affected functions | `impact_report.json` |
+| Phase 4 | Collect dynamic test coverage evidence | Test-to-function coverage mapping |
+| Hybrid Engine | Combine static and dynamic evidence | Selected tests and execution decisions |
+
+The affected functions identified in Phase 3 can be used to determine which test functions may need execution.
+
+Dynamic coverage information from Phase 4 can then provide additional evidence about which tests actually execute the affected source functions.
+
+## 10. Conclusion
+
+Phase 3 implements the core Static Dependency Analysis component of the Smart Test Impact Engine.
+
+By combining AST-based function extraction, import resolution, function-call analysis, dependency graph construction, and BFS traversal, the system can identify direct and transitive functions that may be affected by code changes.
+
+The generated `impact_report.json` provides structured dependency information for subsequent test-selection stages.
+
+This phase establishes the static-analysis foundation required by the Hybrid Engine, which will combine static dependency information with dynamic coverage evidence to make more informed test-selection decisions.
+
+**Main Deliverable:** `impact_report.json` – A structured report containing changed functions, potentially affected functions, dependency information, and unresolved calls.
