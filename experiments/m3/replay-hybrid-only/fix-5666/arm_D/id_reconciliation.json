@@ -1,0 +1,19 @@
+{
+  "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+  "head_inventory_count": 784,
+  "head_inventory_sha256": "a05919f319a83844bece90e280bfd3f5b37734508ebfaadbffca4e4cf8c9319c",
+  "candidate": {
+    "total": 665,
+    "unique": 665,
+    "duplicates": [],
+    "unresolved": []
+  },
+  "execution": {
+    "total": 784,
+    "unique": 784,
+    "duplicates": [],
+    "unresolved": []
+  },
+  "rejected_static_tests": [],
+  "pytest_collect_only": "NOT_RUN_BY_SELECTOR"
+}

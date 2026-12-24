@@ -1,5 +1,12 @@
 # M3 Static Analysis and Hybrid Integration: Engineering Report
 
+> **Update 24 Dec 2026.** The sections below describe run `20261223-005854` and
+> are kept as history. See CHANGE_REPORT.md and VERIFICATION_REPORT.md for the
+> current state. No longer accurate below: the arm C/D execution behaviour, "no
+> analysis-timeout fallback", "evaluate_selection.py is unchanged", the file
+> list, and "the research report is useful" (the DOCX holds only a title).
+
+
 Run ID: `20261223-005854`. Python 3.12.3, pytest 9.2.0, git 2.43.0, Black cloned from github.com/psf/black.
 Not used: Docker, or M2's restricted runner.
 

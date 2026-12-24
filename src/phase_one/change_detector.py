@@ -6,9 +6,11 @@ from pathlib import Path
 
 def run_git_command(repo_path, *args):
     result = subprocess.run(
-        ["git", "-C", str(repo_path), *args],
+        # Without this, non-ASCII paths come back quoted and escaped.
+        ["git", "-C", str(repo_path), "-c", "core.quotePath=false", *args],
         capture_output=True,
         text=True,
+        encoding="utf-8",
     )
 
     if result.returncode != 0:

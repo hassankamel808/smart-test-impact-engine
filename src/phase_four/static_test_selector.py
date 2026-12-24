@@ -1,4 +1,5 @@
 
+import hashlib
 import json
 
 from pathlib import Path
@@ -371,7 +372,7 @@ def select_changed_tests(symbol_report, canonical_ids, base_ids):
             if status in {"added", "renamed"} or result.get(
                 "module_level_changed"
             ):
-                add(under(path + "::"), "CHANGED_TEST")
+                add(under(path + "::"), "CHANGED_TEST_FILE")
                 continue
 
             symbols = result.get("symbols", {})
@@ -396,7 +397,7 @@ def select_changed_tests(symbol_report, canonical_ids, base_ids):
                     if not any(
                         other.startswith(qualified + ".") for other in names
                     ):
-                        add(under(candidate + "::"), "CHANGED_TEST")
+                        add(under(candidate + "::"), "CHANGED_TEST_FILE")
 
                 else:
                     add(
@@ -405,7 +406,7 @@ def select_changed_tests(symbol_report, canonical_ids, base_ids):
                             if i == candidate
                             or i.startswith(candidate + "[")
                         ],
-                        "CHANGED_TEST",
+                        "CHANGED_TEST_FILE",
                     )
 
     return selected, unmapped
@@ -543,6 +544,10 @@ def run_phase4(
         "head_commit": impact_report.get("head_commit"),
 
         "inventory_count": len(canonical_ids),
+        # Same identity rule as M4: sorted IDs, LF separated, final newline.
+        "inventory_sha256": hashlib.sha256(
+            "".join(f"{i}\n" for i in sorted(canonical_ids)).encode("utf-8")
+        ).hexdigest(),
 
         "selected_tests_count": len(selected_tests),
         "selected_tests": selected_tests,

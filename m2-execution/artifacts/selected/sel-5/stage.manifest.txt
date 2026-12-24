@@ -1,9 +1,0 @@
-revision: 4799e3405c070545855722647cbc965eb527b41e
-pinned_revision: 0aa7ce6926f097d06e348edf89937d3f770b37f1
-source: git archive from /home/mohamed/black
-files: 576
-tree_sha256: 088d678fd3ce2e42dc3d1428aca54c1554cab82bf7b6882e8b8d4e7375dc52f0
-generated: src/_black_version.py (version 0.0.0+staged.4799e34)
-dependencies: pyproject.toml DIFFERS from the pinned revision: the locked dependencies may not fit
- pyproject.toml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)

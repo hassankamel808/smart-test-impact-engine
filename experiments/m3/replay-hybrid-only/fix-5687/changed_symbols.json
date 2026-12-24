@@ -1,0 +1,378 @@
+{
+  "schema_version": "changed-symbols/1-draft",
+  "base_commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa",
+  "head_commit": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+  "files": [
+    {
+      "path": "CHANGES.md",
+      "old_path": null,
+      "status": "modified",
+      "python": false,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": []
+    },
+    {
+      "path": "docs/the_black_code_style/current_style.md",
+      "old_path": null,
+      "status": "modified",
+      "python": false,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": []
+    },
+    {
+      "path": "src/black/strings.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "fix_multiline_docstring",
+          "kind": "function",
+          "change_type": "modified",
+          "base_lines": [
+            74,
+            94
+          ],
+          "head_lines": [
+            74,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/cases/docstring_doctest_custom_option.py",
+      "old_path": null,
+      "status": "added",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "f",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/cases/docstring_doctest_malformed.py",
+      "old_path": null,
+      "status": "added",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "f",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/cases/docstring_doctest_tabs.py",
+      "old_path": null,
+      "status": "added",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "Indent0Plain",
+          "kind": "class",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            110,
+            125
+          ]
+        },
+        {
+          "qualified_name": "Indent0Plain.output",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            111,
+            116
+          ]
+        },
+        {
+          "qualified_name": "Indent0Plain.source",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            118,
+            125
+          ]
+        },
+        {
+          "qualified_name": "Indent0R",
+          "kind": "class",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            128,
+            143
+          ]
+        },
+        {
+          "qualified_name": "Indent0R.output",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            129,
+            134
+          ]
+        },
+        {
+          "qualified_name": "Indent0R.source",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            136,
+            143
+          ]
+        },
+        {
+          "qualified_name": "Indent1Plain",
+          "kind": "class",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            146,
+            161
+          ]
+        },
+        {
+          "qualified_name": "Indent1Plain.output",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            147,
+            152
+          ]
+        },
+        {
+          "qualified_name": "Indent1Plain.source",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            154,
+            161
+          ]
+        },
+        {
+          "qualified_name": "Indent1R",
+          "kind": "class",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            164,
+            179
+          ]
+        },
+        {
+          "qualified_name": "Indent1R.output",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            165,
+            170
+          ]
+        },
+        {
+          "qualified_name": "Indent1R.source",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            172,
+            179
+          ]
+        },
+        {
+          "qualified_name": "Indent2Plain",
+          "kind": "class",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            182,
+            197
+          ]
+        },
+        {
+          "qualified_name": "Indent2Plain.output",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            183,
+            188
+          ]
+        },
+        {
+          "qualified_name": "Indent2Plain.source",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            190,
+            197
+          ]
+        },
+        {
+          "qualified_name": "Indent2R",
+          "kind": "class",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            200,
+            215
+          ]
+        },
+        {
+          "qualified_name": "Indent2R.output",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            201,
+            206
+          ]
+        },
+        {
+          "qualified_name": "Indent2R.source",
+          "kind": "method",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            208,
+            215
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/cases/docstring_doctest_whitespace.py",
+      "old_path": null,
+      "status": "added",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "example_plain_0",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            1,
+            8
+          ]
+        },
+        {
+          "qualified_name": "example_plain_1",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            11,
+            20
+          ]
+        },
+        {
+          "qualified_name": "example_plain_2",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            23,
+            32
+          ]
+        },
+        {
+          "qualified_name": "example_r_0",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            35,
+            42
+          ]
+        },
+        {
+          "qualified_name": "example_r_1",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            45,
+            54
+          ]
+        },
+        {
+          "qualified_name": "example_r_2",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            57,
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/test_black.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": true,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "test_docstring_doctests_remain_executable",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            157,
+            176
+          ]
+        },
+        {
+          "qualified_name": "test_docstring_with_custom_doctest_option",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            179,
+            214
+          ]
+        }
+      ]
+    }
+  ]
+}

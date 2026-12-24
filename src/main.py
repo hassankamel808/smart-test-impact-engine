@@ -6,6 +6,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
+from src.changed_symbols import export_changed_symbols
+from src.run_manifest import write_manifest
 from src.phase_one.change_detector import run_phase1
 from src.phase_two.symbol_analyzer import run_phase2
 from src.phase_three.dependency_analyzer import run_phase3
@@ -133,6 +135,11 @@ def main():
         symbol_report
     )
 
+    export_changed_symbols(
+        symbol_report,
+        output_dir / "changed_symbols.json"
+    )
+
     # -----------------------------------------------------
     # PHASE 3: DEPENDENCY ANALYSIS
     # -----------------------------------------------------
@@ -171,6 +178,19 @@ def main():
                 else None
             )
         )
+
+    write_manifest(
+        output_dir / "run_manifest.json",
+        changes["base_commit"],
+        changes["head_commit"],
+        {
+            "phase1": change_report,
+            "phase2": symbol_report,
+            "phase3": impact_report,
+            "phase4": selected_report,
+        },
+        resolve_path(args.inventory),
+    )
 
     print("\n========== M3 STATIC ANALYSIS COMPLETED ==========")
 

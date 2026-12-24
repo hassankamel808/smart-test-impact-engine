@@ -206,12 +206,25 @@ def evaluate(experiment_dir, path_map=None, labels=None, executions=None):
 
     for fix_dir in find_fix_dirs(experiment_dir):
 
-        results = {
-            arm: evaluate_arm(path, arm)
-            for arm in ARMS
-            if (path := fix_dir / f"arm_{arm}" / "hybrid_results.json")
-            .is_file()
-        }
+        results = {}
+
+        for arm in ARMS:
+            path = fix_dir / f"arm_{arm}" / "hybrid_results.json"
+
+            if not path.is_file():
+                continue
+
+            data = load_json(path)
+
+            # A refused run with no inventory has nothing to measure.
+            if data.get("status") == "REFUSED" and not data.get("decisions"):
+                warnings.append(f"{fix_dir.name}: arm {arm} was refused.")
+                continue
+
+            results[arm] = evaluate_arm(path, arm)
+
+        if not results:
+            continue
 
         # Arms are comparable only on the same revisions and inventory.
         if len({(key, frozenset(inv)) for key, inv, _, _ in results.values()}) != 1:
@@ -253,6 +266,9 @@ def evaluate(experiment_dir, path_map=None, labels=None, executions=None):
                 "fault_revealing": None,
                 "fault_revealing_missed": None,
                 "fault_recall_percent": None,
+                "execution_action": data.get("execution", {}).get("action"),
+                "dispatched": None,
+                "dispatched_fault_recall_percent": None,
                 "executed": None,
                 "not_executed": None,
                 "executed_not_requested": None,
@@ -284,13 +300,39 @@ def evaluate(experiment_dir, path_map=None, labels=None, executions=None):
                     for test_id in lost
                 )
 
+            # What M2 is asked to run can differ from the research
+            # selection, so the two are measured separately.
+            requested = selected
+
+            if "execution" in data:
+                ids_file = fix_dir / f"arm_{arm}" / "selected_ids.txt"
+                requested = (
+                    unique_ids(
+                        ids_file.read_text(encoding="utf-8").split("\n")[:-1],
+                        str(ids_file),
+                    )
+                    if data["execution"]["test_count"] else set()
+                )
+
+                if len(requested) != data["execution"]["test_count"]:
+                    raise ValueError(
+                        f"{ids_file}: does not match execution.test_count."
+                    )
+
+                row["dispatched"] = len(requested)
+
+                if faults is not None and requested:
+                    row["dispatched_fault_recall_percent"] = percent(
+                        len(faults & requested), len(faults)
+                    )
+
             executed = executions.get((*key, arm))
 
             if executed is not None:
                 used_executions.add((*key, arm))
                 row["executed"] = len(executed)
-                row["not_executed"] = sorted(selected - executed)
-                row["executed_not_requested"] = sorted(executed - selected)
+                row["not_executed"] = sorted(requested - executed)
+                row["executed_not_requested"] = sorted(executed - requested)
 
             rows.append(row)
 
@@ -333,6 +375,9 @@ def write_outputs(report, output_dir):
     (output_dir / "evaluation_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+
+    if not report["results"]:
+        return
 
     with (output_dir / "evaluation_summary.csv").open(
         "w", newline="", encoding="utf-8-sig"

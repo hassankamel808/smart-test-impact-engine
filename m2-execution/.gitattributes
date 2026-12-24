@@ -1,8 +1,0 @@
-*.sh text eol=lf
-*.py text eol=lf
-*.json text eol=lf
-*.jsonl text eol=lf
-Dockerfile text eol=lf
-*.sha256 text eol=lf
-artifacts/**/*.txt text eol=lf
-artifacts/**/*.md text eol=lf

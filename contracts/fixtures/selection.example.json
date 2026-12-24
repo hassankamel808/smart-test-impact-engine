@@ -1,0 +1,169 @@
+{
+    "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "schema_version": "m3-selection/2-draft",
+    "repository": "psf/black",
+    "arm_id": "D",
+    "selection_strategy": "HYBRID",
+    "evidence_valid": true,
+    "fallback_flag": false,
+    "fallback_tier": null,
+    "fallback_reason": null,
+    "analysis_seconds": 0.000946,
+    "analysis_completeness": "complete",
+    "completeness_reason": null,
+    "completeness_reasons": [],
+    "m4_tests_count": 1,
+    "static_tests_count": 2,
+    "selected_tests_count": 2,
+    "inventory_validation": {
+        "validated": true,
+        "validation_method": "COUNT_AND_SHA256",
+        "hash_verified": true,
+        "head_inventory_count": 3,
+        "head_inventory_sha256": "84fbbaafd482519080abab4cef0a83a970f00ce9b073798480d5fefc157d8eb3"
+    },
+    "m4_provenance": {
+        "snapshot_id": "s",
+        "snapshot_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "docker_image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "production_scope": [
+            "src"
+        ],
+        "base_inventory": {
+            "count": 3,
+            "sha256": "84fbbaafd482519080abab4cef0a83a970f00ce9b073798480d5fefc157d8eb3"
+        },
+        "head_inventory": {
+            "count": 3,
+            "sha256": "84fbbaafd482519080abab4cef0a83a970f00ce9b073798480d5fefc157d8eb3"
+        },
+        "file_level_fallback": [],
+        "full_suite_fallback": [],
+        "mandatory_fallback": [],
+        "new_tests_at_head": [],
+        "partial_reasons": [],
+        "counts_by_reason": {}
+    },
+    "per_test_reason_code": {
+        "tests/t.py::test_1": [
+            "STATIC_DEPENDENCY",
+            "DYNAMIC_COVERAGE"
+        ],
+        "tests/t.py::test_2": [
+            "STATIC_DEPENDENCY"
+        ]
+    },
+    "per_test_selection_sources": {
+        "tests/t.py::test_1": [
+            "STATIC",
+            "DYNAMIC"
+        ],
+        "tests/t.py::test_2": [
+            "STATIC"
+        ]
+    },
+    "selected_tests": [
+        {
+            "test_id": "tests/t.py::test_1",
+            "test_name": "test_1",
+            "test_file": "tests/t.py",
+            "selection_sources": [
+                "STATIC",
+                "DYNAMIC"
+            ],
+            "reason_codes": [
+                "STATIC_DEPENDENCY",
+                "DYNAMIC_COVERAGE"
+            ],
+            "distance": null
+        },
+        {
+            "test_id": "tests/t.py::test_2",
+            "test_name": "test_2",
+            "test_file": "tests/t.py",
+            "selection_sources": [
+                "STATIC"
+            ],
+            "reason_codes": [
+                "STATIC_DEPENDENCY"
+            ],
+            "distance": null
+        }
+    ],
+    "rejected_static_tests": [],
+    "rejected_static_tests_count": 0,
+    "counts": {
+        "m4": 1,
+        "static": 2,
+        "overlap": 1,
+        "union": 2,
+        "path_fallback_additions": 0,
+        "full_suite_additions": 0,
+        "selected": 2
+    },
+    "selection_class": "COMPLETE_VALIDATED",
+    "execution_safe": true,
+    "component_status": {
+        "m4": "complete",
+        "static": "complete"
+    },
+    "path_fallback": null,
+    "decision_summary": {
+        "RUN": 2,
+        "SKIP": 1,
+        "RUN_FALLBACK": 0
+    },
+    "decisions": [
+        {
+            "test_id": "tests/t.py::test_1",
+            "decision": "RUN",
+            "evidence_sources": [
+                "STATIC",
+                "DYNAMIC"
+            ],
+            "reason_codes": [
+                "STATIC_DEPENDENCY",
+                "DYNAMIC_COVERAGE"
+            ],
+            "static_distance": null,
+            "fallback_tier": null,
+            "analysis_completeness": "complete"
+        },
+        {
+            "test_id": "tests/t.py::test_2",
+            "decision": "RUN",
+            "evidence_sources": [
+                "STATIC"
+            ],
+            "reason_codes": [
+                "STATIC_DEPENDENCY"
+            ],
+            "static_distance": null,
+            "fallback_tier": null,
+            "analysis_completeness": "complete"
+        },
+        {
+            "test_id": "tests/t.py::test_3",
+            "decision": "SKIP",
+            "evidence_sources": [],
+            "reason_codes": [
+                "NO_SELECTING_EVIDENCE"
+            ],
+            "static_distance": null,
+            "fallback_tier": null,
+            "analysis_completeness": "complete"
+        }
+    ],
+    "execution": {
+        "action": "DISPATCH_SELECTION",
+        "reason_codes": [
+            "VALIDATED_SELECTION"
+        ],
+        "incomplete_policy": "full-suite",
+        "test_count": 2,
+        "ids_file": "selected_ids.txt",
+        "ids_sha256": "87d21e9b70e086f0a2f0eaebd42433e139446132af3a7f0fc988cfc25cb0ac30"
+    },
+    "status": "OK"
+}

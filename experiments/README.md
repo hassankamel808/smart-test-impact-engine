@@ -79,12 +79,22 @@ Arms without fallback are research ablations: `execution_safe` is always
 Run everything (20 runs, new timestamped folder each time):
 
 ```powershell
-python experiments/run_all_experiments.py
+python experiments/run_all_experiments.py --repo black
 ```
 
 A single run refuses to replace a completed result unless `--overwrite` is given.
-Each arm writes `hybrid_results.json` (one RUN / SKIP / RUN_FALLBACK decision
-per head test) and `selected_ids.txt` (exact node IDs for M2).
+Each arm writes:
+
+| File | Use |
+|---|---|
+| `hybrid_results.json` | One decision per head test, plus the `execution` block |
+| `candidate_ids.txt` | Research selection. **Never execute it** |
+| `selected_ids.txt` | The only list M2 may run. Absent when dispatch is refused |
+| `id_reconciliation.json` | Total, unique, duplicate and unresolved IDs |
+
+An unsafe selection is broadened to the full verified head inventory
+(`--incomplete-policy full-suite`, default) or refused (`refuse`). Refusal exits
+with code 3. Timeouts: `--analysis-timeout` and `--selection-timeout` (300 s).
 
 Tests: `python -m pytest tests -q`
 

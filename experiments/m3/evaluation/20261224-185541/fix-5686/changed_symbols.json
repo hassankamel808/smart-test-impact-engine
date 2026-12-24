@@ -1,0 +1,59 @@
+{
+  "schema_version": "changed-symbols/1-draft",
+  "base_commit": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+  "head_commit": "0b5c7a41467e4090a366afc4c2bae701e6ede31e",
+  "files": [
+    {
+      "path": "CHANGES.md",
+      "old_path": null,
+      "status": "modified",
+      "python": false,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": []
+    },
+    {
+      "path": "src/black/lines.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "can_omit_invisible_parens",
+          "kind": "function",
+          "change_type": "modified",
+          "base_lines": [
+            1644,
+            1831
+          ],
+          "head_lines": [
+            1644,
+            1841
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/cases/type_ignore_parenthesized_expression.py",
+      "old_path": null,
+      "status": "added",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "get_runner",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            113,
+            122
+          ]
+        }
+      ]
+    }
+  ]
+}

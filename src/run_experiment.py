@@ -1,8 +1,10 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -16,6 +18,9 @@ DEFAULT_M4_DIR = (
 DEFAULT_INVENTORY_DIR = (
     ROOT / "experiments" / "m4" / "revision-data" / "inventories"
 )
+
+
+DEFAULT_TIMEOUT_SECONDS = 300.0
 
 
 # =========================================================
@@ -37,16 +42,21 @@ def resolve_path(value):
 # 2. COMMAND EXECUTION
 # =========================================================
 
-def run_command(command):
+def run_command(command, timeout):
+    """Run a stage with a time limit. Returns its exit code."""
 
     print("\nRunning:")
     print(" ".join(str(arg) for arg in command))
 
-    subprocess.run(
-        command,
-        cwd=ROOT,
-        check=True,
-    )
+    # The stage's temporary files die with this directory, even if it is killed.
+    with tempfile.TemporaryDirectory() as scratch:
+        return subprocess.run(
+            command,
+            cwd=ROOT,
+            timeout=timeout,
+            env={**os.environ, "TMPDIR": scratch,
+                 "TEMP": scratch, "TMP": scratch},
+        ).returncode
 
 
 # =========================================================
@@ -324,6 +334,27 @@ def main():
         help="Experiment output directory.",
     )
 
+    parser.add_argument(
+        "--analysis-timeout",
+        type=float,
+        default=DEFAULT_TIMEOUT_SECONDS,
+        help="Seconds allowed for static analysis; then fallback applies.",
+    )
+
+    parser.add_argument(
+        "--selection-timeout",
+        type=float,
+        default=DEFAULT_TIMEOUT_SECONDS,
+        help="Seconds allowed for selection; then nothing is dispatched.",
+    )
+
+    parser.add_argument(
+        "--incomplete-policy",
+        choices=["full-suite", "refuse"],
+        default="full-suite",
+        help="What to dispatch when a selection is not execution safe.",
+    )
+
     args = parser.parse_args()
 
     # -----------------------------------------------------
@@ -411,6 +442,11 @@ def main():
         exist_ok=True,
     )
 
+    # An interrupted run must not leave an older dispatch list behind.
+    for name in ("selected_ids.txt", "candidate_ids.txt",
+                 "hybrid_results.json", "id_reconciliation.json"):
+        (arm_dir / name).unlink(missing_ok=True)
+
     # -----------------------------------------------------
     # Validate M4 before running M3
     # -----------------------------------------------------
@@ -470,9 +506,14 @@ def main():
 
     use_static = args.arm in {"C", "D"}
 
+    static_failure = None
+
     if use_static:
 
-        run_command([
+        # Evidence from an earlier run must never be read as this one's.
+        selected_file.unlink(missing_ok=True)
+
+        static_command = [
             sys.executable,
             "-m",
             "src.main",
@@ -491,18 +532,25 @@ def main():
             ),
             "--base-inventory",
             str(inventory_dir / f"{m4_info['base_commit']}.txt"),
-        ])
+        ]
+
+        try:
+            if run_command(static_command, args.analysis_timeout) != 0:
+                static_failure = "ANALYSIS_FAILED"
+
+        except subprocess.TimeoutExpired:
+            static_failure = "ANALYSIS_TIMEOUT"
+
+        if not static_failure and not selected_file.is_file():
+            static_failure = "ANALYSIS_FAILED"
+
+        if static_failure:
+            selected_file.unlink(missing_ok=True)
+            print("Static analysis unusable:", static_failure)
 
     static_seconds = (
         time.perf_counter() - static_start
     )
-
-    if use_static and not selected_file.is_file():
-
-        raise FileNotFoundError(
-            "Static analysis did not generate selected_tests.json:\n"
-            f"{selected_file}"
-        )
 
     # =====================================================
     # STEP 2: RUN HYBRID SELECTION
@@ -534,7 +582,15 @@ def main():
         str(arm_dir),
         "--head-commit",
         m4_info["head_commit"],
+        "--base-commit",
+        m4_info["base_commit"],
+        "--incomplete-policy",
+        args.incomplete_policy,
     ]
+
+    if static_failure:
+
+        hybrid_command.extend(["--static-failure", static_failure])
 
     if inventory_file:
 
@@ -543,7 +599,20 @@ def main():
             str(inventory_file),
         ])
 
-    run_command(hybrid_command)
+    try:
+        hybrid_exit = run_command(hybrid_command, args.selection_timeout)
+
+    except subprocess.TimeoutExpired:
+        for name in ("selected_ids.txt", "hybrid_results.json"):
+            (arm_dir / name).unlink(missing_ok=True)
+
+        raise RuntimeError(
+            "SELECTION_TIMEOUT: nothing may be dispatched from this run."
+        )
+
+    # 3 means "completed, but dispatch refused"; the report is still written.
+    if hybrid_exit not in (0, 3):
+        raise RuntimeError(f"Hybrid selection failed (exit {hybrid_exit}).")
 
     hybrid_seconds = (
         time.perf_counter() - hybrid_start
@@ -568,6 +637,105 @@ def main():
         )
 
     results = load_json(hybrid_file)
+
+    # Verify that the persisted handoff artifacts match the selector report.
+    # This catches stale/mismatched JSON and ID files before publishing results.
+    candidate_file = arm_dir / "candidate_ids.txt"
+    execution_file = arm_dir / "selected_ids.txt"
+    reconciliation_file = arm_dir / "id_reconciliation.json"
+
+    if not candidate_file.is_file():
+        raise RuntimeError("Hybrid candidate_ids.txt was not generated.")
+
+    candidate_ids = [
+        line.strip()
+        for line in candidate_file.read_text(encoding="utf-8-sig").splitlines()
+        if line.strip()
+    ]
+    if len(candidate_ids) != len(set(candidate_ids)):
+        raise RuntimeError("candidate_ids.txt contains duplicate test IDs.")
+
+    reported_candidates = int(results.get("candidate_tests_count", -1))
+    selected_candidates = int(results.get("selected_tests_count", -1))
+    if reported_candidates != len(candidate_ids):
+        raise RuntimeError(
+            "Candidate count mismatch: "
+            f"hybrid_results={reported_candidates}, file={len(candidate_ids)}."
+        )
+    if selected_candidates != len(candidate_ids):
+        raise RuntimeError(
+            "selected_tests_count must describe candidate selection: "
+            f"hybrid_results={selected_candidates}, file={len(candidate_ids)}."
+        )
+
+    reported_candidate_ids = {
+        item.get("test_id")
+        for item in results.get("selected_tests", [])
+        if isinstance(item, dict)
+    }
+    if reported_candidate_ids != set(candidate_ids):
+        raise RuntimeError(
+            "candidate_ids.txt does not match hybrid_results.selected_tests."
+        )
+
+    execution = results.get("execution")
+    if not isinstance(execution, dict):
+        raise RuntimeError("Hybrid result is missing execution metadata.")
+
+    action = execution.get("action")
+    if action == "REFUSE":
+        if execution_file.exists():
+            raise RuntimeError(
+                "Execution was refused but selected_ids.txt exists."
+            )
+        execution_ids = []
+    elif action in {"DISPATCH_SELECTION", "DISPATCH_FULL_SUITE"}:
+        if not execution_file.is_file():
+            raise RuntimeError(
+                "Execution was approved but selected_ids.txt is missing."
+            )
+        execution_ids = [
+            line.strip()
+            for line in execution_file.read_text(
+                encoding="utf-8-sig"
+            ).splitlines()
+            if line.strip()
+        ]
+        if len(execution_ids) != len(set(execution_ids)):
+            raise RuntimeError("selected_ids.txt contains duplicate test IDs.")
+    else:
+        raise RuntimeError(f"Unknown execution action in hybrid result: {action}")
+
+    expected_execution_count = len(execution_ids)
+    if execution.get("test_count") != expected_execution_count:
+        raise RuntimeError(
+            "Execution count mismatch: "
+            f"hybrid_results.execution.test_count={execution.get('test_count')}, "
+            f"selected_ids.txt={expected_execution_count}."
+        )
+    if results.get("execution_tests_count") != expected_execution_count:
+        raise RuntimeError(
+            "execution_tests_count does not match selected_ids.txt."
+        )
+
+    decisions = results.get("decisions", [])
+    decision_execution_ids = {
+        item.get("test_id")
+        for item in decisions
+        if isinstance(item, dict)
+        and item.get("decision") in {"RUN", "RUN_FALLBACK"}
+    }
+    if decision_execution_ids != set(execution_ids):
+        raise RuntimeError(
+            "Per-test RUN/RUN_FALLBACK decisions do not match selected_ids.txt."
+        )
+
+    if reconciliation_file.is_file():
+        reconciliation = load_json(reconciliation_file)
+        if reconciliation.get("candidate", {}).get("total") != len(candidate_ids):
+            raise RuntimeError("Candidate reconciliation count mismatch.")
+        if reconciliation.get("execution", {}).get("total") != len(execution_ids):
+            raise RuntimeError("Execution reconciliation count mismatch.")
 
     results["analysis_seconds"] = round(
         total_seconds,
@@ -661,7 +829,11 @@ def main():
         results.get("analysis_completeness"),
     )
 
+    print("Execution action:", results["execution"]["action"])
     print("Output:", hybrid_file)
+
+    if hybrid_exit:
+        sys.exit(hybrid_exit)
 
 
 if __name__ == "__main__":

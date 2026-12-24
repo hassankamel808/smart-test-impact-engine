@@ -1,0 +1,59 @@
+{
+  "schema_version": "changed-symbols/1-draft",
+  "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+  "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+  "files": [
+    {
+      "path": "CHANGES.md",
+      "old_path": null,
+      "status": "modified",
+      "python": false,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": []
+    },
+    {
+      "path": "src/black/__init__.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "format_cell",
+          "kind": "function",
+          "change_type": "modified",
+          "base_lines": [
+            1284,
+            1322
+          ],
+          "head_lines": [
+            1284,
+            1327
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/test_ipynb.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": true,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "test_format_cell_formats_formatted_cell_once",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            91,
+            104
+          ]
+        }
+      ]
+    }
+  ]
+}

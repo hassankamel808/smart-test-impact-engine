@@ -5,7 +5,7 @@ import builtins
 import time
 
 from pathlib import Path
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 
 
 # =========================================================
@@ -161,6 +161,7 @@ class DefinitionIndexer(ast.NodeVisitor):
         self.file_path = file_path
 
         self.class_stack = []
+        self.class_marks = []
         self.function_stack = []
 
         self.functions = {}
@@ -179,9 +180,12 @@ class DefinitionIndexer(ast.NodeVisitor):
             "bases": node.bases,
         }
 
+        self.class_marks.append(usefixtures_names(node))
+
         for statement in node.body:
             self.visit(statement)
 
+        self.class_marks.pop()
         self.class_stack.pop()
 
     def _visit_function(self, node):
@@ -214,6 +218,7 @@ class DefinitionIndexer(ast.NodeVisitor):
             if argument
         ]
         fixture, autouse = is_fixture(node)
+        class_marks = set().union(set(), *self.class_marks)
 
         self.functions[function_id] = {
             "function_id": function_id,
@@ -238,6 +243,10 @@ class DefinitionIndexer(ast.NodeVisitor):
             "function_scope": list(self.function_stack),
             "is_fixture": fixture,
             "is_autouse": autouse,
+            "requested_fixtures": (
+                requested_fixtures(node, collector.calls) | class_marks
+            ),
+            "node": node,
         }
 
         self.function_stack.append(node.name)
@@ -252,6 +261,125 @@ class DefinitionIndexer(ast.NodeVisitor):
 
     def visit_AsyncFunctionDef(self, node):
         self._visit_function(node)
+
+
+def usefixtures_names(node):
+    """Names in @pytest.mark.usefixtures("a", "b") on a function or class."""
+
+    names = set()
+
+    for decorator in node.decorator_list:
+        if (
+            isinstance(decorator, ast.Call)
+            and get_attribute_parts(decorator.func)[-1:] == ["usefixtures"]
+        ):
+            names.update(
+                argument.value for argument in decorator.args
+                if isinstance(argument, ast.Constant)
+                and isinstance(argument.value, str)
+            )
+
+    return names
+
+
+def requested_fixtures(node, calls):
+    """Fixtures asked for by name instead of by parameter."""
+
+    names = usefixtures_names(node)
+
+    for call in calls:
+        if (
+            get_attribute_parts(call.func)[-1:] == ["getfixturevalue"]
+            and call.args
+            and isinstance(call.args[0], ast.Constant)
+        ):
+            names.add(call.args[0].value)
+
+    return names
+
+
+def find_unsupported_constructs(tree):
+    """
+    (line, text, reason) for constructs whose targets are not known statically.
+
+    Scans the whole module, so module-level and class-body code is included.
+    """
+
+    found = []
+
+    for node in ast.walk(tree):
+
+        if isinstance(node, ast.ImportFrom):
+            if any(alias.name == "*" for alias in node.names):
+                found.append((node.lineno, node.module or ".",
+                              "wildcard_import"))
+
+        elif isinstance(node, ast.Assign):
+            if any(
+                isinstance(t, ast.Name) and t.id == "pytest_plugins"
+                for t in node.targets
+            ):
+                found.append((node.lineno, "pytest_plugins", "pytest_plugins"))
+
+            elif any(
+                isinstance(t, ast.Name) and t.id == "pytestmark"
+                for t in node.targets
+            ) and "usefixtures" in ast.dump(node.value):
+                found.append((node.lineno, "pytestmark", "module_usefixtures"))
+
+        elif isinstance(node, ast.Call):
+            parts = get_attribute_parts(node.func)
+            name = parts[-1] if parts else ""
+
+            if parts in (["eval"], ["exec"]):
+                found.append((node.lineno, name, "eval_exec"))
+
+            elif name in {"__import__", "import_module"}:
+                found.append((node.lineno, name, "dynamic_import"))
+
+            elif name == "getfixturevalue" and not (
+                node.args and isinstance(node.args[0], ast.Constant)
+            ):
+                found.append((node.lineno, name, "dynamic_fixture"))
+
+            elif name == "parametrize" and any(
+                keyword.arg == "indirect"
+                and getattr(keyword.value, "value", True) is not False
+                for keyword in node.keywords
+            ):
+                found.append((node.lineno, name, "indirect_fixture"))
+
+    return found
+
+
+def stores_its_argument(node):
+    """True when a decorator keeps a reference to the function it receives."""
+
+    parameters = {
+        argument.arg
+        for child in ast.walk(node)
+        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef))
+        for argument in child.args.args
+    }
+
+    def is_parameter(value):
+        return isinstance(value, ast.Name) and value.id in parameters
+
+    for child in ast.walk(node):
+
+        if isinstance(child, ast.Assign) and is_parameter(child.value):
+            if any(isinstance(t, ast.Subscript) for t in child.targets):
+                return True
+
+        if (
+            isinstance(child, ast.Call)
+            and get_attribute_parts(child.func)[-1:]
+            in (["append"], ["add"], ["register"], ["setdefault"])
+            and any(is_parameter(argument) for argument in child.args)
+        ):
+            return True
+
+    return False
 
 
 # =========================================================
@@ -447,10 +575,10 @@ def get_attribute_parts(node):
 
     if isinstance(node, ast.Attribute):
 
-        return (
-            get_attribute_parts(node.value)
-            + [node.attr]
-        )
+        base = get_attribute_parts(node.value)
+
+        # "Path(x).resolve" is not the bare name "resolve".
+        return base + [node.attr] if base else []
 
     return []
 
@@ -662,18 +790,25 @@ def resolve_symbol(parts, scope, hierarchy):
     if owner in hierarchy["classes"]:
         return method_resolution(owner, name, hierarchy)
 
-    # Re-exported name: "from black import X" where black imports X itself.
-    target_module, _, name = candidate.partition("::")
-    exported = hierarchy["exports"].get(target_module, {})
-    head, _, tail = name.partition(".")
+    # Re-exported name, possibly through several packages:
+    # "from pkg import X" where pkg imports X from a module that imports it.
+    seen = set()
 
-    if head in exported:
+    while candidate not in seen:
+        seen.add(candidate)
+        target_module, _, name = candidate.partition("::")
+        exported = hierarchy["exports"].get(target_module, {})
+        head, _, tail = name.partition(".")
+
+        if head not in exported:
+            return None
+
         origin_module, origin_name = exported[head]
         item = ".".join(filter(None, [origin_name, tail]))
-        item = f"{origin_module}::{item}"
+        candidate = f"{origin_module}::{item}"
 
-        if known(item):
-            return item
+        if known(candidate):
+            return candidate
 
     return None
 
@@ -741,6 +876,15 @@ def resolve_call(call_node, caller, scope, hierarchy):
             # ExternalClass().method()
             if isinstance(receiver, ast.Call):
                 owner = get_attribute_parts(receiver.func)
+
+                # InternalClass().method()
+                owner_id = resolve_symbol(owner, scope, hierarchy)
+
+                if owner_id in hierarchy["classes"]:
+                    targets = dispatch_targets(owner_id, name, hierarchy)
+
+                    if targets:
+                        return resolved(targets, "constructed_instance")
 
                 if owner and owner[0] in (
                     scope["external_symbols"]
@@ -932,8 +1076,10 @@ def fixture_edges(function_index):
             if fixture is function or not visible(fixture, function):
                 continue
 
-            if fixture["name"] in function["parameters"] or (
-                is_test and fixture["is_autouse"]
+            if (
+                fixture["name"] in function["parameters"]
+                or fixture["name"] in function.get("requested_fixtures", ())
+                or (is_test and fixture["is_autouse"])
             ):
                 edges.add(
                     (function["function_id"], fixture["function_id"])
@@ -1118,6 +1264,96 @@ def analyze_repository(project_root, removed_modules=()):
                 hierarchy["external_base"].add(class_id)
 
     # -----------------------------------------------------
+    # Module-level registries, e.g. HANDLERS = {"a": handle_a}.
+    # Whoever reads the registry may run any member.
+    # -----------------------------------------------------
+
+    registries = {}
+
+    for data in parsed_files.values():
+
+        scope = module_scope(data["module"])
+
+        for node in data["tree"].body:
+
+            if not (
+                isinstance(node, (ast.Assign, ast.AnnAssign))
+                and node.value is not None
+                and not isinstance(node.value, ast.Name)
+            ):
+                continue
+
+            members = {
+                resolve_symbol(get_attribute_parts(child), scope, hierarchy)
+                for child in ast.walk(node.value)
+                if isinstance(child, (ast.Name, ast.Attribute))
+            } - {None}
+
+            targets = (
+                node.targets if isinstance(node, ast.Assign) else [node.target]
+            )
+
+            for target in targets:
+                if members and isinstance(target, ast.Name):
+                    registries[f"{data['module']}::{target.id}"] = members
+
+    def registry_members(parts, scope):
+        """Members of the module-level registry a name refers to."""
+
+        if not parts or parts[0] in scope["local_names"]:
+            return set()
+
+        root = parts[0]
+
+        if root in scope["imported_symbols"]:
+            module, name = scope["imported_symbols"][root]
+        elif root in scope["module_aliases"] and len(parts) > 1:
+            module, name = scope["module_aliases"][root], parts[1]
+        else:
+            module, name = scope["module"], root
+
+        return registries.get(f"{module}::{name}", set())
+
+    # -----------------------------------------------------
+    # Constructs that cannot be resolved: report, never ignore.
+    # -----------------------------------------------------
+
+    def report_unsupported(file_path, module, line, text, reason):
+        unresolved_calls.append({
+            "kind": "unsupported_construct",
+            "caller": f"{module}::<module>",
+            "file": file_path.relative_to(project_root).as_posix(),
+            "line": line,
+            "call": text,
+            "candidate_target": None,
+            "category": "unsupported_construct",
+            "reason": reason,
+        })
+
+    for file_path, data in parsed_files.items():
+        for line, text, reason in find_unsupported_constructs(data["tree"]):
+            report_unsupported(file_path, data["module"], line, text, reason)
+
+    for function in function_index.values():
+
+        scope = module_scope(function["module"])
+
+        for decorator in function["node"].decorator_list:
+            call = decorator if isinstance(decorator, ast.Call) else None
+            parts = get_attribute_parts(call.func if call else decorator)
+            target = resolve_symbol(parts, scope, hierarchy)
+            registering = parts[-1:] == ["register"] or (
+                target in function_index
+                and stores_its_argument(function_index[target]["node"])
+            )
+
+            if registering:
+                report_unsupported(
+                    Path(function["file"]), function["module"],
+                    decorator.lineno, ".".join(parts), "decorator_registry",
+                )
+
+    # -----------------------------------------------------
     # Third pass: resolve calls and references.
     # -----------------------------------------------------
 
@@ -1178,6 +1414,13 @@ def analyze_repository(project_root, removed_modules=()):
 
         for call_node in caller["calls"]:
 
+            parts = get_attribute_parts(call_node.func)
+            edges.update(
+                (caller["function_id"], member)
+                for member in registry_members(parts, scope)
+                if member != caller["function_id"]
+            )
+
             dynamic = resolve_getattr(call_node, caller, hierarchy)
 
             if dynamic is not None:
@@ -1228,12 +1471,17 @@ def analyze_repository(project_root, removed_modules=()):
 
         # Functions and classes used as values (callbacks, registries).
         for node in caller["references"]:
-            target = resolve_symbol(
-                get_attribute_parts(node), scope, hierarchy
-            )
+            parts = get_attribute_parts(node)
+            target = resolve_symbol(parts, scope, hierarchy)
 
             if target and target != caller["function_id"]:
                 edges.add((caller["function_id"], target))
+
+            edges.update(
+                (caller["function_id"], member)
+                for member in registry_members(parts, scope)
+                if member != caller["function_id"]
+            )
 
     edges.update(fixture_edges(function_index))
 
@@ -1663,7 +1911,22 @@ def run_phase3(project_root, report_path, output_path):
         and not result["file"].startswith("tests/")
     ]
 
+    # The graph only knows Python. A configuration or resource change may
+    # affect any test.
+    untracked_changes = [
+        result["file"]
+        for result in phase2_report.get("results", [])
+        if result.get("skipped")
+        and not result["file"].startswith(("tests/", "docs/"))
+        and not result["file"].endswith((".md", ".rst"))
+    ]
+
     partial_reasons = []
+
+    if untracked_changes:
+        partial_reasons.append(
+            "non-Python files changed: " + ", ".join(untracked_changes)
+        )
 
     for category in sorted(BLOCKING_CATEGORIES):
         if categories[category]:
@@ -1717,6 +1980,10 @@ def run_phase3(project_root, report_path, output_path):
         **coverage,
         "unresolved_by_category": dict(sorted(categories.items())),
         "module_level_changes": module_level_changes,
+        "untracked_changes": untracked_changes,
+        "unresolved_by_reason": dict(sorted(Counter(
+            f"{item['category']}:{item['reason']}" for item in unresolved_calls
+        ).items())),
         "partial_reasons": partial_reasons,
         "analysis_seconds": round(time.perf_counter() - started, 3),
 

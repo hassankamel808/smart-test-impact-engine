@@ -1,7 +1,0 @@
-tests/test_format.py::test_simple_format[expression1]
-tests/test_format.py::test_empty
-tests/test_docs.py::test_feature_lists_are_up_to_date
-tests/test_black.py::BlackTestCase::test_is_filesystem_root
-tests/test_trans.py::test_fexpr_spans
-tests/test_tokenize.py::test_fstring
-tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single

@@ -46,6 +46,13 @@ def analyze_file(repo_path, base_commit, head_commit, change):
     if head_source is None and status not in {"deleted"}:
         errors.append(f"Could not read file from Head commit: {new_path}")
 
+    # Git output is decoded with replacement characters, which would hide it.
+    if any(
+        source is not None and "\ufffd" in source
+        for source in (base_source, head_source)
+    ):
+        errors.append(f"File is not valid UTF-8: {path}")
+
     result = {
         "file": path,
         "status": status,

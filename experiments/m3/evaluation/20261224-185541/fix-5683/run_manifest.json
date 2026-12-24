@@ -1,0 +1,38 @@
+{
+  "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+  "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+  "head_inventory_file_sha256": "18587018642e42bfb8e4b70ea989dccd50fa24d7189f79a3bc1f5388d51e6fa3",
+  "phases": {
+    "phase1": {
+      "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+      "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+      "file": "change_report.json",
+      "sha256": "7e19063fd92c8edecdefc5451679afad4272c4b1aba3a0ee3ad91c244d04d8fd"
+    },
+    "phase2": {
+      "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+      "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+      "file": "symbol_analysis.json",
+      "sha256": "44324b6a636210a09b57932016e224107981c382dca0984f0bd5be20ae8bc879"
+    },
+    "phase3": {
+      "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+      "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+      "file": "impact_report.json",
+      "sha256": "8b0d3c3cdccfe86e75dde5ad5a588f1d90a609f9ce655a5575f7b661bbea3833"
+    },
+    "phase4": {
+      "base_commit": "4724f13b7c6e246fc015d809f14b3de605819496",
+      "head_commit": "cf3e0938971fc5cd0d71e7b696e86a6fb953332a",
+      "file": "selected_tests.json",
+      "sha256": "fb36915a8693acb49565b1784aeea7448bad12c1990ca5654e24a1914474185b"
+    }
+  },
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows",
+    "git": "git version 2.50.1.windows.1"
+  },
+  "engine_source_sha256": "e3f440ecb2648ac9ae97e36440f7d387bc18d293de6672f0214f950d9f048fad",
+  "docker_image_digest": null
+}

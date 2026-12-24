@@ -1,4 +1,5 @@
 
+import argparse
 import subprocess
 import sys
 import time
@@ -35,7 +36,7 @@ FIXES = {
 }
 
 
-def run_experiment(fix_id, fix_data, arm):
+def run_experiment(fix_id, fix_data, arm, repo=REPO):
     print("\n" + "=" * 65)
     print(f"Running {fix_id} - Arm {arm}")
     print("=" * 65)
@@ -74,7 +75,7 @@ def run_experiment(fix_id, fix_data, arm):
         "--arm", arm,
         "--base", fix_data["base"],
         "--head", fix_data["head"],
-        "--repo", REPO,
+        "--repo", repo,
         "--m4-file", str(m4_file),
         "--provenance-file", str(provenance_file),
         "--path-map-file", str(path_map_file),
@@ -91,6 +92,10 @@ def run_experiment(fix_id, fix_data, arm):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Run all fixes and arms.")
+    parser.add_argument("--repo", default=REPO, help="Black clone.")
+    repo = parser.parse_args().repo
+
     total_experiments = len(FIXES) * len(ARMS)
     completed = 0
     failed = []
@@ -106,7 +111,8 @@ def main():
                 run_experiment(
                     fix_id,
                     fix_data,
-                    arm
+                    arm,
+                    repo
                 )
 
                 completed += 1

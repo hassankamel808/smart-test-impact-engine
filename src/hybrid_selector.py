@@ -16,7 +16,12 @@ ARMS = {
     "D": {"static": True, "fallback": True},
 }
 
-SCHEMA_VERSION = "m3-selection/1-draft"
+SCHEMA_VERSION = "m3-selection/2-draft"
+
+# What to do when a selection is not execution safe. The choice between the two
+# is a team policy that is still pending; both never dispatch a partial list.
+INCOMPLETE_POLICIES = ("full-suite", "refuse")
+EXIT_REFUSED = 3
 
 DEFAULT_OUTPUT_DIR = ROOT / "src" / "output"
 DEFAULT_STATIC_FILE = DEFAULT_OUTPUT_DIR / "selected_tests.json"
@@ -1159,6 +1164,61 @@ def build_decisions(
 
 
 # =========================================================
+# 15b. EXECUTION HANDOFF
+# =========================================================
+
+def plan_execution(policy, safe, candidates, inventory, verified, blocker):
+    """
+    Dispatch the selected Hybrid candidates only.
+    Never expand a candidate selection to the full test suite.
+    """
+
+    if blocker:
+        return "REFUSE", [], [blocker]
+
+    if not inventory or not verified:
+        return "REFUSE", [], ["NO_VERIFIED_HEAD_INVENTORY"]
+
+    if not candidates:
+        return "REFUSE", [], ["EMPTY_CANDIDATE_SELECTION"]
+
+    candidate_ids = set(candidates)
+    inventory_ids = set(inventory)
+
+    invalid_tests = candidate_ids - inventory_ids
+
+    if invalid_tests:
+        return "REFUSE", [], ["CANDIDATES_OUTSIDE_HEAD_INVENTORY"]
+
+    return (
+        "DISPATCH_SELECTION",
+        sorted(candidate_ids),
+        ["VALIDATED_SELECTION"],
+    )
+
+def reconcile_ids(ids, inventory):
+    """Counts M2 and M5 need to trust a list of node IDs."""
+
+    ids = list(ids)
+    unique = set(ids)
+
+    return {
+        "total": len(ids),
+        "unique": len(unique),
+        "duplicates": sorted({i for i in unique if ids.count(i) > 1}),
+        "unresolved": sorted(unique - set(inventory)),
+    }
+
+
+def write_ids(path, ids):
+    path.write_text(
+        "".join(f"{test_id}\n" for test_id in ids),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
+# =========================================================
 # 16. HYBRID RUNNER
 # =========================================================
 
@@ -1172,9 +1232,16 @@ def run_hybrid(
     inventory_dir=DEFAULT_INVENTORY_DIR,
     inventory_file=None,
     head_commit=None,
+    base_commit=None,
+    incomplete_policy="full-suite",
+    static_failure=None,
 ):
 
     requested_head = head_commit
+    requested_base = base_commit
+
+    if incomplete_policy not in INCOMPLETE_POLICIES:
+        raise ValueError(f"Unknown incomplete policy: {incomplete_policy}")
 
     if arm not in ARMS:
         raise ValueError(f"Unknown arm: {arm}")
@@ -1200,12 +1267,23 @@ def run_hybrid(
         exist_ok=True,
     )
 
+    # A failure below must not leave an older dispatch list behind.
+    for name in ("selected_ids.txt", "candidate_ids.txt",
+                 "hybrid_results.json", "id_reconciliation.json"):
+        (output_dir / name).unlink(missing_ok=True)
+
     m4_source = load_source(
         m4_file,
         "M4",
     )
 
-    if use_static:
+    if use_static and static_failure:
+
+        static_source = {
+            "available": False, "data": None, "error": static_failure,
+        }
+
+    elif use_static:
 
         static_source = load_source(
             static_file,
@@ -1335,12 +1413,52 @@ def run_hybrid(
 
         elif not static_source["available"]:
             validation_error = "Static result is unavailable."
+            if static_failure:
+                validation_error += f" ({static_failure})"
 
-    if not validation_error and requested_head and (
-        m4_data.get("head_commit") != requested_head
+    # -----------------------------------------------------
+    # Revision identity
+    # -----------------------------------------------------
+
+    # Checked even when something else already failed: an inventory of another
+    # head must never stand in for the requested one.
+    revision_errors = []
+    execution_blocker = None
+    static_values = static_data if static_source["available"] else {}
+
+    for field, requested in (
+        ("base_commit", requested_base),
+        ("head_commit", requested_head),
     ):
-        validation_error = "M4 evidence is for another head revision."
+        for name, data in (("M4", m4_data), ("Static", static_values)):
+            value = data.get(field)
+            if requested and value and value != requested:
+                revision_errors.append(
+                    f"Commit mismatch: {name} {field} {value} is not the "
+                    f"requested {requested}."
+                )
+
+    if requested_head and m4_data.get("head_commit") not in (None, requested_head):
         head_inventory = set()
+        provenance_info = None
+
+    if commit_error and not requested_head:
+        # Two sources disagree and nothing says which head will be run.
+        execution_blocker = "COMMIT_MISMATCH"
+
+    if revision_errors:
+        validation_error = validation_error or revision_errors[0]
+
+    if (
+        not validation_error
+        and static_source["available"]
+        and static_data.get("inventory_sha256")
+        and head_inventory
+        and static_data["inventory_sha256"] != inventory_sha256(head_inventory)
+    ):
+        validation_error = (
+            "Static evidence was built from a different head inventory."
+        )
 
     # Without usable M4 evidence, fallback still needs the list of tests.
     inventory_verified = bool(head_inventory)
@@ -1681,7 +1799,11 @@ def run_hybrid(
         "selection_strategy": "HYBRID",
 
         "evidence_valid": evidence_valid,
+        # Backward-compatible legacy field: this refers only to the
+        # arm-level selection fallback (B/D), not execution safety expansion.
         "fallback_flag": fallback_used,
+        "selection_fallback_flag": fallback_used,
+        "fallback_flag_scope": "SELECTION_ONLY",
         "fallback_tier": fallback_tier,
         "fallback_reason": fallback_reason,
 
@@ -1789,11 +1911,146 @@ def run_hybrid(
         "decisions": decisions,
     })
 
-    # Exact node IDs, one per line, ready to hand to M2.
-    (output_dir / "selected_ids.txt").write_text(
-        "".join(f"{item['test_id']}\n" for item in selected_tests),
+    # -----------------------------------------------------
+    # Execution handoff
+    # -----------------------------------------------------
+
+    candidates = [item["test_id"] for item in selected_tests]
+    exec_inventory, exec_verified = head_inventory, inventory_verified
+
+    # Arms without fallback did not need an inventory for their candidates,
+    # but the execution handoff does.
+    if not exec_inventory:
+        exec_inventory, exec_verified = load_fallback_inventory(
+            head_commit, provenance_source["data"],
+            inventory_dir, inventory_file,
+        )
+
+    action, execution_ids, action_reasons = plan_execution(
+        incomplete_policy, safe, candidates,
+        exec_inventory, exec_verified, execution_blocker,
+    )
+
+    # Fail closed if the handoff plan and its source lists disagree.
+    candidate_id_set = set(candidates)
+    execution_id_set = set(execution_ids)
+    inventory_id_set = set(exec_inventory)
+
+    if len(candidates) != len(candidate_id_set):
+        raise ValueError("Candidate selection contains duplicate test IDs.")
+
+    if action == "REFUSE" and execution_ids:
+        raise ValueError("REFUSE action must not contain execution test IDs.")
+
+    if action == "DISPATCH_SELECTION" and execution_id_set != candidate_id_set:
+        raise ValueError(
+            "Execution IDs do not exactly match the candidate selection."
+        )
+
+    if action == "DISPATCH_FULL_SUITE" and execution_id_set != inventory_id_set:
+        raise ValueError(
+            "Full-suite execution IDs do not exactly match the Head Inventory."
+        )
+
+    if action not in {"REFUSE", "DISPATCH_SELECTION", "DISPATCH_FULL_SUITE"}:
+        raise ValueError(f"Unknown execution action: {action}")
+
+    if static_failure:
+        action_reasons.append(static_failure)
+
+    reconciliation = {
+        "head_commit": head_commit,
+        "head_inventory_count": len(exec_inventory),
+        "head_inventory_sha256": (
+            inventory_sha256(exec_inventory) if exec_inventory else None
+        ),
+        "candidate": reconcile_ids(candidates, exec_inventory),
+        "execution": reconcile_ids(execution_ids, exec_inventory),
+        "rejected_static_tests": rejected_static_tests,
+        "pytest_collect_only": "NOT_RUN_BY_SELECTOR",
+    }
+
+    expanded_to_full_suite = (
+        action == "DISPATCH_FULL_SUITE"
+        and set(execution_ids) == set(exec_inventory)
+        and set(candidates) != set(exec_inventory)
+    )
+    if expanded_to_full_suite:
+        action_reasons = list(dict.fromkeys(
+            action_reasons + ["INCOMPLETE_SELECTION_EXPANDED_TO_FULL_SUITE"]
+        ))
+
+    # Keep the research/candidate decision separate from what M2 will execute.
+    # The public `decision` now describes the actual execution handoff.
+    for decision in decisions:
+        candidate_decision = decision["decision"]
+        decision["candidate_decision"] = candidate_decision
+        test_id = decision["test_id"]
+        if action == "REFUSE":
+            decision["decision"] = "SKIP"
+            decision["reason_codes"] = list(dict.fromkeys(
+                decision["reason_codes"] + ["EXECUTION_REFUSED"]
+            ))
+        elif test_id in set(execution_ids):
+            if test_id not in set(candidates):
+                decision["decision"] = "RUN_FALLBACK"
+                decision["evidence_sources"] = ["FALLBACK"]
+                decision["reason_codes"] = list(dict.fromkeys(
+                    decision["reason_codes"] + ["FULL_SUITE_FALLBACK"]
+                ))
+                decision["fallback_tier"] = "FULL_TEST_SUITE"
+        else:
+            decision["decision"] = "SKIP"
+
+    decision_summary = {
+        name: sum(item["decision"] == name for item in decisions)
+        for name in ("RUN", "SKIP", "RUN_FALLBACK")
+    }
+    result["decision_summary"] = decision_summary
+    result["execution_tests_count"] = len(execution_ids)
+    result["candidate_tests_count"] = len(candidates)
+    # selected_tests_count and selected_tests remain the research/candidate
+    # selection for backward compatibility; execution is reported separately.
+    result["selected_tests_scope"] = "CANDIDATE_SELECTION"
+    result["execution_fallback_flag"] = action == "DISPATCH_FULL_SUITE"
+    result["execution_fallback_reason"] = (
+        "INCOMPLETE_SELECTION_EXPANDED_TO_FULL_SUITE"
+        if expanded_to_full_suite else (
+            "SELECTED_CANDIDATES_EQUAL_HEAD_INVENTORY"
+            if action == "DISPATCH_FULL_SUITE" else None
+        )
+    )
+    result["execution"] = {
+        "action": action,
+        "reason_codes": action_reasons,
+        "incomplete_policy": incomplete_policy,
+        "test_count": len(execution_ids),
+        "expanded_to_full_suite": expanded_to_full_suite,
+        "fallback_applied": action == "DISPATCH_FULL_SUITE",
+        "fallback_reason": (
+            "INCOMPLETE_SELECTION_EXPANDED_TO_FULL_SUITE"
+            if expanded_to_full_suite else (
+                "SELECTED_CANDIDATES_EQUAL_HEAD_INVENTORY"
+                if action == "DISPATCH_FULL_SUITE" else None
+            )
+        ),
+        "ids_file": "selected_ids.txt" if execution_ids else None,
+        "ids_sha256": (
+            inventory_sha256(execution_ids) if execution_ids else None
+        ),
+    }
+    result["status"] = "REFUSED" if action == "REFUSE" else "OK"
+
+    # candidate_ids.txt is the research selection and is never for dispatch.
+    # selected_ids.txt exists only when something may safely be run.
+    write_ids(output_dir / "candidate_ids.txt", candidates)
+
+    if execution_ids:
+        write_ids(output_dir / "selected_ids.txt", execution_ids)
+
+    (output_dir / "id_reconciliation.json").write_text(
+        json.dumps(reconciliation, indent=2, ensure_ascii=False),
         encoding="utf-8",
-        newline="\n",
     )
 
     output_file = output_dir / "hybrid_results.json"
@@ -1836,6 +2093,7 @@ def run_hybrid(
 
     print("Selection class:", selection_class)
     print("Execution safe:", safe)
+    print("Execution action:", action, f"({len(execution_ids)} IDs)")
     print("Analysis seconds:", round(analysis_seconds, 6))
     print("Output:", output_file)
 
@@ -1906,9 +2164,28 @@ def main():
         help="Requested head SHA; needed when M4 evidence is missing.",
     )
 
+    parser.add_argument(
+        "--base-commit",
+        default=None,
+        help="Requested base SHA; evidence for another base is rejected.",
+    )
+
+    parser.add_argument(
+        "--incomplete-policy",
+        choices=INCOMPLETE_POLICIES,
+        default="full-suite",
+        help="What to dispatch when a selection is not execution safe.",
+    )
+
+    parser.add_argument(
+        "--static-failure",
+        default=None,
+        help="Reason code when static analysis did not finish.",
+    )
+
     args = parser.parse_args()
 
-    run_hybrid(
+    result = run_hybrid(
         arm=args.arm,
         m4_file=args.m4_file,
         static_file=args.static_file,
@@ -1918,7 +2195,14 @@ def main():
         inventory_dir=args.inventory_dir,
         inventory_file=args.inventory_file,
         head_commit=args.head_commit,
+        base_commit=args.base_commit,
+        incomplete_policy=args.incomplete_policy,
+        static_failure=args.static_failure,
     )
+
+    if result["execution"]["action"] == "REFUSE":
+        print("Dispatch refused: run nothing from this result.")
+        sys.exit(EXIT_REFUSED)
 
 
 if __name__ == "__main__":
