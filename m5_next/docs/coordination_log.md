@@ -15,19 +15,19 @@ Updated: 2026-12-23 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-res
 | M2-7 | Execute common-test oracle replay in canonical Docker image `sha256:97ad1d4c...` (5 fixes × 2 trees × 3 repeats = 30 runs, restricted runner) and confirm current-head pytest node-ID mapping | | Spec & overlay manifest ready (`evidence_v2/oracle_spec/`); awaiting Hassan L-8 approval & M2 execution | Open | `m5_next/evidence_v2/oracle_spec/ORACLE_REPLAY_SPEC.md` |
 | M2-8 | Download link & independent load verification of `black-ref-0aa7ce6.tar.gz` | 2026-12-23 | Received Google Drive link from M2; loaded on Docker Desktop 29.10.2 (WSL2 Ubuntu, `overlayfs`). Archive SHA-256 (`c4616f49...`), Image ID (`sha256:97ad1d4c...`), and Layer Fingerprint (`5a6f9e3a...`) ALL matched M2's recorded values byte-for-byte. | Answered (verified) | `m5_next/evidence_v2/m2_docker_image_verification.md` |
 
-## M4 - coverage provenance and baseline data (`origin/m4-review-response` @ `960ffec`)
+## M4 - coverage provenance and baseline data (`origin/m4-review-response` @ `1bbf2cc`)
 | ID | Request | Answer / file received | Status |
 |---|---|---|---|
-| M4-1 | fix_shas.csv with parents | Received: five fixes (`5619`, `5666`, `5683`, `5686`, `5687`), single-parent commits | Answered |
-| M4-2 | Parent-revision coverage snapshots | **COMPLETED by M4 (2026-12-19)** in Docker images built `FROM` the pinned M2 image (`experiments/m4/revision-data/snapshots/`); formal Hassan approval pending (`decisions/m4-snapshot-approval.md`) | Answered (approval pending) |
+| M4-1 | fix_shas.csv with parents | Received: five fixes (`5619`, `5666`, `5683`, `5686`, `5687`), single-parent commits; **frozen by M4 (2026-12-24)** | Answered |
+| M4-2 | Parent-revision coverage snapshots | **COMPLETED by M4 (2026-12-19)** in Docker images built `FROM` the pinned M2 image (`experiments/m4/revision-data/snapshots/`); **frozen by M4 (2026-12-24)**; PR opening for Hassan formal approval (`decisions/m4-snapshot-approval.md`, option `(b)`) | Answered (PR approval pending) |
 | M4-3 | Selected IDs: path, Coverage.py, testmon | **COMPLETED by M4**: path, coverage-only, coverage-conservative, function-level dynamic selection, and testmon (2 repeats per fix pair, pytest-testmon 2.4.2) | Answered |
-| M4-4 | Snapshot provenance | Received (`dynamic-selection/<fix>.provenance.json` + parent `manifest.json`) | Answered |
+| M4-4 | Snapshot provenance | Received (`dynamic-selection/<fix>.provenance.json` + parent `manifest.json`; selector v4 with `known_limitations`) | Answered |
 | M4-5 | Shared revision and test inventory | **COMPLETED by M4**: per-revision parent and head inventories (`experiments/m4/revision-data/inventories/`), 796 canonical control match | Answered |
-| M4-6 | Which M4 selector is arm A and which is arm B? | M3 wired M4's dynamic function-level selection into Arms A and B (`match_m4=True` across all 5 fixes); confirm formally | Open |
-| M4-7 | Formal snapshot approval record | Awaiting Hassan's PR review + choice `(a)` vs `(b)` in `decisions/m4-snapshot-approval.md` | Open |
-| M4-8 | Confirm five-fix set is official revision set | Using M4's five fixes as main integration set; M5's 8-case Windows pilot kept separate/supplementary | Open |
+| M4-6 | Which M4 selector is arm A and which is arm B? | **Confirmed by M4 (2026-12-24):** function-level `dynamic-selection/` outputs are the official coverage input for Arms A & B (matching M3 identically across all 5 fixes); `path`, file-level `coverage-only`, `coverage-conservative`, and `testmon` are benchmarks reported alongside the arms. (`docs/coordination/M4_reply_verbatim.md`) | Answered |
+| M4-7 | Formal snapshot approval record & contract acceptance | M4 accepted M4 fields in principle (2026-12-24), froze `fix_shas.csv` and the 5 parent snapshots, and is opening a PR for Hassan's formal approval of `decisions/m4-snapshot-approval.md` (option `(b)`) | Answered (Hassan PR pending) |
+| M4-8 | Confirm five-fix set is official revision set | Confirmed frozen by M4 (2026-12-24); M5's 8-case Windows pilot kept separate/supplementary; no fault-recall claims before canonical oracle replay | Answered |
 | M4-9 | `blackd` process-pool tests and new-at-head tests | New-at-head tests explicitly selected by M4 (`NEW_TEST_AT_HEAD`, `CHANGED_TEST_FILE`, `CHANGED_TEST_DATA`); `blackd` policy decision open (L-6) | Partly answered |
-| M4-10 | Canonical Docker overhead evidence mapping | M4 paired timings exist (`experiments/m4/overhead-evidence/`); local Windows `3.17x` is non-canonical supplementary only | Open |
+| M4-10 | Canonical Docker overhead evidence mapping | **Confirmed by M4 (2026-12-24):** per-fix Docker evidence provides `coverage_collection_s`, `coverage_export_s`, `storage_bytes`, and `db_size_bytes` (single-run, kept separate from the 3-repeat canonical-host `paired-timings.csv`); `worker_seconds` = `N/A` (not measured); `rerun_cost_s` = `N/A` until measured/defined (definition clarified in `metric_dictionary.md` v1.1.0). (`docs/coordination/M4_reply_verbatim.md`) | Answered |
 
 ## M3 - static / hybrid selector (`origin/new_member_3` @ `04211f1`)
 | ID | Request | Status |

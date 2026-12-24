@@ -42,7 +42,7 @@ The code is the source of truth for the arithmetic; this file is the source of t
 | M13 | `unstable_tests_in_universe` | canonical unstable tests inside U | tests | list not supplied |
 | M14 | `missing_footprint_or_unknown_evidence` | tests of U with no footprint or unknown evidence | tests | neither list supplied |
 | M15 | integrity & duplicate counters | `selected_not_in_reference`, `selected_not_selectable`, `labels_outside_universe`, `reference_failed/error/skipped/missing`, `duplicate_selected_ids_count`, `duplicate_labels_count`, `reference_duplicate_ids_count` | tests | - |
-| M16 | `storage_bytes`, `db_size_bytes`, `rerun_cost_s`, `worker_seconds` | coverage/snapshot storage, DB size, rerun cost, total worker-seconds | bytes / seconds | not supplied |
+| M16 | `storage_bytes`, `db_size_bytes`, `rerun_cost_s`, `worker_seconds` | `storage_bytes` = total persisted snapshot artifact size; `db_size_bytes` = coverage database file size (`raw-coverage.sqlite`); `rerun_cost_s` = extra execution wall-seconds spent on fallback escalation reruns, flaky-test retries, or post-miss full-suite reruns (0 only if explicitly measured as zero, else `N/A`); `worker_seconds` = total worker-time across parallel workers (`N/A` if unmeasured). Always keep single-run per-fix Docker timings separate from repeated canonical-host timing experiments. | bytes / seconds | not supplied / not measured |
 
 **Keep separate, never merge:** selected-run vs end-to-end speedup AND relative time saved; JUnit `<failure>` vs `<error>`; coverage-collection overhead vs selector analysis overhead.
 

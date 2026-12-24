@@ -1,9 +1,9 @@
 {
   "schema": "stie-integration-baseline-manifest/1.0.0",
-  "generated_utc": "2026-12-23T21:23:44+00:00",
+  "generated_utc": "2026-12-24T16:32:00+00:00",
   "owner": "M5 (Omar)",
   "source_commits": {
-    "m5_evidence_branch_base": "6a5f2196a392f4c9851ae57b0ce9731dee17803f",
+    "m5_evidence_branch_base": "e491e782befe1e9decebbe3c40b06f6a013b258a",
     "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
     "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
     "m3_new_member_3_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
@@ -40,13 +40,13 @@
   "evidence_v2_files": [
     {
       "path": "PRODUCER_CONSUMER_COMPATIBILITY_MATRIX.md",
-      "bytes": 2462,
-      "sha256": "b1d089c88b7cb79eabe338fa271078f3cb9312c34b904585db831aba0ee25299"
+      "bytes": 2737,
+      "sha256": "06386c660b9081cdeb8de56d8809bd107ba2a26911d5f490fad386214fda4007"
     },
     {
       "path": "STEPS_1_TO_17_STATUS.md",
-      "bytes": 4776,
-      "sha256": "fdbe76d53526f24fb9bc4eb90c9cbf3079dd4acfcdb8a3cf56addac5e2e16ffd"
+      "bytes": 4846,
+      "sha256": "b454f257e64c869ea34511961d9162d9d29807161551aedcc67f83a1371f8935"
     },
     {
       "path": "m2_docker_image_verification.md",
@@ -76,7 +76,7 @@
     {
       "path": "m3_audit/m3_5x4_audit_report.md",
       "bytes": 5834,
-      "sha256": "40e0f3d4168d6ee8ec8feb7f9dce3e2ab90a69bddda715a4c810656b1d6f335e"
+      "sha256": "ef2c347bc3ba4320309850bb321fcca73f4dcf658a825438119d709f7327adf5"
     },
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.csv",
@@ -140,13 +140,13 @@
     },
     {
       "path": "stage_d_5rev/five_revision_reconciliation.csv",
-      "bytes": 2784,
-      "sha256": "511f1b8595237bcd12e90f7d4abbbd2c10142d4190318169145a768548b1981f"
+      "bytes": 3471,
+      "sha256": "88344e77fddf576dc454ead1a61d7579dc0e383e16e57f4b0c613f004dbd861a"
     },
     {
       "path": "stage_d_5rev/five_revision_reconciliation.json",
-      "bytes": 6994,
-      "sha256": "42c9d67c5adb8327b39c9f5d5d60c0b88da7e75d0052b6778b1663b7dc528152"
+      "bytes": 8454,
+      "sha256": "9e5aabe40aa308548bbf12cdee46a02ea943d35ae0ec693b1f977e71959f7c13"
     },
     {
       "path": "stage_d_pilot_v11/arm_summary.csv",

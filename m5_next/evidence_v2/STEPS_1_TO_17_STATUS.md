@@ -4,7 +4,7 @@ Generated: 2026-12-23 UTC | Branch: `m5-evidence` (base `496a9e59048807db902d914
 Other branch SHAs verified:
 - `origin/main` (M2 PR #6): `69c2bd8`
 - `origin/member-2-experiment-import`: `508cdd0`
-- `origin/m4-review-response`: `960ffec`
+- `origin/m4-review-response`: `1bbf2cc` (frozen per M4 2026-12-24 confirmation)
 - `origin/new_member_3`: `04211f1`
 - Canonical Black baseline: `0aa7ce6926f097d06e348edf89937d3f770b37f1`
 - Canonical Docker image digest: `sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef`
@@ -12,7 +12,7 @@ Other branch SHAs verified:
 | Step | Task | Status | Responsible / Blocked By | Proof & Artifact Path |
 |---:|---|---|---|---|
 | 1 | Freeze integration evidence baseline | **DONE WITH PROOF** | M5 solo | `m5_next/evidence_v2/integration_baseline_manifest.json` (all branch SHAs, image digest, schemas, tool versions, 27 hashed outputs) |
-| 2 | Register five M4 parent/fix inputs as working baseline | **IN PROGRESS** | M4 (Aly Tamer) supplied; **Hassan** formal snapshot approval pending | `m5_next/evidence_v2/stage_d_5rev/five_revision_reconciliation.{csv,json}`; M4 `origin/m4-review-response` @ `960ffec` |
+| 2 | Register five M4 parent/fix inputs as working baseline | **IN PROGRESS** | M4 (Aly Tamer) confirmed frozen (`1bbf2cc`, opening PR); **Hassan** formal snapshot approval pending | `m5_next/evidence_v2/stage_d_5rev/five_revision_reconciliation.{csv,json}`; `docs/coordination/M4_reply_verbatim.md` |
 | 3 | Reconcile delivered M3 A–D outputs (5×4 matrix) | **DONE WITH PROOF** (audit complete; fixes/sign-off open in Step 9) | M5 + M3 (Kirolles Reda) | `m5_next/evidence_v2/m3_audit/m3_5x4_completeness_matrix.{csv,json}`, `m3_5x4_audit_report.md` (20/20 verified; Arm C quarantined, missing per-test `fallback_flag` flagged) |
 | 4 | Finalize shared evaluation-input contract | **BLOCKED** | **Hassan** (L-1 v1/v2 split), **M3/M4** (selector field acceptance), **M1** (future consumer) | `m5_next/contracts/` (56/56 contract tests pass), `m5_next/evidence_v2/PRODUCER_CONSUMER_COMPATIBILITY_MATRIX.md` |
 | 5 | Write common-test oracle replay specification | **DONE WITH PROOF** (awaiting approval) | M5 solo; **Hassan** (L-8) approval pending | `m5_next/evidence_v2/oracle_spec/ORACLE_REPLAY_SPEC.md`, `oracle_overlay_manifest.json` (exact SHAs + SHA-256 of every overlaid `tests/` file) |
