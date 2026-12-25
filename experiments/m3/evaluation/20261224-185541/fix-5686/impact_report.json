@@ -9138,7 +9138,7 @@
         "410 calls in category 'internal_unresolved'",
         "3 calls in category 'unsupported_construct'"
     ],
-    "analysis_seconds": 6.783,
+    "analysis_seconds": 4.503,
     "deleted_function_callers_count": 0,
     "analysis_status": "partial"
 }

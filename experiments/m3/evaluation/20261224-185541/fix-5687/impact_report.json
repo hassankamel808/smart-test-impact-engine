@@ -9699,7 +9699,7 @@
         "409 calls in category 'internal_unresolved'",
         "3 calls in category 'unsupported_construct'"
     ],
-    "analysis_seconds": 4.525,
+    "analysis_seconds": 4.744,
     "deleted_function_callers_count": 0,
     "analysis_status": "partial"
 }
