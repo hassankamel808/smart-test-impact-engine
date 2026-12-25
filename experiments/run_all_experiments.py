@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-REPO = "e-commerce"
+REPO = "black"
 PATH_MAP = "experiments/m4/path_test_map.json"
 ARMS = ["A", "B", "C", "D"]
 RUN_ID = time.strftime("%Y%m%d-%H%M%S")
