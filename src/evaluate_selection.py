@@ -190,7 +190,11 @@ def evaluate_arm(path, arm):
     selected = unique_ids(
         (t["test_id"] for t in data["selected_tests"]), str(path)
     )
-    run = {d["test_id"] for d in decisions if d["decision"] != "SKIP"}
+    # `decision` is what gets executed; `candidate_decision` is the selection.
+    run = {
+        d["test_id"] for d in decisions
+        if d.get("candidate_decision", d["decision"]) != "SKIP"
+    }
 
     if selected != run:
         raise ValueError(f"{path}: decisions and selected_tests disagree.")
