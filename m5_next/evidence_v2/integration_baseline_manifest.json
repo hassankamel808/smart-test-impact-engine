@@ -1,9 +1,9 @@
 {
   "schema": "stie-integration-baseline-manifest/1.0.0",
-  "generated_utc": "2026-12-24T20:49:19+00:00",
+  "generated_utc": "2026-12-25T11:10:52+00:00",
   "owner": "M5 (Omar)",
   "source_commits": {
-    "m5_evidence_branch_base": "18990bb0a78cba45c6e3ceadbe958532af8ddeae",
+    "m5_evidence_branch_base": "3b7409bb98a2f0773c51da75afdfe5c408d5dd12",
     "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
     "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
     "m3_new_member_3_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
@@ -40,13 +40,13 @@
   "evidence_v2_files": [
     {
       "path": "PRODUCER_CONSUMER_COMPATIBILITY_MATRIX.md",
-      "bytes": 2737,
-      "sha256": "06386c660b9081cdeb8de56d8809bd107ba2a26911d5f490fad386214fda4007"
+      "bytes": 3359,
+      "sha256": "210edf43fd3d9d448d6f19e3d6798e0ceb53ada8b4f090ebc776237f87909ab7"
     },
     {
       "path": "STEPS_1_TO_17_STATUS.md",
-      "bytes": 4846,
-      "sha256": "b454f257e64c869ea34511961d9162d9d29807161551aedcc67f83a1371f8935"
+      "bytes": 5264,
+      "sha256": "438f00c96b11a62b4a39220992b3b9a4677903d2ac27cccd8c0fff9f547b9a5d"
     },
     {
       "path": "m2_docker_image_verification.md",
@@ -74,9 +74,44 @@
       "sha256": "11b6233856a06b5f2f6e77c771a1a7680baa4846c4d23dbb59dbc9d43579324f"
     },
     {
+      "path": "integrated_5rev_pre_oracle/arm_summary.csv",
+      "bytes": 5004,
+      "sha256": "356c886bad19f084f6c12c4ffa97e2716c1d87e254cf47176bfd070ee9dd055f"
+    },
+    {
+      "path": "integrated_5rev_pre_oracle/eval_input_5rev_pre_oracle.json",
+      "bytes": 5026559,
+      "sha256": "c443b319e3de3f51500abe15d6893f418c1ae42d062e4e8d35f7a113eb28868b"
+    },
+    {
+      "path": "integrated_5rev_pre_oracle/integrated_metrics.csv",
+      "bytes": 23491,
+      "sha256": "55cef97ef0aaa58731327f2e8d4c738fdbd313b63cd17018f1ccf199e6338573"
+    },
+    {
+      "path": "integrated_5rev_pre_oracle/m3_38ae5d6_partial_arms_descriptive.csv",
+      "bytes": 2266,
+      "sha256": "5e40bba75bb3dfd0c08ce11d5ae043b39d477df061570f8898828c530886f5ab"
+    },
+    {
+      "path": "integrated_5rev_pre_oracle/metrics_run.json",
+      "bytes": 2183,
+      "sha256": "04c7472e9f5282e8f5ec3f8436aac1661856a05ccd4ae8e199fd327f5582063e"
+    },
+    {
+      "path": "integrated_5rev_pre_oracle/misses_prefill.csv",
+      "bytes": 93,
+      "sha256": "e362d597d18eb7bbc059c883f7475757234889f1476f9cab58548180f8f747d4"
+    },
+    {
+      "path": "integrated_5rev_pre_oracle/paired_comparisons.csv",
+      "bytes": 1462,
+      "sha256": "81317d7323007d20c1aee1f763ca66c7fbdd203553a4db0d88a6702df3ebf77e"
+    },
+    {
       "path": "m3_audit/m3_5x4_audit_report.md",
       "bytes": 5834,
-      "sha256": "884548e9b88ecf04fc2366f1819c5d05ad33378cbd2374903222be5ac89f7e69"
+      "sha256": "f5360f46fbe56807018fa8dedfdb44e19784d232755e0fc8c3901fc4eb7b631e"
     },
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.csv",
@@ -87,6 +122,11 @@
       "path": "m3_audit/m3_5x4_completeness_matrix.json",
       "bytes": 35527,
       "sha256": "21a31172fa63eb966b82db987c1fe99eb5193e9b3eb13e6feda8b8e26ba2443d"
+    },
+    {
+      "path": "m3_audit/m3_update_38ae5d6_audit.md",
+      "bytes": 2559,
+      "sha256": "832abf98f290fbf1d4ca5cc10a4be6747b5f5118e5840e4f6fb681958cbc527d"
     },
     {
       "path": "m3_audit/m3_update_63e828c_audit.md",

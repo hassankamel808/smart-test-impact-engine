@@ -1,0 +1,42 @@
+{
+  "tool": "stie_metrics.py 1.1.0",
+  "command": "python stie_metrics.py --input C:\\Users\\iTECH\\stie-m5-upload\\m5_next\\evidence_v2\\integrated_5rev_pre_oracle\\eval_input_5rev_pre_oracle.json --out C:\\Users\\iTECH\\stie-m5-upload\\m5_next\\evidence_v2\\integrated_5rev_pre_oracle --pairs arm_B:arm_A arm_C:arm_A arm_D:arm_B arm_D:arm_C arm_B:m4_cov_conservative arm_B:m4_testmon arm_B:m4_path --strict-duplicates --bootstrap 2000 --seed 1",
+  "generated": "2026-12-25T11:09:51+00:00",
+  "input_schema": "stie-eval-input/1.1.0",
+  "input_sha256": "c443b319e3de3f51500abe15d6893f418c1ae42d062e4e8d35f7a113eb28868b",
+  "input_provenance": {
+    "kind": "PRE-ORACLE FIVE-REVISION INTEGRATION (labels pending M2 Step 6)",
+    "generated_utc": "2026-12-25T11:09:51+00:00",
+    "builder": "build_5rev_eval_input.py 1.0.0",
+    "m4_ref": "origin/m4-review-response",
+    "m4_sha": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
+    "m3_ref": "origin/m3_update",
+    "m3_sha": "38ae5d69ff0cef3d8d2e9b345df0d19d63884d65",
+    "m3_run": "20261224-185541",
+    "labels_dir": null,
+    "notes": [
+      "Arms C and D have analysis_completeness='partial' in M3 38ae5d6, so complete=False (quarantined in official stie_metrics.py output per P0.2).",
+      "Execution times are estimated from M4 Docker head junit.xml per-test durations (full_suite_s = sum of selectable per-test durations) until M2 executes selected subsets.",
+      "Per-fix single-run Docker overhead (coverage_collection_s, coverage_export_s, db_size_bytes, storage_bytes) is kept separate from M4's 3-repeat paired-timings.csv.",
+      "rerun_cost_s and worker_seconds are N/A (unmeasured).",
+      "Unstable tests set to [] based on M2's 9 canonical runs (0 observed unstable; 9-run sample limitation applies)."
+    ]
+  },
+  "duplicate_json_keys_count": 0,
+  "duplicate_json_keys_sample": [],
+  "strict_duplicates": true,
+  "bootstrap": 2000,
+  "seed": 1,
+  "pairs": [
+    "arm_B:arm_A",
+    "arm_C:arm_A",
+    "arm_D:arm_B",
+    "arm_D:arm_C",
+    "arm_B:m4_cov_conservative",
+    "arm_B:m4_testmon",
+    "arm_B:m4_path"
+  ],
+  "revisions": 5,
+  "rows": 40,
+  "misses_listed": 0
+}
