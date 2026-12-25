@@ -128,7 +128,8 @@
             ],
             "static_distance": null,
             "fallback_tier": null,
-            "analysis_completeness": "complete"
+            "analysis_completeness": "complete",
+            "fallback_flag": false
         },
         {
             "test_id": "tests/t.py::test_2",
@@ -141,7 +142,8 @@
             ],
             "static_distance": null,
             "fallback_tier": null,
-            "analysis_completeness": "complete"
+            "analysis_completeness": "complete",
+            "fallback_flag": false
         },
         {
             "test_id": "tests/t.py::test_3",
@@ -152,7 +154,8 @@
             ],
             "static_distance": null,
             "fallback_tier": null,
-            "analysis_completeness": "complete"
+            "analysis_completeness": "complete",
+            "fallback_flag": false
         }
     ],
     "execution": {
