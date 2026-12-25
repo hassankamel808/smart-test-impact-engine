@@ -1169,15 +1169,21 @@ def build_decisions(
 
 def plan_execution(policy, safe, candidates, inventory, verified, blocker):
     """
-    Dispatch the selected Hybrid candidates only.
-    Never expand a candidate selection to the full test suite.
+    Dispatch a safe selection as it is. An unsafe one is never dispatched as
+    a selection: the policy either refuses it or runs the verified full suite.
     """
 
     if blocker:
         return "REFUSE", [], [blocker]
 
+    if not safe and policy == "refuse":
+        return "REFUSE", [], ["INCOMPLETE_EVIDENCE"]
+
     if not inventory or not verified:
         return "REFUSE", [], ["NO_VERIFIED_HEAD_INVENTORY"]
+
+    if not safe:
+        return "DISPATCH_FULL_SUITE", sorted(inventory), ["FULL_SUITE_FALLBACK"]
 
     if not candidates:
         return "REFUSE", [], ["EMPTY_CANDIDATE_SELECTION"]
@@ -1189,6 +1195,10 @@ def plan_execution(policy, safe, candidates, inventory, verified, blocker):
 
     if invalid_tests:
         return "REFUSE", [], ["CANDIDATES_OUTSIDE_HEAD_INVENTORY"]
+
+    # A fallback that filled the whole suite must be labelled as one.
+    if candidate_ids == inventory_ids:
+        return "DISPATCH_FULL_SUITE", sorted(inventory), ["FULL_SUITE_FALLBACK"]
 
     return (
         "DISPATCH_SELECTION",
@@ -1796,7 +1806,7 @@ def run_hybrid(
         "schema_version": SCHEMA_VERSION,
         "repository": "psf/black",
         "arm_id": arm,
-        "selection_strategy": "HYBRID",
+        "selection_strategy": "HYBRID" if use_static else "COVERAGE_ONLY",
 
         "evidence_valid": evidence_valid,
         # Backward-compatible legacy field: this refers only to the
@@ -2001,6 +2011,11 @@ def run_hybrid(
                 decision["fallback_tier"] = "FULL_TEST_SUITE"
         else:
             decision["decision"] = "SKIP"
+
+        # True when selection or execution fallback picked this test.
+        decision["fallback_flag"] = "RUN_FALLBACK" in (
+            candidate_decision, decision["decision"]
+        )
 
     decision_summary = {
         name: sum(item["decision"] == name for item in decisions)
