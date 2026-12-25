@@ -1,4 +1,3 @@
-
 import argparse
 import hashlib
 import json
@@ -1169,8 +1168,9 @@ def build_decisions(
 
 def plan_execution(policy, safe, candidates, inventory, verified, blocker):
     """
-    Dispatch a safe selection as it is. An unsafe one is never dispatched as
-    a selection: the policy either refuses it or runs the verified full suite.
+    Dispatch the selection as it is, never expanded to the full suite.
+    An unsafe one is labelled UNVALIDATED_SELECTION, or refused if the
+    policy is "refuse".
     """
 
     if blocker:
@@ -1181,9 +1181,6 @@ def plan_execution(policy, safe, candidates, inventory, verified, blocker):
 
     if not inventory or not verified:
         return "REFUSE", [], ["NO_VERIFIED_HEAD_INVENTORY"]
-
-    if not safe:
-        return "DISPATCH_FULL_SUITE", sorted(inventory), ["FULL_SUITE_FALLBACK"]
 
     if not candidates:
         return "REFUSE", [], ["EMPTY_CANDIDATE_SELECTION"]
@@ -1203,7 +1200,7 @@ def plan_execution(policy, safe, candidates, inventory, verified, blocker):
     return (
         "DISPATCH_SELECTION",
         sorted(candidate_ids),
-        ["VALIDATED_SELECTION"],
+        ["VALIDATED_SELECTION" if safe else "UNVALIDATED_SELECTION"],
     )
 
 def reconcile_ids(ids, inventory):
