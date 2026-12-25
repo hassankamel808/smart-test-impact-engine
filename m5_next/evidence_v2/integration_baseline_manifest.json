@@ -1,9 +1,9 @@
 {
   "schema": "stie-integration-baseline-manifest/1.0.0",
-  "generated_utc": "2026-12-24T16:32:00+00:00",
+  "generated_utc": "2026-12-24T20:49:19+00:00",
   "owner": "M5 (Omar)",
   "source_commits": {
-    "m5_evidence_branch_base": "e491e782befe1e9decebbe3c40b06f6a013b258a",
+    "m5_evidence_branch_base": "18990bb0a78cba45c6e3ceadbe958532af8ddeae",
     "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
     "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
     "m3_new_member_3_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
@@ -76,7 +76,7 @@
     {
       "path": "m3_audit/m3_5x4_audit_report.md",
       "bytes": 5834,
-      "sha256": "ef2c347bc3ba4320309850bb321fcca73f4dcf658a825438119d709f7327adf5"
+      "sha256": "884548e9b88ecf04fc2366f1819c5d05ad33378cbd2374903222be5ac89f7e69"
     },
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.csv",
@@ -87,6 +87,11 @@
       "path": "m3_audit/m3_5x4_completeness_matrix.json",
       "bytes": 35527,
       "sha256": "21a31172fa63eb966b82db987c1fe99eb5193e9b3eb13e6feda8b8e26ba2443d"
+    },
+    {
+      "path": "m3_audit/m3_update_63e828c_audit.md",
+      "bytes": 2456,
+      "sha256": "b93fb0f1fd531143f96f1a2599633dc43f34d63ba1e2a50b75b664101e135b36"
     },
     {
       "path": "oracle_spec/ORACLE_REPLAY_SPEC.md",

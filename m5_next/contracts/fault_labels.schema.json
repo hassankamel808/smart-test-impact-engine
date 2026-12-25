@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stie.example/contracts/fault_labels/1.0.0",
+  "title": "STIE Fault-Revealing Test Labels (v1.0.0 draft — M5/M3 joint proposal)",
+  "description": "Per-fix ground-truth fault-revealing label ledger produced and approved by M5 after canonical common-test oracle replay in M2's restricted Docker harness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "fix_id",
+    "base_sha",
+    "head_sha",
+    "oracle_method",
+    "image_digest",
+    "repeats_required",
+    "overlay_manifest_sha256",
+    "approved_by",
+    "fault_revealing_tests",
+    "excluded_tests"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fix_id": {
+      "type": "string",
+      "pattern": "^fix-[0-9]+$"
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "oracle_method": {
+      "type": "string",
+      "enum": [
+        "common_test_overlay_replay",
+        "reverse_fix_replay_legacy_pilot",
+        "bugsinpy_trigger_supplementary"
+      ]
+    },
+    "image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "repeats_required": {
+      "type": "integer",
+      "minimum": 3
+    },
+    "overlay_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "approved_by": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "approved_at": {
+      "type": ["string", "null"]
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "fault_revealing_tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "test_id",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "pattern": "::"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "unverified",
+              "inconclusive"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "overlay_fail_count",
+              "overlay_runs",
+              "head_pass_count",
+              "head_runs",
+              "result",
+              "artifacts"
+            ],
+            "properties": {
+              "method": {
+                "type": "string",
+                "enum": [
+                  "common_test_overlay_replay",
+                  "test_execution",
+                  "mutation_testing",
+                  "other"
+                ]
+              },
+              "overlay_fail_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "overlay_runs": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "head_pass_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "head_runs": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifacts": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {"status": {"const": "confirmed"}}
+        },
+        "then": {
+          "properties": {
+            "evidence": {
+              "properties": {
+                "overlay_fail_count": {"minimum": 3},
+                "overlay_runs": {"minimum": 3},
+                "head_pass_count": {"minimum": 3},
+                "head_runs": {"minimum": 3}
+              }
+            }
+          }
+        }
+      }
+    },
+    "excluded_tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "test_id",
+          "exclusion_reason",
+          "detail"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "pattern": "::"
+          },
+          "exclusion_reason": {
+            "type": "string",
+            "enum": [
+              "pre_existing_failure",
+              "setup_or_collection_error",
+              "skipped",
+              "flaky_or_inconsistent",
+              "infrastructure_error",
+              "absent_from_head_inventory"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

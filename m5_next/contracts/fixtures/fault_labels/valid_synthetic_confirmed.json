@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "psf/black",
+  "fix_id": "fix-5666",
+  "base_sha": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+  "head_sha": "4799e3405c070545855722647cbc965eb527b41e",
+  "oracle_method": "common_test_overlay_replay",
+  "image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "repeats_required": 3,
+  "overlay_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "approved_by": null,
+  "approved_at": null,
+  "notes": [
+    "SYNTHETIC CONTRACT FIXTURE ONLY — NOT REAL ORACLE EVIDENCE"
+  ],
+  "fault_revealing_tests": [
+    {
+      "test_id": "tests/test_format.py::test_simple_format[preview_long_strings__regression]",
+      "status": "confirmed",
+      "evidence": {
+        "method": "common_test_overlay_replay",
+        "overlay_fail_count": 3,
+        "overlay_runs": 3,
+        "head_pass_count": 3,
+        "head_runs": 3,
+        "result": "Failed with JUnit <failure> on 3/3 base+head-test overlay runs and passed on 3/3 fixed-head runs.",
+        "artifacts": [
+          "oracle-fix-5666-overlay-r1/junit.xml",
+          "oracle-fix-5666-overlay-r2/junit.xml",
+          "oracle-fix-5666-overlay-r3/junit.xml",
+          "oracle-fix-5666-head-r1/junit.xml",
+          "oracle-fix-5666-head-r2/junit.xml",
+          "oracle-fix-5666-head-r3/junit.xml"
+        ]
+      }
+    }
+  ],
+  "excluded_tests": [
+    {
+      "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+      "exclusion_reason": "skipped",
+      "detail": "Skipped 3/3 on both overlay and head (no_jupyter optional marker)."
+    }
+  ]
+}

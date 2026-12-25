@@ -1,6 +1,6 @@
 # M3 A-D x M4 Five-Revision Field-Level Completeness Audit (P0.2)
 
-- Generated: `2026-12-24T16:31:52+00:00`
+- Generated: `2026-12-24T20:49:13+00:00`
 - M3 source: `origin/new_member_3` @ `04211f16f2c545f17500fd143fd9a7f57bed898b` (`experiments/m3/evaluation/20261223-015502`)
 - M4 source: `origin/m4-review-response` @ `1bbf2cca4c0b793337ba4d8cbffad92c1fc98138`
 - Note: M3 outputs were **audited read-only, never recreated or modified**.

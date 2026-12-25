@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "psf/black",
+  "fix_id": "fix-5619",
+  "base_sha": "ca3def85254274624c2e3909c9e36f832bb0cd05",
+  "head_sha": "e6928088181fb55872fa9013383a4834002c20bf",
+  "oracle_method": "common_test_overlay_replay",
+  "image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "repeats_required": 3,
+  "overlay_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "approved_by": null,
+  "approved_at": null,
+  "fault_revealing_tests": [
+    {
+      "test_id": "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py38]",
+      "status": "confirmed",
+      "evidence": {
+        "method": "common_test_overlay_replay",
+        "overlay_fail_count": 1,
+        "overlay_runs": 1,
+        "head_pass_count": 1,
+        "head_runs": 1,
+        "result": "Single-replay only — invalid for confirmed canonical status.",
+        "artifacts": [
+          "single_run.xml"
+        ]
+      }
+    }
+  ],
+  "excluded_tests": []
+}
