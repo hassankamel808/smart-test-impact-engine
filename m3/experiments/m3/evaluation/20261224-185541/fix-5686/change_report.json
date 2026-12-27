@@ -1,0 +1,27 @@
+{
+    "repository": "black",
+    "base_ref": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+    "head_ref": "0b5c7a41467e4090a366afc4c2bae701e6ede31e",
+    "base_commit": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+    "head_commit": "0b5c7a41467e4090a366afc4c2bae701e6ede31e",
+    "changed_files": [
+        {
+            "file": "CHANGES.md",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/lines.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/type_ignore_parenthesized_expression.py",
+            "status": "added"
+        }
+    ],
+    "summary": {
+        "modified": 2,
+        "added": 1,
+        "deleted": 0,
+        "renamed": 0
+    }
+}

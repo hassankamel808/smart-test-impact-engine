@@ -1,0 +1,33 @@
+{
+  "title": "changed_symbols.json (M3 proposal, not approved)",
+  "type": "object",
+  "required": ["schema_version", "base_commit", "head_commit", "files"],
+  "properties": {
+    "schema_version": {"enum": ["changed-symbols/1-draft"]},
+    "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "head_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "files": {"type": "array", "items": {
+      "type": "object",
+      "required": ["path", "old_path", "status", "python", "module_level_changed", "errors", "symbols"],
+      "properties": {
+        "path": {"type": "string"},
+        "old_path": {"type": ["string", "null"]},
+        "status": {"enum": ["added", "modified", "deleted", "renamed"]},
+        "python": {"type": "boolean"},
+        "module_level_changed": {"type": "boolean"},
+        "errors": {"type": "array", "items": {"type": "string"}},
+        "symbols": {"type": "array", "items": {
+          "type": "object",
+          "required": ["qualified_name", "kind", "change_type", "base_lines", "head_lines"],
+          "properties": {
+            "qualified_name": {"type": "string"},
+            "kind": {"type": "string"},
+            "change_type": {"enum": ["added", "modified", "deleted"]},
+            "base_lines": {"type": ["array", "null"], "items": {"type": "integer"}},
+            "head_lines": {"type": ["array", "null"], "items": {"type": "integer"}}
+          }
+        }}
+      }
+    }}
+  }
+}

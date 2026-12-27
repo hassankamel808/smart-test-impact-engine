@@ -1,0 +1,40 @@
+{
+  "title": "M3 hybrid_results.json (M3 proposal, not approved)",
+  "type": "object",
+  "required": ["schema_version", "base_commit", "head_commit", "arm_id", "status", "execution", "execution_safe", "selection_class", "evidence_valid", "analysis_completeness", "completeness_reasons", "inventory_validation", "selected_tests", "decisions"],
+  "properties": {
+    "schema_version": {"enum": ["m3-selection/2-draft"]},
+    "base_commit": {"type": ["string", "null"]},
+    "head_commit": {"type": ["string", "null"]},
+    "arm_id": {"enum": ["A", "B", "C", "D"]},
+    "status": {"enum": ["OK", "REFUSED"]},
+    "execution": {
+      "type": "object",
+      "required": ["action", "reason_codes", "incomplete_policy", "test_count", "ids_file", "ids_sha256"],
+      "properties": {
+        "action": {"enum": ["DISPATCH_SELECTION", "DISPATCH_FULL_SUITE", "REFUSE"]},
+        "reason_codes": {"type": "array", "items": {"type": "string"}},
+        "incomplete_policy": {"enum": ["full-suite", "refuse"]},
+        "test_count": {"type": "integer"},
+        "ids_file": {"type": ["string", "null"]},
+        "ids_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "execution_safe": {"type": "boolean"},
+    "selection_class": {"type": "string"},
+    "evidence_valid": {"type": "boolean"},
+    "analysis_completeness": {"enum": ["complete", "partial"]},
+    "completeness_reasons": {"type": "array", "items": {"type": "string"}},
+    "inventory_validation": {"type": "object"},
+    "selected_tests": {"type": "array", "items": {
+      "type": "object",
+      "required": ["test_id", "reason_codes", "selection_sources"],
+      "properties": {"test_id": {"type": "string", "pattern": "::"}}
+    }},
+    "decisions": {"type": "array", "items": {
+      "type": "object",
+      "required": ["test_id", "decision", "evidence_sources", "reason_codes"],
+      "properties": {"decision": {"enum": ["RUN", "SKIP", "RUN_FALLBACK"]}}
+    }}
+  }
+}

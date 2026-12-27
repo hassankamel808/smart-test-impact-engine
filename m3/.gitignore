@@ -1,0 +1,20 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated / local files
+*.egg-info/
+.coverage
+htmlcov/
+black/
+src/output/
+
+# Local archive backups
+*.zip

@@ -1,0 +1,72 @@
+{
+  "schema_version": "changed-symbols/1-draft",
+  "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+  "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+  "files": [
+    {
+      "path": "CHANGES.md",
+      "old_path": null,
+      "status": "modified",
+      "python": false,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": []
+    },
+    {
+      "path": "src/black/trans.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "StringParenStripper",
+          "kind": "class",
+          "change_type": "modified",
+          "base_lines": [
+            922,
+            1120
+          ],
+          "head_lines": [
+            922,
+            1127
+          ]
+        },
+        {
+          "qualified_name": "StringParenStripper.do_match",
+          "kind": "method",
+          "change_type": "modified",
+          "base_lines": [
+            943,
+            1060
+          ],
+          "head_lines": [
+            943,
+            1067
+          ]
+        }
+      ]
+    },
+    {
+      "path": "tests/data/cases/preview_long_strings__regression.py",
+      "old_path": null,
+      "status": "modified",
+      "python": true,
+      "module_level_changed": false,
+      "errors": [],
+      "symbols": [
+        {
+          "qualified_name": "assert_on_error_message",
+          "kind": "function",
+          "change_type": "added",
+          "base_lines": null,
+          "head_lines": [
+            1396,
+            1421
+          ]
+        }
+      ]
+    }
+  ]
+}

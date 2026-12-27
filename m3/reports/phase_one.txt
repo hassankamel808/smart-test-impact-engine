@@ -1,0 +1,140 @@
+# Phase 1 Report: Changed Files Detection
+
+**Project:** Smart Test Impact Engine – Distributed CI/CD Platform with Predictive Test Selection  
+**Module:** Static Analysis and Test Impact Analysis  
+**Phase:** Phase 1 – Changed Files Detection  
+**Status:** Completed
+
+## 1. Phase Overview
+
+The objective of Phase 1 is to identify all files that have changed between two Git revisions: a Base Commit and a Head Commit.
+
+This phase represents the starting point of the Static Analysis pipeline. It provides information about modified, added, deleted, and renamed files, which will be used as input for the following phase to analyze code-level changes.
+
+## 2. Implementation
+
+A Python-based script was developed to automate the changed-file detection process using Git commands.
+
+The implementation consists of the following components:
+
+### 2.1 Git Command Execution
+
+A helper function, `run_git_command()`, executes Git commands through Python's `subprocess` module.
+
+It uses the following Git command:
+
+`git diff --name-status -M BASE HEAD`
+
+This command compares two Git revisions and returns the changed file paths along with their change statuses.
+
+### 2.2 Changed Files Extraction
+
+The `get_changed_files()` function processes Git's output and identifies four types of file changes:
+
+- **Added (A):** Files introduced in the Head Commit.
+- **Modified (M):** Existing files whose contents have changed.
+- **Deleted (D):** Files removed in the Head Commit.
+- **Renamed (R):** Files whose paths have changed, detected using Git's rename detection option.
+
+Each detected file is stored with its corresponding status. Renamed files also retain their previous path.
+
+### 2.3 Summary Generation
+
+The `generate_summary()` function calculates the total number of files for each change category:
+
+- Modified files.
+- Added files.
+- Deleted files.
+- Renamed files.
+
+This provides a quick overview of the changes between the selected revisions.
+
+### 2.4 Report Generation
+
+The `generate_report()` function combines the extracted information into a structured Python dictionary containing:
+
+- Repository name.
+- Base Commit.
+- Head Commit.
+- List of changed files.
+- Summary of file changes.
+
+The report is exported as a JSON file using Python's `json` module.
+
+## 3. Technologies and Libraries
+
+The implementation uses Python standard libraries and Git:
+
+| Technology | Purpose |
+|---|---|
+| Python | Main implementation language |
+| argparse | Handling command-line arguments |
+| subprocess | Executing Git commands |
+| pathlib | Repository and output path handling |
+| json | Generating structured reports |
+| Git | Comparing repository revisions |
+
+No external Python packages are required.
+
+## 4. Execution Workflow
+
+The script accepts the following command-line arguments:
+
+- `--repo`: Path to the target Git repository.
+- `--base`: Base Git revision (default: `HEAD~1`).
+- `--head`: Target Git revision (default: `HEAD`).
+- `--output`: Destination of the generated JSON report.
+
+Example execution:
+
+`python phase_1.py --repo ../e-commerce --base HEAD~1 --head HEAD --output ../output/change_report.json`
+
+After execution, the script generates `change_report.json` containing the detected changes and their summary.
+
+## 5. Output Structure
+
+The generated report follows this structure:
+
+```json
+{
+    "repository": "e-commerce",
+    "base_commit": "HEAD~1",
+    "head_commit": "HEAD",
+    "changed_files": [
+        {
+            "file": "src/calculator.py",
+            "status": "modified"
+        },
+        {
+            "file": "src/user_service.py",
+            "status": "added"
+        }
+    ],
+    "summary": {
+        "modified": 1,
+        "added": 1,
+        "deleted": 0,
+        "renamed": 0
+    }
+}
+```
+
+*Note: The above JSON is an illustrative example of the expected output, not an actual execution result.*
+
+## 6. Integration with the Next Phase
+
+The output of Phase 1 serves as the input for Phase 2 – Changed Symbols Extraction.
+
+While Phase 1 identifies which files have changed, Phase 2 analyzes the contents of those files to identify specific code-level changes, such as added, modified, deleted, and unchanged functions.
+
+This separation allows the system to process changes incrementally and keeps file-level detection independent from code-level analysis.
+
+## 7. Current Status and Conclusion
+
+Phase 1 has been implemented successfully.
+
+The script provides an automated mechanism for comparing Git revisions, identifying changed files, categorizing file changes, and exporting the results in a structured JSON format.
+
+The generated report establishes the input required by Phase 2 and forms the first step of the Static Analysis pipeline.
+
+**Deliverable:** `change_report.json` – Structured report containing changed files and change statistics.

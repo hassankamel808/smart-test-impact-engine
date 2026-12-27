@@ -1,0 +1,127 @@
+{
+    "generator": "m4-dynamic-selection/3",
+    "fix_id": "fix-5686",
+    "base_commit": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+    "head_commit": "0b5c7a41467e4090a366afc4c2bae701e6ede31e",
+    "selection_status": "complete",
+    "snapshot": {
+        "snapshot_id": "0d4717fbd0ee710f8285b37243938fe6f20344ea282e28faade849b2f96b0d21",
+        "commit_sha": "57482969ff77a50188f7e29030bf5da37bcb6c5a",
+        "relation_to_base": "base revision",
+        "docker_image_digest": "sha256:4c83d164fda51e3d662342f3a63e376a38691f5ad09b649cb5518f893632a1c8",
+        "production_scope": [
+            "src",
+            "action/main.py"
+        ],
+        "manifest": "experiments/m4/revision-data/snapshots/57482969ff77a50188f7e29030bf5da37bcb6c5a",
+        "inventory": {
+            "path": "experiments/m4/revision-data/snapshots/57482969ff77a50188f7e29030bf5da37bcb6c5a",
+            "count": 781,
+            "sha256": "ca8d55b4c38b9e476fc3f6025d676c84b453432cd91911fe25156f02376bff2e"
+        }
+    },
+    "base_inventory": {
+        "path": "experiments/m4/revision-data/inventories/57482969ff77a50188f7e29030bf5da37bcb6c5a.txt",
+        "count": 781,
+        "sha256": "ca8d55b4c38b9e476fc3f6025d676c84b453432cd91911fe25156f02376bff2e"
+    },
+    "head_inventory": {
+        "path": "experiments/m4/revision-data/inventories/0b5c7a41467e4090a366afc4c2bae701e6ede31e.txt",
+        "count": 782,
+        "sha256": "77a6ee87ed2f94b6faf36750525c165f5d3a8c3620feb4f68617c49505654d26"
+    },
+    "selection_inventory": {
+        "path": "experiments/m4/revision-data/inventories/0b5c7a41467e4090a366afc4c2bae701e6ede31e.txt",
+        "count": 782,
+        "sha256": "77a6ee87ed2f94b6faf36750525c165f5d3a8c3620feb4f68617c49505654d26"
+    },
+    "changes": [
+        {
+            "status": "M",
+            "old_path": "CHANGES.md",
+            "new_path": "CHANGES.md",
+            "category": "ignored",
+            "handling": "ignored: documentation or CI metadata"
+        },
+        {
+            "status": "M",
+            "old_path": "src/black/lines.py",
+            "new_path": "src/black/lines.py",
+            "category": "production",
+            "handling": "function-level"
+        },
+        {
+            "status": "A",
+            "old_path": null,
+            "new_path": "tests/data/cases/type_ignore_parenthesized_expression.py",
+            "category": "test-data",
+            "handling": "tests parametrised with 'type_ignore_parenthesized_expression'"
+        }
+    ],
+    "changed_functions": [
+        {
+            "file": "src/black/lines.py",
+            "function": "can_omit_invisible_parens",
+            "snapshot_span": [
+                1649,
+                1831
+            ],
+            "base_lines": [],
+            "head_lines": [
+                1657,
+                1658,
+                1659,
+                1660,
+                1661,
+                1662,
+                1663,
+                1664,
+                1665,
+                1666
+            ]
+        }
+    ],
+    "file_level_fallback": [],
+    "full_suite_fallback": [],
+    "mandatory_fallback": [
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+            "reason": "Windows branch"
+        },
+        {
+            "test_id": "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus",
+            "reason": "Windows subprocess branch"
+        },
+        {
+            "test_id": "tests/test_docs.py::test_feature_lists_are_up_to_date",
+            "reason": "documentation check"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir",
+            "reason": "optional configuration path"
+        },
+        {
+            "test_id": "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single",
+            "reason": "optional configuration path"
+        }
+    ],
+    "partial_reasons": [],
+    "new_tests_at_head": [
+        "tests/test_format.py::test_simple_format[type_ignore_parenthesized_expression]"
+    ],
+    "deleted_tests": [],
+    "not_selectable_at_head": [],
+    "counts_by_reason": {
+        "CHANGED_TEST_DATA": 1,
+        "COVERED_CHANGED_CODE": 276,
+        "NO_TRUSTED_FOOTPRINT": 7
+    }
+}
