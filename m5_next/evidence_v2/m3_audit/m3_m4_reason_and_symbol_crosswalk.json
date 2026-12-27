@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-27T14:20:39+00:00",
-  "tool": "audit_m3_m4_crosswalk.py 1.0.0",
+  "generated_utc": "2026-12-27T16:35:32+00:00",
+  "tool": "audit_m3_m4_crosswalk.py 1.1.0",
   "m4_sha": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
-  "m3_sha": "38ae5d69ff0cef3d8d2e9b345df0d19d63884d65",
-  "m3_run": "20261224-185541",
+  "m3_sha": "a5f4cd7245d1ea79dc1315dcffdb2c17482508eb",
+  "m3_run": "20261225-182416",
   "m4_new_reasons_in_m3_source_occurrences": {
     "CHANGED_TEST_FILE": 0,
     "CHANGED_TEST_DATA": 0,
     "NEW_TEST_AT_HEAD": 2,
-    "FULL_SUITE_FALLBACK": 5
+    "FULL_SUITE_FALLBACK": 6
   },
   "m4_reason_counts_all_5_fixes": {
     "CHANGED_TEST_FILE": 241,
@@ -20,6 +20,7 @@
   "m3_arm_reason_counts": {
     "A": {
       "NO_SELECTING_EVIDENCE": 2704,
+      "FULL_SUITE_FALLBACK": 2704,
       "CHANGED_TEST_FILE": 241,
       "COVERED_CHANGED_CODE": 920,
       "NO_TRUSTED_FOOTPRINT": 35,
@@ -38,6 +39,7 @@
     },
     "C": {
       "NO_SELECTING_EVIDENCE": 1288,
+      "FULL_SUITE_FALLBACK": 1288,
       "STATIC_DEPENDENCY": 2491,
       "CHANGED_TEST_FILE": 335,
       "COVERED_CHANGED_CODE": 920,
@@ -48,6 +50,7 @@
     },
     "D": {
       "NO_SELECTING_EVIDENCE": 593,
+      "FULL_SUITE_FALLBACK": 593,
       "STATIC_DEPENDENCY": 2491,
       "CHANGED_TEST_FILE": 335,
       "PATH_BASED_FALLBACK": 2810,

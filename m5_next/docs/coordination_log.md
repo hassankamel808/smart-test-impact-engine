@@ -1,7 +1,7 @@
 # Coordination log (one row per question; record answers verbatim)
 
 Status values: Open / Answered / Decided. "Decided" is only for decisions that the leader made.
-Updated: 2026-12-27 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-response` (`1bbf2cc`), `origin/m3_update` (`38ae5d6`), and `m5-evidence` (`f4f6617` + Audit Response v3).
+Updated: 2026-12-27 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-response` (`1bbf2cc`), `origin/m3_update` (`a5f4cd7`), and `m5-evidence` (`466fb0e` + M3 `a5f4cd7` refresh).
 
 ## M2 - attempt contract, Docker image, and reference evidence
 | ID | Question | Asked | Answer | Status | Evidence |
@@ -29,11 +29,11 @@ Updated: 2026-12-27 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-res
 | M4-9 | `blackd` process-pool tests and new-at-head tests | New-at-head tests explicitly selected by M4 (`NEW_TEST_AT_HEAD`, `CHANGED_TEST_FILE`, `CHANGED_TEST_DATA`); `blackd` policy decision open (L-6) | Partly answered |
 | M4-10 | Canonical Docker overhead evidence mapping | **Confirmed by M4 (2026-12-24):** per-fix Docker evidence provides `coverage_collection_s`, `coverage_export_s`, `storage_bytes`, and `db_size_bytes` (single-run, kept separate from the 3-repeat canonical-host `paired-timings.csv`); `worker_seconds` = `N/A` (not measured); `rerun_cost_s` = `N/A` until measured/defined (definition clarified in `metric_dictionary.md` v1.1.0). (`docs/coordination/M4_reply_verbatim.md`) | Answered |
 
-## M3 - static / hybrid selector (`origin/new_member_3` @ `04211f1`; `origin/m3_update` @ `38ae5d6`)
+## M3 - static / hybrid selector (`origin/new_member_3` @ `04211f1`; `origin/m3_update` @ `a5f4cd7`)
 | ID | Request | Status |
 |---|---|---|
-| M3-1 | Output fields agreed & validated (`38ae5d6` audited in `evidence_v2/m3_audit/m3_update_38ae5d6_audit.md`): **FIXED** per-test boolean `fallback_flag` (20/20), `selection_strategy="COVERAGE_ONLY"` on A/B, and `UNVALIDATED_SELECTION` on unsafe arms (`issues={}` across all 20 files). **Still open (non-schema):** restore deleted `m2-execution/` + `LICENSE` + `decisions/` + `research/` & remove zips/`.rar`/`e-commerce/`/`.pyc` before merge; normalize CRLF on copied inventory `.txt`; clarify Arm C/D `execution.action="DISPATCH_SELECTION"` while `execution_safe=false` | Partly answered (20/20 pass per-test field checks; repo hygiene & CRLF open) |
-| M3-2 | Run for the five revisions in `fix_shas.csv` | **Delivered & integrated pre-oracle** (`38ae5d6` run `20261224-185541` -> `evidence_v2/integrated_5rev_pre_oracle/`); Arms A & B computed (`5/5`, median reduction `68.5%`, duration-weighted `85.6%`); Arms C & D quarantined (`complete=False`, descriptive table published separately) |
+| M3-1 | Output fields & execution safety agreed & validated (`a5f4cd7` run `20261225-182416` audited in `evidence_v2/m3_audit/m3_update_a5f4cd7_audit.md`): **FIXED** per-test `fallback_flag` (20/20), `COVERAGE_ONLY` on A/B (20/20), AND `plan_execution` safety bug (all 15 unsafe/incomplete arms A/C/D now emit `DISPATCH_FULL_SUITE` + `expanded_to_full_suite=true` + full head inventory; Arm B emits `DISPATCH_SELECTION`; 20/20 schema + 20/20 safety pass in `test_logs/m3_m4_m1_live_handoff_validation.log`). M3 deleted 3 zip files and stated `m3_update` is a staging branch that will not be merged directly to `main`. **Still open:** formal M3 confirmation of `20261225-182416` as official & acceptance of `contracts/m3-m4-hybrid-contract.md` (clean PR hygiene to be checked on merge PR). | Partly answered (20/20 schema + 20/20 safety pass; contract sign-off open) |
+| M3-2 | Run for the five revisions in `fix_shas.csv` | **Delivered & integrated pre-oracle** (`a5f4cd7` run `20261225-182416` -> `evidence_v2/integrated_5rev_pre_oracle/`); Arms A (shadow candidate) & B (enforced dispatched) computed (`5/5`, median reduction `68.5%`, duration-weighted `85.6%`); Arms C & D safely expand to `DISPATCH_FULL_SUITE` at execution time and remain quarantined (`complete=False`) in official metrics with descriptive table published separately |
 | M3-3 | Handling of `blackd` tests and tests added by the fix | Open |
 | M3-4 | Joint miss-review format, calibration round and dates (BA011-18, 28–31 Dec, starts after M2 oracle labels & M3 fixes) | Open |
 | M3-5 | Shared `fault_labels.schema.json` contract (M3 proposed v1.0 on 2026-12-24; M5 drafted `m5_next/contracts/fault_labels.schema.json` with P0.1 provenance, `repeats_required>=3`, `excluded_tests`, fixtures & tests + `tools/validate_oracle_replay.py`) | Open (awaiting M3 & Hassan confirmation) |

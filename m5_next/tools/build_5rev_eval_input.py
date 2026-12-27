@@ -3,7 +3,7 @@
 
 Usage (pre-oracle today — labels stay null, recall stays N/A):
   python build_5rev_eval_input.py --repo C:\\Users\\iTECH\\stie-m5-upload ^
-    --m4-ref origin/m4-review-response --m3-ref origin/m3_update --m3-run 20261224-185541 ^
+    --m4-ref origin/m4-review-response --m3-ref origin/m3_update --m3-run 20261225-182416 ^
     --out m5_next/evidence_v2/integrated_5rev_pre_oracle/eval_input_5rev.json
 
 Usage (after Step 7 oracle labels exist):
@@ -29,7 +29,7 @@ import os
 import subprocess
 import xml.etree.ElementTree as ET
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 OUTCOME_SEVERITY = {"error": 4, "failed": 3, "passed": 2, "skipped": 1}
 
 
@@ -113,7 +113,7 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--m4-ref", default="origin/m4-review-response")
     ap.add_argument("--m3-ref", default="origin/m3_update")
-    ap.add_argument("--m3-run", default="20261224-185541")
+    ap.add_argument("--m3-run", default="20261225-182416")
     ap.add_argument("--labels-dir", default=None, help="Directory of validated fault_labels.json files (omit for pre-oracle)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--partial-csv", default=None, help="Optional descriptive CSV for quarantined partial arms (C & D)")
@@ -162,27 +162,41 @@ def main():
         arms = {}
         # ---- M3 Arms A, B, C, D
         for arm in ("A", "B", "C", "D"):
-            m3_data = json.loads(
-                git_show(args.repo, args.m3_ref, f"experiments/m3/evaluation/{args.m3_run}/{fid}/arm_{arm}/hybrid_results.json").decode("utf-8")
-            )
-            sel_ids = [
+            arm_base = f"experiments/m3/evaluation/{args.m3_run}/{fid}/arm_{arm}"
+            m3_data = json.loads(git_show(args.repo, args.m3_ref, f"{arm_base}/hybrid_results.json").decode("utf-8"))
+            dispatched_ids = [
                 l.strip()
-                for l in git_show(args.repo, args.m3_ref, f"experiments/m3/evaluation/{args.m3_run}/{fid}/arm_{arm}/selected_ids.txt").decode("utf-8").splitlines()
+                for l in git_show(args.repo, args.m3_ref, f"{arm_base}/selected_ids.txt").decode("utf-8").splitlines()
+                if l.strip()
+            ]
+            candidate_ids = [
+                l.strip()
+                for l in git_show(args.repo, args.m3_ref, f"{arm_base}/candidate_ids.txt").decode("utf-8").splitlines()
                 if l.strip()
             ]
             is_complete = (m3_data.get("analysis_completeness") == "complete")
             mode = "shadow" if arm in ("A", "C") else "enforced"
+            # Shadow arms (A, C) expand dispatched selected_ids.txt to full suite for safety;
+            # evaluate shadow selector reduction/recall on candidate_ids.txt while recording dispatched_ids separately.
+            # Enforced arms (B, D) evaluate dispatched_ids (identical to candidate_ids on Arm B; full suite on partial Arm D).
+            eval_ids = candidate_ids if mode == "shadow" else dispatched_ids
             fb_enabled = arm in ("B", "D")
             m3_prov = m3_data.get("m4_provenance") or {}
             no_fp = [x["test_id"] for x in (m3_prov.get("mandatory_fallback") or []) if isinstance(x, dict) and x.get("test_id")]
+            exec_info = m3_data.get("execution") or {}
 
             arms[f"arm_{arm}"] = {
                 "inventory": head_inv,
                 "complete": is_complete,
                 "mode": mode,
-                "selected": sel_ids,
+                "selected": eval_ids,
+                "selected_scope": "candidate_ids.txt (shadow recommendation; dispatched=DISPATCH_FULL_SUITE)" if mode == "shadow" else "selected_ids.txt (dispatched execution set)",
+                "dispatched_count": len(dispatched_ids),
+                "candidate_count": len(candidate_ids),
+                "execution_action": exec_info.get("action"),
+                "expanded_to_full_suite": exec_info.get("expanded_to_full_suite"),
                 "analysis_s": round(float(m3_data["analysis_seconds"]), 6) if m3_data.get("analysis_seconds") is not None else None,
-                "execution_s": est_exec(sel_ids),
+                "execution_s": est_exec(eval_ids),
                 "execution_source": "estimated_from_m4_docker_head_junit_per_test_times",
                 "setup_s": None,
                 "coverage_collection_s": cov_collect_s,
@@ -203,10 +217,14 @@ def main():
             if not is_complete:
                 decs = m3_data.get("decisions") or []
                 run_c = sum(1 for d in decs if d.get("decision") == "RUN")
+                fbk_path_c = sum(1 for d in decs if d.get("decision") == "RUN_FALLBACK" and d.get("fallback_tier") == "PATH_BASED")
+                fbk_full_c = sum(1 for d in decs if d.get("decision") == "RUN_FALLBACK" and d.get("fallback_tier") == "FULL_TEST_SUITE")
                 fbk_c = sum(1 for d in decs if d.get("decision") == "RUN_FALLBACK")
                 skip_c = sum(1 for d in decs if d.get("decision") == "SKIP")
-                sel_in_u = set(sel_ids) & selectable_ids
-                dw_red = round(1 - sum(durs[t] for t in sel_in_u) / tot_sel_dur, 4) if tot_sel_dur > 0 else None
+                cand_in_u = set(candidate_ids) & selectable_ids
+                disp_in_u = set(dispatched_ids) & selectable_ids
+                cand_dw_red = round(1 - sum(durs[t] for t in cand_in_u) / tot_sel_dur, 4) if tot_sel_dur > 0 else None
+                disp_dw_red = round(1 - sum(durs[t] for t in disp_in_u) / tot_sel_dur, 4) if tot_sel_dur > 0 else None
                 partial_rows.append({
                     "fix_id": fid,
                     "arm": f"arm_{arm}",
@@ -214,15 +232,21 @@ def main():
                     "analysis_completeness": m3_data.get("analysis_completeness"),
                     "completeness_reasons": "; ".join(m3_data.get("completeness_reasons") or []),
                     "execution_safe": m3_data.get("execution_safe"),
-                    "execution_action": (m3_data.get("execution") or {}).get("action"),
-                    "execution_reason_codes": ";".join((m3_data.get("execution") or {}).get("reason_codes") or []),
+                    "execution_action": exec_info.get("action"),
+                    "expanded_to_full_suite": exec_info.get("expanded_to_full_suite"),
+                    "execution_reason_codes": ";".join(exec_info.get("reason_codes") or []),
                     "universe_selectable": len(selectable_ids),
-                    "selected_in_universe": len(sel_in_u),
+                    "dispatched_in_universe": len(disp_in_u),
+                    "candidate_in_universe": len(cand_in_u),
                     "decision_RUN": run_c,
-                    "decision_RUN_FALLBACK": fbk_c,
+                    "decision_RUN_FALLBACK_total": fbk_c,
+                    "decision_RUN_FALLBACK_path": fbk_path_c,
+                    "decision_RUN_FALLBACK_full_suite": fbk_full_c,
                     "decision_SKIP": skip_c,
-                    "descriptive_test_reduction": round(1 - len(sel_in_u) / len(selectable_ids), 4),
-                    "descriptive_duration_weighted_reduction": dw_red,
+                    "dispatched_test_reduction": round(1 - len(disp_in_u) / len(selectable_ids), 4),
+                    "dispatched_duration_weighted_reduction": disp_dw_red,
+                    "descriptive_candidate_test_reduction": round(1 - len(cand_in_u) / len(selectable_ids), 4),
+                    "descriptive_candidate_duration_weighted_reduction": cand_dw_red,
                     "analysis_seconds": round(float(m3_data.get("analysis_seconds") or 0.0), 4),
                     "fallback_tier": m3_data.get("fallback_tier"),
                 })
@@ -291,7 +315,8 @@ def main():
             "m3_run": args.m3_run,
             "labels_dir": args.labels_dir,
             "notes": [
-                "Arms C and D have analysis_completeness='partial' in M3 38ae5d6, so complete=False (quarantined in official stie_metrics.py output per P0.2).",
+                f"Arms C and D have analysis_completeness='partial' in M3 {m3_sha[:7]} ({args.m3_run}); they safely expand to DISPATCH_FULL_SUITE for execution and remain complete=False (quarantined in official stie_metrics.py output per P0.2).",
+                "Shadow Arm A expands dispatched selected_ids.txt to DISPATCH_FULL_SUITE; shadow metrics evaluate candidate_ids.txt (identical to M4 dynamic-selection) while recording dispatched_count separately.",
                 "Execution times are estimated from M4 Docker head junit.xml per-test durations (full_suite_s = sum of selectable per-test durations) until M2 executes selected subsets.",
                 "Per-fix single-run Docker overhead (coverage_collection_s, coverage_export_s, db_size_bytes, storage_bytes) is kept separate from M4's 3-repeat paired-timings.csv.",
                 "rerun_cost_s and worker_seconds are N/A (unmeasured).",

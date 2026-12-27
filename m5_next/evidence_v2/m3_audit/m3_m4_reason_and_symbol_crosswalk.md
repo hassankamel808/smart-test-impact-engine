@@ -1,8 +1,8 @@
-# M3 (`38ae5d6`) vs M4 (`1bbf2cc`) Cross-Interface Reason-Code & Symbol Audit (Finding H1)
+# M3 (`a5f4cd7`) vs M4 (`1bbf2cc`) Cross-Interface Reason-Code & Symbol Audit (Finding H1)
 
-- Generated: `2026-12-27T14:20:39+00:00` by `audit_m3_m4_crosswalk.py 1.0.0`
+- Generated: `2026-12-27T16:35:32+00:00` by `audit_m3_m4_crosswalk.py 1.1.0`
 - M4 ref: `origin/m4-review-response` @ `1bbf2cca4c0b793337ba4d8cbffad92c1fc98138`
-- M3 ref: `origin/m3_update` @ `38ae5d69ff0cef3d8d2e9b345df0d19d63884d65` (run `20261224-185541`)
+- M3 ref: `origin/m3_update` @ `a5f4cd7245d1ea79dc1315dcffdb2c17482508eb` (run `20261225-182416`)
 
 ## 1. M4 Four New Reason Values Crosswalk
 
@@ -11,7 +11,7 @@
 | `CHANGED_TEST_FILE` | 241 | 241 | 0 | MATCH |
 | `CHANGED_TEST_DATA` | 7 | 7 | 0 | MATCH |
 | `NEW_TEST_AT_HEAD` | 0 | 13 | 2 | DIFF (M4=0, M3_B=13) |
-| `FULL_SUITE_FALLBACK` | 0 | 0 | 5 | MATCH |
+| `FULL_SUITE_FALLBACK` | 0 | 0 | 6 | MATCH |
 
 ### All Reason Codes Dropped Between M4 `dynamic-selection/` and M3 Arm B
 - **None (0 M4 reason codes dropped across all 5 fixes in M3 Arm B).**

@@ -39,7 +39,7 @@ def main():
     ev_hashes = []
     for root, _, fns in os.walk(OUT):
         for fn in sorted(fns):
-            if fn == "integration_baseline_manifest.json":
+            if fn in ("integration_baseline_manifest.json", ".gitignore"):
                 continue
             fp = os.path.join(root, fn)
             rel = os.path.relpath(fp, OUT).replace("\\", "/")
@@ -77,9 +77,9 @@ def main():
         "tool_versions": {
             "stie_metrics.py": "1.1.0 (31 metric tests + 6 oracle tests = 37/37 logged in test_logs/metrics_and_oracle_pytest.log)",
             "validate_oracle_replay.py": "2.0.0 (strict meta.json, image, restriction, inventory, overlay SHA-256, exit code, and fatal duplicate-ID authentication)",
-            "build_5rev_eval_input.py": "1.0.0",
-            "audit_m3_m4_crosswalk.py": "1.0.0",
-            "validate_live_handoffs.py": "1.0.0",
+            "build_5rev_eval_input.py": "1.1.0",
+            "audit_m3_m4_crosswalk.py": "1.1.0",
+            "validate_live_handoffs.py": "1.1.0 (schema + Finding C2 execution-safety invariants)",
             "stage_d_to_eval_input.py": "1.1.0",
             "stage_d_reconcile.py": "1.1.0",
             "unstable_tests.py": "1.0.0",
@@ -88,7 +88,7 @@ def main():
         "artifact_status": {
             "m2_canonical_restricted_007_009": "VERIFIED (793 pass, 3 skip, 0 observed unstable in 3 restricted repeats; 7,164/7,164 v1 + 2,388/2,388 v2 logged; independent Docker archive load verified)",
             "m4_five_fix_parent_snapshots": "FROZEN by M4 (origin/m4-review-response @ 1bbf2cc); formal Hassan PR approval PENDING; cached-helper alias/callback/dynamic-dispatch blind spot documented",
-            "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/m3_update @ 38ae5d6): 0 per-test field issues, reason/symbol crosswalk completed; Arms C & D QUARANTINED (partial, execution_safe=false while execution.action=DISPATCH_SELECTION); merge-hygiene & CRLF open for M3",
+            "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/m3_update @ a5f4cd7, run 20261225-182416): 20/20 schema + 20/20 execution-safety pass (plan_execution fixed: A/C/D emit DISPATCH_FULL_SUITE + full head inventory; B emits DISPATCH_SELECTION); 100% M3/M4 symbol & reason crosswalk; Arms C & D remain QUARANTINED (analysis_completeness=partial) in official metrics; awaiting M3 contract sign-off & clean merge PR",
             "common_test_oracle_replay": "SPEC v2.0.0 reconciled with M2 run_restricted.sh/stage_revision.sh (Method A staged-in-/out + Method B derived image); validator v2.0.0 hardened; awaiting Hassan L-8 & M2 execution",
             "legacy_stage_d_windows_pilot": "QUARANTINED_SUPPLEMENTARY (11 one-replay labels; NOT canonical oracle; 292+62=354 and 328+204=532 independently verified)",
             "bugsinpy_pilot": "VERIFIED_SUPPLEMENTARY (raw attempt JSONs + 66 trigger logs committed in evidence_v2/bugsinpy/raw/; Bug 12 & 16 black.py exception frames verified; _black_version.py workaround disclosed)",

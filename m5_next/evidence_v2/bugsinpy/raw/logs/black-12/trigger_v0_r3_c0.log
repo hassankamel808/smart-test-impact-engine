@@ -1,0 +1,40 @@
+======================================================================
+ERROR: test_bracket_match (tests.test_black.BlackTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarmohey/.pyenv/versions/3.8.3/lib/python3.8/unittest/mock.py", line 1325, in patched
+    return func(*newargs, **newkeywargs)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/tests/test_black.py", line 459, in test_bracket_match
+    actual = fs(source)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 626, in format_str
+    for current_line in lines.visit(src_node):
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 714, in visit
+    yield from getattr(self, f"visit_{name}", self.visit_default)(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 1454, in visit_default
+    yield from super().visit_default(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 720, in visit_default
+    yield from self.visit(child)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 714, in visit
+    yield from getattr(self, f"visit_{name}", self.visit_default)(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 1495, in visit_stmt
+    yield from self.visit(child)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 714, in visit
+    yield from getattr(self, f"visit_{name}", self.visit_default)(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 1454, in visit_default
+    yield from super().visit_default(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 720, in visit_default
+    yield from self.visit(child)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 714, in visit
+    yield from getattr(self, f"visit_{name}", self.visit_default)(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 1453, in visit_default
+    self.current_line.append(node)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 1029, in append
+    self.bracket_tracker.mark(leaf)
+  File "/home/omarmohey/pilot/work/black-12/v0/black/black.py", line 905, in mark
+    opening_bracket = self.bracket_match.pop((self.depth, leaf.type))
+KeyError: (0, 8)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+FAILED (errors=1)

@@ -1,0 +1,13 @@
+PROJECT_NAME: black
+BUG_ID: 1
+VERSION_ID: 1
+WORK_DIR: /home/omarmohey/pilot/work/black-1/v1
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-1/v1/black'...
+HEAD is now at c0a7582e permits black to run in AWS Lambda: (#1141)
+'/home/omarmohey/pilot/work/black-1/v1/black/black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/1/black.py'
+'/home/omarmohey/pilot/work/black-1/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/1/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-1/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/1/tests/test_black.py'
+HEAD is now at 26c9465a Add Change Log project URL (#1382)

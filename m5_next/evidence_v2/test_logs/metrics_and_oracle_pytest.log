@@ -1,0 +1,53 @@
+﻿timestamp_utc=2026-12-27T14:18:36Z
+base_commit=f4f661705addbde2464357faf1d11021b71f69d4
+python=Python 3.15.2
+pytest=pytest 9.2.0
+---
+command: python -m pytest m5_next/metrics/tests -v -p no:cacheprovider
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\iTECH\black\.venv\Scripts\python.exe
+rootdir: C:\Users\iTECH\stie-m5-upload\m5_next\metrics
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, cov-7.1.0, xdist-3.8.0
+collecting ... collected 37 items
+
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_normal_case_values PASSED [  2%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_amortization_changes_only_end_to_end PASSED [  5%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_missing_labels_gives_na_not_100_percent PASSED [  8%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_empty_label_list_gives_na PASSED [ 10%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_zero_universe_is_not_computed PASSED [ 13%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_incomplete_reference_is_not_computed_and_never_a_pass PASSED [ 16%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_incomplete_arm_is_not_computed PASSED [ 18%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_skipped_and_excluded_tests_are_not_selectable PASSED [ 21%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_selected_id_absent_from_reference_is_not_a_hit PASSED [ 24%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_label_outside_universe_is_flagged_and_left_out_of_the_denominator PASSED [ 27%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_empty_selection_flags_and_gives_no_speedup PASSED [ 29%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_end_to_end_needs_every_component PASSED [ 32%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_explicit_zero_component_is_allowed PASSED [ 35%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_unknown_evidence_and_unstable_counts PASSED [ 37%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_fallback_only_counts_for_enforced_arms PASSED [ 40%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_aggregate_uses_micro_recall_and_wilson PASSED [ 43%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_all_revisions_without_labels_gives_na_recall_not_100 PASSED [ 45%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_paired_comparison_sign_and_counts PASSED [ 48%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_misses_are_listed_individually_and_reviews_are_counted PASSED [ 51%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_cli_end_to_end PASSED [ 54%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_wrong_input_schema_is_rejected PASSED [ 56%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_labels_outside_the_selector_inventory_are_reported_and_still_count_as_misses PASSED [ 59%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_all_labels_outside_inventory_gives_na_for_the_within_inventory_recall PASSED [ 62%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_miss_evidence_pack_suggests_but_never_fills_the_cause PASSED [ 64%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_duration_weighted_reduction_and_missing_duration PASSED [ 67%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_relative_time_saved_reported_separately PASSED [ 70%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_storage_db_rerun_worker_metrics_and_na PASSED [ 72%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_duplicate_ids_reported_and_rejected_in_strict_mode PASSED [ 75%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_duplicate_json_object_keys_detected PASSED [ 78%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_paired_end_to_end_speedup_comparison PASSED [ 81%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_stie_metrics.py::test_stage_d_xml_preserves_error_vs_failure_and_logs_duplicates PASSED [ 83%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_validate_oracle_replay.py::test_authenticated_confirmed_and_exclusions_validate_schema PASSED [ 86%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_validate_oracle_replay.py::test_rejects_wrong_image_digest PASSED [ 89%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_validate_oracle_replay.py::test_rejects_unrestricted_or_wrong_import_source PASSED [ 91%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_validate_oracle_replay.py::test_rejects_tampered_overlay_hash_or_collection_exit_code PASSED [ 94%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_validate_oracle_replay.py::test_rejects_duplicate_node_ids_and_missing_inventory_tests PASSED [ 97%]
+C:\Users\iTECH\stie-m5-upload\m5_next\metrics\tests\test_validate_oracle_replay.py::test_fewer_than_three_authenticated_repeats_marks_unverified PASSED [100%]
+
+============================= 37 passed in 0.96s ==============================
+EXIT_CODE=0

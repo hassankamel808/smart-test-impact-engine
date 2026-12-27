@@ -1,0 +1,77 @@
+﻿timestamp_utc=2026-12-27T14:18:36Z
+base_commit=f4f661705addbde2464357faf1d11021b71f69d4
+python=Python 3.15.2
+pytest=pytest 9.2.0
+---
+command: python -m pytest m5_next/contracts/tests -v -p no:cacheprovider
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\iTECH\black\.venv\Scripts\python.exe
+rootdir: C:\Users\iTECH\stie-m5-upload\m5_next\contracts
+configfile: pytest.ini
+plugins: platformdirs-4.14.5, cov-7.1.0, xdist-3.8.0
+collecting ... collected 61 items
+
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_schema_is_a_valid_json_schema PASSED [  1%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[extension_field.json] PASSED [  3%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[failed_assertion.json] PASSED [  4%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[failed_product_exception.json] PASSED [  6%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[infra_fixture_missing.json] PASSED [  8%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[infra_timeout.json] PASSED [  9%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[partial_crash.json] PASSED [ 11%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[passed.json] PASSED [ 13%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[retry_sequence.json] PASSED [ 14%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[run_scope_collection_error.json] PASSED [ 16%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[selected_run_arm_d.json] PASSED [ 18%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_valid_fixtures_pass[skipped_platform.json] PASSED [ 19%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[bad_sha.json] PASSED [ 21%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[failed_with_infra_class.json] PASSED [ 22%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[failed_without_failure.json] PASSED [ 24%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[infra_with_assertion_class.json] PASSED [ 26%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[missing_outcome.json] PASSED [ 27%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[negative_duration.json] PASSED [ 29%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[partial_status_with_passed_outcome.json] PASSED [ 31%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[partial_without_reason.json] PASSED [ 32%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[passed_with_failure.json] PASSED [ 34%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[retry_without_previous.json] PASSED [ 36%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[skipped_without_skip.json] PASSED [ 37%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[test_scope_without_test_id.json] PASSED [ 39%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[unprefixed_extra_field.json] PASSED [ 40%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_invalid_fixtures_fail_for_the_expected_reason[wrong_schema_version.json] PASSED [ 42%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_every_invalid_fixture_has_an_expectation PASSED [ 44%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_each_required_outcome_has_a_valid_fixture[passed] PASSED [ 45%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_each_required_outcome_has_a_valid_fixture[failed] PASSED [ 47%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_each_required_outcome_has_a_valid_fixture[skipped] PASSED [ 49%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_each_required_outcome_has_a_valid_fixture[infrastructure_error] PASSED [ 50%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_each_required_outcome_has_a_valid_fixture[partial] PASSED [ 52%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_retry_sequence_keeps_both_attempts_and_passes_collection_checks PASSED [ 54%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_duplicate_attempt_id_is_detected PASSED [ 55%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_broken_retry_chain_is_detected PASSED [ 57%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_retry_gap_is_detected PASSED [ 59%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_missing_repeat_is_reported_not_passed PASSED [ 60%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_contract.py::test_schema_version_alone_is_not_enough PASSED [ 62%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_valid_fixtures_pass_v1_and_fail_v2[m2_real_passed.json] PASSED [ 63%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_valid_fixtures_pass_v1_and_fail_v2[m2_real_skipped.json] PASSED [ 65%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_valid_fixtures_pass_v1_and_fail_v2[synthetic_error.json] PASSED [ 67%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_valid_fixtures_pass_v1_and_fail_v2[synthetic_failed.json] PASSED [ 68%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_valid_fixtures_pass_v1_and_fail_v2[synthetic_missing.json] PASSED [ 70%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[extra_field.json] PASSED [ 72%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[failed_without_signature.json] PASSED [ 73%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[missing_with_duration.json] PASSED [ 75%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[passed_with_signature.json] PASSED [ 77%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[short_sha.json] PASSED [ 78%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[skipped_without_reason.json] PASSED [ 80%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_invalid_fixtures_fail[unknown_outcome.json] PASSED [ 81%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_adapter_output_is_valid_2_0_0_and_keeps_original_outcome[m2_real_passed.json] PASSED [ 83%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_adapter_output_is_valid_2_0_0_and_keeps_original_outcome[m2_real_skipped.json] PASSED [ 85%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_adapter_output_is_valid_2_0_0_and_keeps_original_outcome[synthetic_error.json] PASSED [ 86%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_adapter_output_is_valid_2_0_0_and_keeps_original_outcome[synthetic_failed.json] PASSED [ 88%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_adapter_output_is_valid_2_0_0_and_keeps_original_outcome[synthetic_missing.json] PASSED [ 90%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_attempt_v1_and_adapter.py::test_v1_collection_checks_flag_duplicates_and_missing PASSED [ 91%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_fault_labels_contract.py::test_valid_synthetic_confirmed_fixture_passes PASSED [ 93%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_fault_labels_contract.py::test_single_replay_cannot_be_marked_confirmed PASSED [ 95%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_fault_labels_contract.py::test_non_pytest_node_id_rejected PASSED [ 96%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_fault_labels_contract.py::test_missing_image_digest_or_short_sha_rejected PASSED [ 98%]
+C:\Users\iTECH\stie-m5-upload\m5_next\contracts\tests\test_fault_labels_contract.py::test_unverified_status_allowed_with_fewer_than_three_runs PASSED [100%]
+
+============================= 61 passed in 1.25s ==============================
+EXIT_CODE=0

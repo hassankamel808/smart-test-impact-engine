@@ -1,0 +1,15 @@
+PROJECT_NAME: black
+BUG_ID: 12
+VERSION_ID: 1
+WORK_DIR: /home/omarmohey/pilot/work/black-12/v1
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-12/v1/black'...
+HEAD is now at b53cb947 fix bracket match bug (#470)
+'/home/omarmohey/pilot/work/black-12/v1/black/black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/12/black.py'
+'/home/omarmohey/pilot/work/black-12/v1/black/tests/data/bracketmatch.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/12/tests/data/bracketmatch.py'
+'/home/omarmohey/pilot/work/black-12/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/12/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-12/v1/black/tests/data/bracketmatch.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/12/tests/data/bracketmatch.py'
+'/home/omarmohey/pilot/work/black-12/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/12/tests/test_black.py'
+HEAD is now at 8b340e21 wrap atoms in invisible parens to split adjacent strings (#463)

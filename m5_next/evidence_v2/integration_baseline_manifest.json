@@ -1,6 +1,6 @@
 {
   "schema": "stie-integration-baseline-manifest/1.1.0",
-  "generated_utc": "2026-12-27T14:21:18+00:00",
+  "generated_utc": "2026-12-27T16:37:26+00:00",
   "owner": "M5 (Omar Mohey)",
   "hashing_policy": {
     "text_files": "lf_normalized_utf8 (CRLF normalized to LF before SHA-256 and byte-length calculation so Linux and Windows checkouts produce identical digests)",
@@ -8,10 +8,10 @@
     "self_excluded": "integration_baseline_manifest.json"
   },
   "source_commits": {
-    "m5_evidence_base": "f4f661705addbde2464357faf1d11021b71f69d4",
+    "m5_evidence_base": "466fb0e019295245638d25672d4232dc6be8bd83",
     "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
     "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
-    "m3_update_current_branch": "38ae5d69ff0cef3d8d2e9b345df0d19d63884d65",
+    "m3_update_current_branch": "a5f4cd7245d1ea79dc1315dcffdb2c17482508eb",
     "m3_historical_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
     "m4_review_response_frozen_branch": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
     "black_pinned_baseline": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
@@ -29,9 +29,9 @@
   "tool_versions": {
     "stie_metrics.py": "1.1.0 (31 metric tests + 6 oracle tests = 37/37 logged in test_logs/metrics_and_oracle_pytest.log)",
     "validate_oracle_replay.py": "2.0.0 (strict meta.json, image, restriction, inventory, overlay SHA-256, exit code, and fatal duplicate-ID authentication)",
-    "build_5rev_eval_input.py": "1.0.0",
-    "audit_m3_m4_crosswalk.py": "1.0.0",
-    "validate_live_handoffs.py": "1.0.0",
+    "build_5rev_eval_input.py": "1.1.0",
+    "audit_m3_m4_crosswalk.py": "1.1.0",
+    "validate_live_handoffs.py": "1.1.0 (schema + Finding C2 execution-safety invariants)",
     "stage_d_to_eval_input.py": "1.1.0",
     "stage_d_reconcile.py": "1.1.0",
     "unstable_tests.py": "1.0.0",
@@ -40,7 +40,7 @@
   "artifact_status": {
     "m2_canonical_restricted_007_009": "VERIFIED (793 pass, 3 skip, 0 observed unstable in 3 restricted repeats; 7,164/7,164 v1 + 2,388/2,388 v2 logged; independent Docker archive load verified)",
     "m4_five_fix_parent_snapshots": "FROZEN by M4 (origin/m4-review-response @ 1bbf2cc); formal Hassan PR approval PENDING; cached-helper alias/callback/dynamic-dispatch blind spot documented",
-    "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/m3_update @ 38ae5d6): 0 per-test field issues, reason/symbol crosswalk completed; Arms C & D QUARANTINED (partial, execution_safe=false while execution.action=DISPATCH_SELECTION); merge-hygiene & CRLF open for M3",
+    "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/m3_update @ a5f4cd7, run 20261225-182416): 20/20 schema + 20/20 execution-safety pass (plan_execution fixed: A/C/D emit DISPATCH_FULL_SUITE + full head inventory; B emits DISPATCH_SELECTION); 100% M3/M4 symbol & reason crosswalk; Arms C & D remain QUARANTINED (analysis_completeness=partial) in official metrics; awaiting M3 contract sign-off & clean merge PR",
     "common_test_oracle_replay": "SPEC v2.0.0 reconciled with M2 run_restricted.sh/stage_revision.sh (Method A staged-in-/out + Method B derived image); validator v2.0.0 hardened; awaiting Hassan L-8 & M2 execution",
     "legacy_stage_d_windows_pilot": "QUARANTINED_SUPPLEMENTARY (11 one-replay labels; NOT canonical oracle; 292+62=354 and 328+204=532 independently verified)",
     "bugsinpy_pilot": "VERIFIED_SUPPLEMENTARY (raw attempt JSONs + 66 trigger logs committed in evidence_v2/bugsinpy/raw/; Bug 12 & 16 black.py exception frames verified; _black_version.py workaround disclosed)",
@@ -48,7 +48,7 @@
     "joint_miss_review": "NOT STARTED (tooling ready; blocked on canonical oracle labels & M3 dispatch closure)",
     "m1_cli_html_handoff": "PENDING formal M1 assignment & Step 16 (5/5 M5->M1 consumer schema checks logged)"
   },
-  "evidence_v2_file_count": 147,
+  "evidence_v2_file_count": 148,
   "evidence_v2_files": [
     {
       "path": "PRODUCER_CONSUMER_COMPATIBILITY_MATRIX.md",
@@ -59,8 +59,8 @@
     {
       "path": "STEPS_1_TO_17_STATUS.md",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 6906,
-      "sha256": "e337e928ef51773fca728c625d16e35d1c99bc8c149d445bf4ec29d38d30b4e7"
+      "bytes": 7394,
+      "sha256": "9a8b9c755dc748f97c8bfd4b19c6c0a0907e1d5aacf7c6e024e981741a6de64b"
     },
     {
       "path": "m2_docker_image_verification.md",
@@ -683,32 +683,32 @@
     {
       "path": "integrated_5rev_pre_oracle/arm_summary.csv",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 4995,
-      "sha256": "7234cb9534f524f0fb6a0854127eebe2fb790bd682d257ebdf33f8e624913e6b"
+      "bytes": 4565,
+      "sha256": "c67434201b0c29592b0e30ed142b0a3f788c2cdd7220194ffaec5256b293fd68"
     },
     {
       "path": "integrated_5rev_pre_oracle/eval_input_5rev_pre_oracle.json",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 4967786,
-      "sha256": "5be898d12e7fe4d226d813201b70152958b5c7761dad560691e86b40b7db4e29"
+      "bytes": 5021059,
+      "sha256": "a434f582f25ae05809f2ed05bdcec71637692bb01a3dca2aa6a37d60b4c445b4"
     },
     {
       "path": "integrated_5rev_pre_oracle/integrated_metrics.csv",
       "hash_mode": "lf_normalized_utf8",
       "bytes": 23450,
-      "sha256": "144a9845f63c98644389bdbe5fee454f4f72846cf9a71c263fb5b068d0cee36e"
+      "sha256": "623c2c41a329e86be833a3cfbac031cc739d3339aee82bc01c56a0bc0d38d70d"
     },
     {
-      "path": "integrated_5rev_pre_oracle/m3_38ae5d6_partial_arms_descriptive.csv",
+      "path": "integrated_5rev_pre_oracle/m3_a5f4cd7_partial_arms_descriptive.csv",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 2255,
-      "sha256": "babd82f68f9fba8aa2956a663ff72b554ada3f678c64a3159510d760c537660c"
+      "bytes": 3113,
+      "sha256": "adaeb2f4805cdd2113af260ebcbdffe48509ea0720fddb2e796516a34fc41f09"
     },
     {
       "path": "integrated_5rev_pre_oracle/metrics_run.json",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 2142,
-      "sha256": "92176fa733115e9a7d430457fbe8e8871ca93aed46d91a4798c93b1d8b082371"
+      "bytes": 2282,
+      "sha256": "5ac4076daab31e459578825353e01ad9bf097efad0954b973a677cc337c58130"
     },
     {
       "path": "integrated_5rev_pre_oracle/misses_prefill.csv",
@@ -719,8 +719,8 @@
     {
       "path": "integrated_5rev_pre_oracle/paired_comparisons.csv",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 1454,
-      "sha256": "fefe620e8f75d4dabc09db7900ac70c5cfbeb873fff5757bbc4d18d047099681"
+      "bytes": 1125,
+      "sha256": "a577c9506674d0bbba399578e7715571b491a355be401edffe05a7569ff97394"
     },
     {
       "path": "m3_audit/m3_5x4_audit_report.md",
@@ -743,26 +743,32 @@
     {
       "path": "m3_audit/m3_m4_reason_and_symbol_crosswalk.json",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 7549,
-      "sha256": "8798295fc4ec263ba89f3a60accfe5ed4fa56099f9eefa57c29ccfddff4770ff"
+      "bytes": 7653,
+      "sha256": "acb30269e85352546f7fb6020a73986949f352ad598e13cdbadefb56e083349c"
     },
     {
       "path": "m3_audit/m3_m4_reason_and_symbol_crosswalk.md",
       "hash_mode": "lf_normalized_utf8",
       "bytes": 1974,
-      "sha256": "1f734cd01d6447bfa7f5228557010a0e43d37934932ffffd78112e8008017f1b"
+      "sha256": "056437e5d1a278bbce6cee1395d99f5ba7dbc4a9a5963db412bfacda46916565"
     },
     {
       "path": "m3_audit/m3_update_38ae5d6_audit.md",
       "hash_mode": "lf_normalized_utf8",
-      "bytes": 2559,
-      "sha256": "832abf98f290fbf1d4ca5cc10a4be6747b5f5118e5840e4f6fb681958cbc527d"
+      "bytes": 2932,
+      "sha256": "1829203c0bfe1cc43df922fc2bd5e6b99b1344dbb2ba133d776f8a0dbc2e08fd"
     },
     {
       "path": "m3_audit/m3_update_63e828c_audit.md",
       "hash_mode": "lf_normalized_utf8",
       "bytes": 2456,
       "sha256": "b93fb0f1fd531143f96f1a2599633dc43f34d63ba1e2a50b75b664101e135b36"
+    },
+    {
+      "path": "m3_audit/m3_update_a5f4cd7_audit.md",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 5890,
+      "sha256": "36e4697d991f0c7fc26d2d92b01e836c118988c1e145eff72dde5be6d520a4e1"
     },
     {
       "path": "oracle_spec/ORACLE_REPLAY_SPEC.md",
@@ -922,9 +928,9 @@
     },
     {
       "path": "test_logs/m3_m4_m1_live_handoff_validation.log",
-      "hash_mode": "raw_binary",
-      "bytes": 4396,
-      "sha256": "a75a76dff7bcaaee89c735268cd613c9a7b2c638b895f7f6cbba5342217d5de4"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 4369,
+      "sha256": "f70284ac0a06701a61aab39ae33cbd6fae99fe300249f8b9344eaff8eb94484b"
     },
     {
       "path": "test_logs/metrics_and_oracle_pytest.log",

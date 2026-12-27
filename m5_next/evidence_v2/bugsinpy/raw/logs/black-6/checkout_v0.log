@@ -1,0 +1,12 @@
+PROJECT_NAME: black
+BUG_ID: 6
+VERSION_ID: 0
+WORK_DIR: /home/omarmohey/pilot/work/black-6/v0
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-6/v0/black'...
+HEAD is now at f8617f97 Add support for always tokenizing async/await as keywords
+'/home/omarmohey/pilot/work/black-6/v0/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/6/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-6/v0/black/tests/data/comment_after_escaped_newline.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/6/tests/data/comment_after_escaped_newline.py'
+HEAD is now at 8c8adedc acks += revfried

@@ -1,0 +1,12 @@
+PROJECT_NAME: black
+BUG_ID: 4
+VERSION_ID: 0
+WORK_DIR: /home/omarmohey/pilot/work/black-4/v0
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-4/v0/black'...
+HEAD is now at c7495b9a Fix unstable format involving backslash + whitespace at beginning of file (#948)
+'/home/omarmohey/pilot/work/black-4/v0/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/4/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-4/v0/black/tests/data/beginning_backslash.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/4/tests/data/beginning_backslash.py'
+HEAD is now at 65ea568e Remove unnecessary if-statement in maybe_make_parens_invisible_in_atom (#964)

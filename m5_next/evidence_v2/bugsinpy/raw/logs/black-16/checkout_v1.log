@@ -1,0 +1,13 @@
+PROJECT_NAME: black
+BUG_ID: 16
+VERSION_ID: 1
+WORK_DIR: /home/omarmohey/pilot/work/black-16/v1
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-16/v1/black'...
+HEAD is now at 42a3fe53 Ignore symbolic links pointing outside of the root directory (#339)
+'/home/omarmohey/pilot/work/black-16/v1/black/black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/16/black.py'
+'/home/omarmohey/pilot/work/black-16/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/16/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-16/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/16/tests/test_black.py'
+HEAD is now at fb34c9e1 Remove reference to deprecated Visual Studio Code extension (#343)

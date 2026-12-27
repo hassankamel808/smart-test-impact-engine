@@ -1,0 +1,16 @@
+PROJECT_NAME: black
+BUG_ID: 15
+VERSION_ID: 1
+WORK_DIR: /home/omarmohey/pilot/work/black-15/v1
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-15/v1/black'...
+HEAD is now at df2ae3bb Use the separate pass for `# fmt: off` on all code
+'/home/omarmohey/pilot/work/black-15/v1/black/README.md' -> '/home/omarmohey/BugsInPy/projects/black/bugs/15/README.md'
+'/home/omarmohey/pilot/work/black-15/v1/black/black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/15/black.py'
+'/home/omarmohey/pilot/work/black-15/v1/black/tests/data/fmtonoff2.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/15/tests/data/fmtonoff2.py'
+'/home/omarmohey/pilot/work/black-15/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/15/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-15/v1/black/tests/data/fmtonoff2.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/15/tests/data/fmtonoff2.py'
+'/home/omarmohey/pilot/work/black-15/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/15/tests/test_black.py'
+HEAD is now at 8a8c5825 Support `# fmt: off/on` pairs within brackets

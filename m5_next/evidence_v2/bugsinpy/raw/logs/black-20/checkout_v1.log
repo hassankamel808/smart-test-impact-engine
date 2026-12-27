@@ -1,0 +1,14 @@
+PROJECT_NAME: black
+BUG_ID: 20
+VERSION_ID: 1
+WORK_DIR: /home/omarmohey/pilot/work/black-20/v1
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-20/v1/black'...
+HEAD is now at 06e95b1e Show full path on diffs
+'/home/omarmohey/pilot/work/black-20/v1/black/README.md' -> '/home/omarmohey/BugsInPy/projects/black/bugs/20/README.md'
+'/home/omarmohey/pilot/work/black-20/v1/black/black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/20/black.py'
+'/home/omarmohey/pilot/work/black-20/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/20/tests/test_black.py'
+'/home/omarmohey/pilot/work/black-20/v1/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/20/tests/test_black.py'
+HEAD is now at 2e52a2b3 acks += csurfer

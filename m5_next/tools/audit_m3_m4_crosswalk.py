@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-interface audit of M4 (1bbf2cc) vs M3 (38ae5d6): reason codes & changed symbols (H1).
+"""Cross-interface audit of M4 (1bbf2cc) vs M3 (origin/m3_update): reason codes & changed symbols (H1).
 
 Checks:
  1. All four new M4 reason values (CHANGED_TEST_FILE, CHANGED_TEST_DATA, NEW_TEST_AT_HEAD,
@@ -18,7 +18,7 @@ import os
 import re
 import subprocess
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 M4_NEW_REASONS = ("CHANGED_TEST_FILE", "CHANGED_TEST_DATA", "NEW_TEST_AT_HEAD", "FULL_SUITE_FALLBACK")
 
 
@@ -74,7 +74,7 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--m4-ref", default="origin/m4-review-response")
     ap.add_argument("--m3-ref", default="origin/m3_update")
-    ap.add_argument("--m3-run", default="20261224-185541")
+    ap.add_argument("--m3-run", default="20261225-182416")
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
 
@@ -177,7 +177,7 @@ def main():
 
     # Markdown summary
     md = [
-        "# M3 (`38ae5d6`) vs M4 (`1bbf2cc`) Cross-Interface Reason-Code & Symbol Audit (Finding H1)",
+        f"# M3 (`{m3_sha[:7]}`) vs M4 (`{m4_sha[:7]}`) Cross-Interface Reason-Code & Symbol Audit (Finding H1)",
         "",
         f"- Generated: `{report_json['generated_utc']}` by `audit_m3_m4_crosswalk.py {VERSION}`",
         f"- M4 ref: `{args.m4_ref}` @ `{m4_sha}`",

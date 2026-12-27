@@ -1,0 +1,2 @@
+# Override root *.log ignore so committed M5 execution & BugsInPy raw logs are tracked by git.
+!*.log

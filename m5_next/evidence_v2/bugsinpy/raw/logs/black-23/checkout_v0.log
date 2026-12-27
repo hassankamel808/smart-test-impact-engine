@@ -1,0 +1,12 @@
+PROJECT_NAME: black
+BUG_ID: 23
+VERSION_ID: 0
+WORK_DIR: /home/omarmohey/pilot/work/black-23/v0
+https://github.com/psf/black
+github_url="https://github.com/psf/black"
+status="OK" 
+Cloning into '/home/omarmohey/pilot/work/black-23/v0/black'...
+HEAD is now at 6316e293 Automatic detection of deprecated Python 2 forms of print and exec
+'/home/omarmohey/pilot/work/black-23/v0/black/tests/python2.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/23/tests/python2.py'
+'/home/omarmohey/pilot/work/black-23/v0/black/tests/test_black.py' -> '/home/omarmohey/BugsInPy/projects/black/bugs/23/tests/test_black.py'
+HEAD is now at 8de552eb Only return exit code 1 when --check is used

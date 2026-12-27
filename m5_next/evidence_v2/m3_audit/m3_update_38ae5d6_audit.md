@@ -1,4 +1,7 @@
-# Audit of M3 `m3_update` (`38ae5d6`) — Follow-up to Step 9
+# Audit of M3 `m3_update` (`38ae5d6`) — HISTORICAL (Superseded by `m3_update_a5f4cd7_audit.md`)
+
+> [!NOTE]
+> Superseded on `2026-12-27` by `m3_update_a5f4cd7_audit.md` (`origin/m3_update` @ `a5f4cd7`, run `20261225-182416`), in which M3 fixed the `plan_execution` safety bug (`DISPATCH_FULL_SUITE` + `expanded_to_full_suite: true` on all unsafe/incomplete arms) and removed three zip archives. Retained as historical audit evidence.
 
 - Audited: `2026-12-25` (read-only against `origin/m3_update` @ `38ae5d6`, evaluation run `experiments/m3/evaluation/20261224-185541/`, M4 frozen baseline `origin/m4-review-response` @ `1bbf2cc`).
 - Schema version emitted: `m3-selection/2-draft`.

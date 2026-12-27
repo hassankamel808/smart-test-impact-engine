@@ -1,0 +1,18 @@
+======================================================================
+FAIL: test_python37 (tests.test_black.BlackTestCase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarmohey/.pyenv/versions/3.8.3/lib/python3.8/unittest/mock.py", line 1325, in patched
+    return func(*newargs, **newkeywargs)
+  File "/home/omarmohey/pilot/work/black-6/v0/black/tests/test_black.py", line 533, in test_python37
+    self.invokeBlack([str(source_path), "--target-version", "py36"], exit_code=123)
+  File "/home/omarmohey/pilot/work/black-6/v0/black/tests/test_black.py", line 168, in invokeBlack
+    self.assertEqual(result.exit_code, exit_code, msg=runner.stderr_bytes.decode())
+AssertionError: 0 != 123 : All done! ✨ 🍰 ✨
+1 file left unchanged.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+FAILED (failures=1)
