@@ -1,0 +1,27 @@
+{
+    "repository": "black",
+    "base_ref": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+    "head_ref": "4799e3405c070545855722647cbc965eb527b41e",
+    "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+    "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+    "changed_files": [
+        {
+            "file": "CHANGES.md",
+            "status": "modified"
+        },
+        {
+            "file": "src/black/trans.py",
+            "status": "modified"
+        },
+        {
+            "file": "tests/data/cases/preview_long_strings__regression.py",
+            "status": "modified"
+        }
+    ],
+    "summary": {
+        "modified": 3,
+        "added": 0,
+        "deleted": 0,
+        "renamed": 0
+    }
+}

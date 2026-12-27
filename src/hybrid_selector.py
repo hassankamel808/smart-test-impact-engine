@@ -1167,38 +1167,60 @@ def build_decisions(
 # 15b. EXECUTION HANDOFF
 # =========================================================
 
+
 def plan_execution(policy, safe, candidates, inventory, verified, blocker):
     """
-    Dispatch a safe selection as it is. An unsafe one is never dispatched as
-    a selection: the policy either refuses it or runs the verified full suite.
+    Never dispatch a partial candidate list when execution is unsafe.
+
+    Safe selection:
+        DISPATCH_SELECTION
+
+    Unsafe selection:
+        full-suite policy + verified inventory -> DISPATCH_FULL_SUITE
+        otherwise -> REFUSE
     """
 
     if blocker:
         return "REFUSE", [], [blocker]
 
-    if not safe and policy == "refuse":
-        return "REFUSE", [], ["INCOMPLETE_EVIDENCE"]
+    if policy not in INCOMPLETE_POLICIES:
+        return "REFUSE", [], ["INVALID_INCOMPLETE_POLICY"]
 
-    if not inventory or not verified:
+    inventory_ids = set(inventory or [])
+    candidate_ids = set(candidates or [])
+
+    if not inventory_ids or not verified:
         return "REFUSE", [], ["NO_VERIFIED_HEAD_INVENTORY"]
 
-    if not safe:
-        return "DISPATCH_FULL_SUITE", sorted(inventory), ["FULL_SUITE_FALLBACK"]
-
-    if not candidates:
-        return "REFUSE", [], ["EMPTY_CANDIDATE_SELECTION"]
-
-    candidate_ids = set(candidates)
-    inventory_ids = set(inventory)
+    if len(candidates or []) != len(candidate_ids):
+        return "REFUSE", [], ["DUPLICATE_CANDIDATE_IDS"]
 
     invalid_tests = candidate_ids - inventory_ids
 
     if invalid_tests:
         return "REFUSE", [], ["CANDIDATES_OUTSIDE_HEAD_INVENTORY"]
 
-    # A fallback that filled the whole suite must be labelled as one.
+    # Unsafe evidence must NEVER dispatch a partial selection.
+    if not safe:
+        if policy == "refuse":
+            return "REFUSE", [], ["INCOMPLETE_EVIDENCE"]
+
+        return (
+            "DISPATCH_FULL_SUITE",
+            sorted(inventory_ids),
+            ["INCOMPLETE_SELECTION_EXPANDED_TO_FULL_SUITE"],
+        )
+
+    if not candidate_ids:
+        return "REFUSE", [], ["EMPTY_CANDIDATE_SELECTION"]
+
+    # A complete candidate set equal to the inventory is a full-suite run.
     if candidate_ids == inventory_ids:
-        return "DISPATCH_FULL_SUITE", sorted(inventory), ["FULL_SUITE_FALLBACK"]
+        return (
+            "DISPATCH_FULL_SUITE",
+            sorted(inventory_ids),
+            ["SELECTED_CANDIDATES_EQUAL_HEAD_INVENTORY"],
+        )
 
     return (
         "DISPATCH_SELECTION",
