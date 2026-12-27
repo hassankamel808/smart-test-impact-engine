@@ -1,0 +1,270 @@
+{
+  "generated_utc": "2026-12-27T14:20:39+00:00",
+  "tool": "audit_m3_m4_crosswalk.py 1.0.0",
+  "m4_sha": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
+  "m3_sha": "38ae5d69ff0cef3d8d2e9b345df0d19d63884d65",
+  "m3_run": "20261224-185541",
+  "m4_new_reasons_in_m3_source_occurrences": {
+    "CHANGED_TEST_FILE": 0,
+    "CHANGED_TEST_DATA": 0,
+    "NEW_TEST_AT_HEAD": 2,
+    "FULL_SUITE_FALLBACK": 5
+  },
+  "m4_reason_counts_all_5_fixes": {
+    "CHANGED_TEST_FILE": 241,
+    "COVERED_CHANGED_CODE": 920,
+    "NO_TRUSTED_FOOTPRINT": 32,
+    "CHANGED_TEST_DATA": 7,
+    "COVERED_CHANGED_FILE": 27
+  },
+  "m3_arm_reason_counts": {
+    "A": {
+      "NO_SELECTING_EVIDENCE": 2704,
+      "CHANGED_TEST_FILE": 241,
+      "COVERED_CHANGED_CODE": 920,
+      "NO_TRUSTED_FOOTPRINT": 35,
+      "NEW_TEST_AT_HEAD": 13,
+      "CHANGED_TEST_DATA": 7,
+      "COVERED_CHANGED_FILE": 27
+    },
+    "B": {
+      "NO_SELECTING_EVIDENCE": 2704,
+      "CHANGED_TEST_FILE": 241,
+      "COVERED_CHANGED_CODE": 920,
+      "NO_TRUSTED_FOOTPRINT": 35,
+      "NEW_TEST_AT_HEAD": 13,
+      "CHANGED_TEST_DATA": 7,
+      "COVERED_CHANGED_FILE": 27
+    },
+    "C": {
+      "NO_SELECTING_EVIDENCE": 1288,
+      "STATIC_DEPENDENCY": 2491,
+      "CHANGED_TEST_FILE": 335,
+      "COVERED_CHANGED_CODE": 920,
+      "NO_TRUSTED_FOOTPRINT": 35,
+      "NEW_TEST_AT_HEAD": 13,
+      "CHANGED_TEST_DATA": 8,
+      "COVERED_CHANGED_FILE": 27
+    },
+    "D": {
+      "NO_SELECTING_EVIDENCE": 593,
+      "STATIC_DEPENDENCY": 2491,
+      "CHANGED_TEST_FILE": 335,
+      "PATH_BASED_FALLBACK": 2810,
+      "COVERED_CHANGED_CODE": 920,
+      "NO_TRUSTED_FOOTPRINT": 35,
+      "NEW_TEST_AT_HEAD": 13,
+      "CHANGED_TEST_DATA": 8,
+      "COVERED_CHANGED_FILE": 27
+    }
+  },
+  "per_fix_reason_preservation": [
+    {
+      "fix_id": "fix-5687",
+      "m4_reasons": {
+        "CHANGED_TEST_FILE": 228,
+        "COVERED_CHANGED_CODE": 17,
+        "NO_TRUSTED_FOOTPRINT": 4,
+        "CHANGED_TEST_DATA": 4
+      },
+      "m4_reasons_dropped_in_m3_arm_B": {}
+    },
+    {
+      "fix_id": "fix-5619",
+      "m4_reasons": {
+        "COVERED_CHANGED_CODE": 506,
+        "NO_TRUSTED_FOOTPRINT": 7,
+        "COVERED_CHANGED_FILE": 27,
+        "CHANGED_TEST_DATA": 2
+      },
+      "m4_reasons_dropped_in_m3_arm_B": {}
+    },
+    {
+      "fix_id": "fix-5666",
+      "m4_reasons": {
+        "COVERED_CHANGED_CODE": 31,
+        "NO_TRUSTED_FOOTPRINT": 7
+      },
+      "m4_reasons_dropped_in_m3_arm_B": {}
+    },
+    {
+      "fix_id": "fix-5683",
+      "m4_reasons": {
+        "NO_TRUSTED_FOOTPRINT": 7,
+        "COVERED_CHANGED_CODE": 90,
+        "CHANGED_TEST_FILE": 13
+      },
+      "m4_reasons_dropped_in_m3_arm_B": {}
+    },
+    {
+      "fix_id": "fix-5686",
+      "m4_reasons": {
+        "COVERED_CHANGED_CODE": 276,
+        "NO_TRUSTED_FOOTPRINT": 7,
+        "CHANGED_TEST_DATA": 1
+      },
+      "m4_reasons_dropped_in_m3_arm_B": {}
+    }
+  ],
+  "symbol_comparisons": [
+    {
+      "fix_id": "fix-5687",
+      "m3_changed_symbols_raw_keys": [
+        "base_commit",
+        "files",
+        "head_commit",
+        "schema_version"
+      ],
+      "m3_changed_symbols_count": 1,
+      "m3_changed_classes": [],
+      "m3_module_level_changed_files": [],
+      "m4_changed_functions_count": 1,
+      "m3_symbols": [
+        "src/black/strings.py:fix_multiline_docstring"
+      ],
+      "m4_functions": [
+        "src/black/strings.py:fix_multiline_docstring"
+      ],
+      "m4_file_level_fallback": [],
+      "exact_overlap": [
+        "src/black/strings.py:fix_multiline_docstring"
+      ],
+      "only_in_m3": [],
+      "only_in_m4": []
+    },
+    {
+      "fix_id": "fix-5619",
+      "m3_changed_symbols_raw_keys": [
+        "base_commit",
+        "files",
+        "head_commit",
+        "schema_version"
+      ],
+      "m3_changed_symbols_count": 3,
+      "m3_changed_classes": [
+        "src/black/mode.py:Feature"
+      ],
+      "m3_module_level_changed_files": [
+        "src/black/mode.py"
+      ],
+      "m4_changed_functions_count": 3,
+      "m3_symbols": [
+        "src/black/__init__.py:_format_str_once",
+        "src/black/__init__.py:get_features_used",
+        "src/black/linegen.py:maybe_make_parens_invisible_in_atom"
+      ],
+      "m4_functions": [
+        "src/black/__init__.py:_format_str_once",
+        "src/black/__init__.py:get_features_used",
+        "src/black/linegen.py:maybe_make_parens_invisible_in_atom"
+      ],
+      "m4_file_level_fallback": [
+        {
+          "file": "src/black/mode.py",
+          "cause": "change outside any function body (module, class, decorator or def line)"
+        }
+      ],
+      "exact_overlap": [
+        "src/black/__init__.py:_format_str_once",
+        "src/black/__init__.py:get_features_used",
+        "src/black/linegen.py:maybe_make_parens_invisible_in_atom"
+      ],
+      "only_in_m3": [],
+      "only_in_m4": []
+    },
+    {
+      "fix_id": "fix-5666",
+      "m3_changed_symbols_raw_keys": [
+        "base_commit",
+        "files",
+        "head_commit",
+        "schema_version"
+      ],
+      "m3_changed_symbols_count": 1,
+      "m3_changed_classes": [
+        "src/black/trans.py:StringParenStripper"
+      ],
+      "m3_module_level_changed_files": [],
+      "m4_changed_functions_count": 1,
+      "m3_symbols": [
+        "src/black/trans.py:StringParenStripper.do_match"
+      ],
+      "m4_functions": [
+        "src/black/trans.py:StringParenStripper.do_match"
+      ],
+      "m4_file_level_fallback": [],
+      "exact_overlap": [
+        "src/black/trans.py:StringParenStripper.do_match"
+      ],
+      "only_in_m3": [],
+      "only_in_m4": []
+    },
+    {
+      "fix_id": "fix-5683",
+      "m3_changed_symbols_raw_keys": [
+        "base_commit",
+        "files",
+        "head_commit",
+        "schema_version"
+      ],
+      "m3_changed_symbols_count": 1,
+      "m3_changed_classes": [],
+      "m3_module_level_changed_files": [],
+      "m4_changed_functions_count": 1,
+      "m3_symbols": [
+        "src/black/__init__.py:format_cell"
+      ],
+      "m4_functions": [
+        "src/black/__init__.py:format_cell"
+      ],
+      "m4_file_level_fallback": [],
+      "exact_overlap": [
+        "src/black/__init__.py:format_cell"
+      ],
+      "only_in_m3": [],
+      "only_in_m4": []
+    },
+    {
+      "fix_id": "fix-5686",
+      "m3_changed_symbols_raw_keys": [
+        "base_commit",
+        "files",
+        "head_commit",
+        "schema_version"
+      ],
+      "m3_changed_symbols_count": 1,
+      "m3_changed_classes": [],
+      "m3_module_level_changed_files": [],
+      "m4_changed_functions_count": 1,
+      "m3_symbols": [
+        "src/black/lines.py:can_omit_invisible_parens"
+      ],
+      "m4_functions": [
+        "src/black/lines.py:can_omit_invisible_parens"
+      ],
+      "m4_file_level_fallback": [],
+      "exact_overlap": [
+        "src/black/lines.py:can_omit_invisible_parens"
+      ],
+      "only_in_m3": [],
+      "only_in_m4": []
+    }
+  ],
+  "m3_unknown_reason_code_snippets": [
+    "item.get(\"reason_codes\")",
+    "or item.get(\"reason_code\")",
+    "\"reason_codes\": list(reasons),",
+    "if reason not in existing[\"reason_codes\"]:",
+    "existing[\"reason_codes\"].append(reason)",
+    "reasons = metadata[\"reason_codes\"]",
+    "\"reason_codes\", []",
+    "\"reason_codes\", []",
+    "\"reason_codes\": [\"PATH_BASED_FALLBACK\"],",
+    "\"reason_codes\": [",
+    "\"reason_codes\": reasons,",
+    "for reason in metadata.get(\"reason_codes\", []):",
+    "if reason not in existing[\"reason_codes\"]:",
+    "existing[\"reason_codes\"].append(reason)",
+    "\"reason_codes\": ("
+  ]
+}

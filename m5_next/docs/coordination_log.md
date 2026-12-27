@@ -1,7 +1,7 @@
 # Coordination log (one row per question; record answers verbatim)
 
 Status values: Open / Answered / Decided. "Decided" is only for decisions that the leader made.
-Updated: 2026-12-23 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-response` (`960ffec`), `origin/new_member_3` (`04211f1`), and `m5-evidence` (`496a9e5` + local `evidence_v2/`).
+Updated: 2026-12-27 UTC against `origin/main` (`69c2bd8`), `origin/m4-review-response` (`1bbf2cc`), `origin/m3_update` (`38ae5d6`), and `m5-evidence` (`f4f6617` + Audit Response v3).
 
 ## M2 - attempt contract, Docker image, and reference evidence
 | ID | Question | Asked | Answer | Status | Evidence |

@@ -1,237 +1,936 @@
 {
-  "schema": "stie-integration-baseline-manifest/1.0.0",
-  "generated_utc": "2026-12-25T11:10:52+00:00",
-  "owner": "M5 (Omar)",
+  "schema": "stie-integration-baseline-manifest/1.1.0",
+  "generated_utc": "2026-12-27T14:21:18+00:00",
+  "owner": "M5 (Omar Mohey)",
+  "hashing_policy": {
+    "text_files": "lf_normalized_utf8 (CRLF normalized to LF before SHA-256 and byte-length calculation so Linux and Windows checkouts produce identical digests)",
+    "binary_files": "raw_binary",
+    "self_excluded": "integration_baseline_manifest.json"
+  },
   "source_commits": {
-    "m5_evidence_branch_base": "3b7409bb98a2f0773c51da75afdfe5c408d5dd12",
+    "m5_evidence_base": "f4f661705addbde2464357faf1d11021b71f69d4",
     "main_pr6_m2_selected_runs": "69c2bd8dc46366c31e31eaf3584d20951c953331",
     "m2_experiment_import_branch": "508cdd0a653b8e9a8f19ff71bc58de82a8ffb2fc",
-    "m3_new_member_3_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
-    "m4_review_response_branch": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
+    "m3_update_current_branch": "38ae5d69ff0cef3d8d2e9b345df0d19d63884d65",
+    "m3_historical_branch": "04211f16f2c545f17500fd143fd9a7f57bed898b",
+    "m4_review_response_frozen_branch": "1bbf2cca4c0b793337ba4d8cbffad92c1fc98138",
     "black_pinned_baseline": "0aa7ce6926f097d06e348edf89937d3f770b37f1"
   },
   "canonical_docker_image_digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
   "schema_versions": {
-    "m2_attempt_v1": "1.0.0 (attempt.v1.schema.json, formalized from M2 junit_to_records.py)",
-    "m5_attempt_v2": "2.0.0 (attempt.v2.schema.json, DRAFT pending L-1 approval)",
-    "m3_selection_output": "m3-selection/1-draft",
-    "m5_eval_input": "stie-eval-input/1.1.0 (backward compatible with 1.0.0)",
+    "m2_attempt_v1": "1.0.0 (attempt.v1.schema.json; live-validated 7,164/7,164 in test_logs/)",
+    "m5_attempt_v2": "2.0.0 (attempt.v2.schema.json, DRAFT pending L-1; live-validated 2,388/2,388 adapted restricted records)",
+    "m5_fault_labels": "1.0.0 (fault_labels.schema.json, DRAFT pending M3 & Hassan)",
+    "m3_selection_output": "m3-selection/2-draft (live-validated 20/20 against m3-selection.schema.json)",
+    "m4_dynamic_selection": "selector v4 (live-validated 10/10 json+provenance against M4 schemas)",
+    "m5_eval_input": "stie-eval-input/1.1.0",
     "oracle_overlay_manifest": "stie-oracle-overlay-manifest/1.0.0"
   },
   "tool_versions": {
-    "stie_metrics.py": "1.1.0",
+    "stie_metrics.py": "1.1.0 (31 metric tests + 6 oracle tests = 37/37 logged in test_logs/metrics_and_oracle_pytest.log)",
+    "validate_oracle_replay.py": "2.0.0 (strict meta.json, image, restriction, inventory, overlay SHA-256, exit code, and fatal duplicate-ID authentication)",
+    "build_5rev_eval_input.py": "1.0.0",
+    "audit_m3_m4_crosswalk.py": "1.0.0",
+    "validate_live_handoffs.py": "1.0.0",
     "stage_d_to_eval_input.py": "1.1.0",
     "stage_d_reconcile.py": "1.1.0",
     "unstable_tests.py": "1.0.0",
-    "bugsinpy_correct.py": "as committed on m5-evidence",
-    "python_local_verification": "CPython 3.15.2 (Windows .venv, non-canonical; canonical Docker image is Python 3.12.16, pytest 9.2.0)"
+    "bugsinpy_correct.py": "re-run against committed raw logs in evidence_v2/bugsinpy/raw/"
   },
   "artifact_status": {
-    "m2_canonical_9_runs": "VERIFIED (7164/7164 valid v1.0.0; 793 pass, 3 skip, 0 unstable in 9-run sample)",
-    "m4_five_fix_parent_snapshots": "SUPPLIED (origin/m4-review-response @ 960ffec); formal Hassan approval PENDING",
-    "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/new_member_3 @ 04211f1); Arm C QUARANTINED (partial, no fallback); Arm D partial + PATH_BASED fallback; per-test fallback_flag missing; M2 execution PENDING",
-    "common_test_oracle_replay": "SPECIFIED (Step 5); M2 Docker 3+3 execution & Hassan L-8 approval PENDING",
-    "legacy_stage_d_windows_pilot": "QUARANTINED_SUPPLEMENTARY (11 one-replay labels; NOT canonical oracle; 292 vs 354 gap explained as function-only vs class-based IDs)",
-    "bugsinpy_pilot": "CORRECTED_SUPPLEMENTARY (10/10 bug-level, 10/11 triggers valid, 1 fixture_error; _black_version.py workaround disclosed)",
-    "integrated_ad_metrics": "BLOCKED pending canonical oracle labels (P0.1) and M3/M2 execution alignment (P0.2)",
-    "joint_miss_review": "NOT STARTED (taxonomy/template ready; blocked on P0.1 + P0.2)",
-    "m1_cli_html_handoff": "PENDING formal M1 assignment"
+    "m2_canonical_restricted_007_009": "VERIFIED (793 pass, 3 skip, 0 observed unstable in 3 restricted repeats; 7,164/7,164 v1 + 2,388/2,388 v2 logged; independent Docker archive load verified)",
+    "m4_five_fix_parent_snapshots": "FROZEN by M4 (origin/m4-review-response @ 1bbf2cc); formal Hassan PR approval PENDING; cached-helper alias/callback/dynamic-dispatch blind spot documented",
+    "m3_ad_five_fix_outputs": "AUDITED READ-ONLY (origin/m3_update @ 38ae5d6): 0 per-test field issues, reason/symbol crosswalk completed; Arms C & D QUARANTINED (partial, execution_safe=false while execution.action=DISPATCH_SELECTION); merge-hygiene & CRLF open for M3",
+    "common_test_oracle_replay": "SPEC v2.0.0 reconciled with M2 run_restricted.sh/stage_revision.sh (Method A staged-in-/out + Method B derived image); validator v2.0.0 hardened; awaiting Hassan L-8 & M2 execution",
+    "legacy_stage_d_windows_pilot": "QUARANTINED_SUPPLEMENTARY (11 one-replay labels; NOT canonical oracle; 292+62=354 and 328+204=532 independently verified)",
+    "bugsinpy_pilot": "VERIFIED_SUPPLEMENTARY (raw attempt JSONs + 66 trigger logs committed in evidence_v2/bugsinpy/raw/; Bug 12 & 16 black.py exception frames verified; _black_version.py workaround disclosed)",
+    "integrated_ad_metrics": "PRE-ORACLE FIVE-REVISION PIPELINE RUN (Arms A/B + M4 benchmarks computed with estimated JUnit durations; Arms C/D quarantined; recall N/A pending Step 6/7)",
+    "joint_miss_review": "NOT STARTED (tooling ready; blocked on canonical oracle labels & M3 dispatch closure)",
+    "m1_cli_html_handoff": "PENDING formal M1 assignment & Step 16 (5/5 M5->M1 consumer schema checks logged)"
   },
+  "evidence_v2_file_count": 147,
   "evidence_v2_files": [
     {
       "path": "PRODUCER_CONSUMER_COMPATIBILITY_MATRIX.md",
+      "hash_mode": "lf_normalized_utf8",
       "bytes": 3359,
       "sha256": "210edf43fd3d9d448d6f19e3d6798e0ceb53ada8b4f090ebc776237f87909ab7"
     },
     {
       "path": "STEPS_1_TO_17_STATUS.md",
-      "bytes": 5264,
-      "sha256": "438f00c96b11a62b4a39220992b3b9a4677903d2ac27cccd8c0fff9f547b9a5d"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 6906,
+      "sha256": "e337e928ef51773fca728c625d16e35d1c99bc8c149d445bf4ec29d38d30b4e7"
     },
     {
       "path": "m2_docker_image_verification.md",
+      "hash_mode": "lf_normalized_utf8",
       "bytes": 1962,
       "sha256": "d6fe2618fe50797ed09e6f16b69f1f073efd6436c6601849e1b15a1c88d210b1"
     },
     {
       "path": "bugsinpy/bugsinpy_corrections.json",
-      "bytes": 6434,
-      "sha256": "9adccf84121221cd2413bd7c1163f99a7472fa0f9a813b355e02334cfc70961b"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 6272,
+      "sha256": "4bce939867a6d43b3381319f3c7d590eaea7474a9686f49acfd2477b0b45be4a"
     },
     {
       "path": "bugsinpy/bugsinpy_pilot_corrected.csv",
-      "bytes": 1439,
-      "sha256": "84248187fa687225bc1a6621007c0022e6fa389439f4c0838da7d77c92803023"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1428,
+      "sha256": "4a824f3b2da51a54c21836d37bcb32e72ddabaccd1eb84fa038f7bb49218fdd1"
     },
     {
       "path": "bugsinpy/bugsinpy_pilot_corrected.md",
-      "bytes": 5920,
-      "sha256": "28276dd3ef30163692b0b0ea46db43b801bda6e8bc298166c839c8b2eb51f3c7"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 5876,
+      "sha256": "059ff99b38afdbfb2bcdf94cd50c799f8c306aed9199b10128353f11de69af48"
     },
     {
       "path": "bugsinpy/bugsinpy_trigger_status.csv",
-      "bytes": 4389,
-      "sha256": "11b6233856a06b5f2f6e77c771a1a7680baa4846c4d23dbb59dbc9d43579324f"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 4377,
+      "sha256": "0d73e8bd16db180b3b81177ff9aa680e7e3fe10bb85717feaacaef8106de35f9"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-1.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8535,
+      "sha256": "5d3e821f6ae2751fb9e69eb16defa52c6e47b41401e7df9ea710b78e5867aec9"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-10.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8350,
+      "sha256": "5ac21130afa206865377ae33d3a9db800c1fbaf8f8a3ec956d92fc6daaaeb1bf"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-12.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8302,
+      "sha256": "9f0b39f8481ad99122badcec6968a42257cb96f5a311e22e06ea99b3cd4f6302"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-15.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8251,
+      "sha256": "7272d9d5469da11d2823004bec100d192b5010b8fc70593a9f88335c45c41553"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-16.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8460,
+      "sha256": "0a2cdf3e81fb21ab2c67022766d469675a6f3d86871c96ec2aa919aa05db6404"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-20.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8297,
+      "sha256": "f32a2bd74db61bb25d531afcb5b75b47a3cb56ba9c5a613018127886c5b69d35"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-23.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8219,
+      "sha256": "70167a11f005dee429a24ec7111e4c2f65b3d8ecef29a6f4ba202aa036166de6"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-4.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8340,
+      "sha256": "f918da61415a01fb3148d0f752ec19cf72b25f103227b4e867e7d10202548d71"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-6.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 11734,
+      "sha256": "e4636dd38b2163f62bd6d62bedf35e8ab90837750279586b5dbf13f21c6d52a3"
+    },
+    {
+      "path": "bugsinpy/raw/attempt-black-7.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8250,
+      "sha256": "6394b4df25ed6104f8af6ac8ea4d54a9b3059c825581cb4bd9c0c1aba3a5f10a"
+    },
+    {
+      "path": "bugsinpy/raw/pilot_results.csv",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1893,
+      "sha256": "7a808f790ac1d0d23aadddee579a87a3b600142e0d28d859cc95fb02ccd3e4c9"
+    },
+    {
+      "path": "bugsinpy/raw/pilot_results.md",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2250,
+      "sha256": "7bbae24e74c24508d0c99d45d89f701911f5e4da58218d5201801e38bf9a261b"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 503,
+      "sha256": "e31f2759f4a1d54517ee8cf81967ada122f450673153a00b48afdb3067c99009"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 757,
+      "sha256": "4cc264359f82835b2f6fc3db3c6713b167a04999484c5d0e297e403ace8df106"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 896,
+      "sha256": "e0231571dedd5d420b9aa9e4fcf9a430a3a028ea6262a143c057cea051d1c565"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 896,
+      "sha256": "d74c3b353291f825afedd82c499df897b39510929b45814814c24a00dc2f27fc"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 896,
+      "sha256": "d5053f2e9c2ec33c976cec82e49db977447611a0c77c4e9c62a32be8c62725b5"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "2756c5a30f2f713a624b4781c2fb9e0b81c730762573695f8430fa7641d68f1f"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "143339c986b36926ee38ae21474c604a4172b211f7f1d8934bcb4ae0e657526e"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-1/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "04af5c95a83c7cc3240b2644bbf2d22921d919d0502c66490f1d213e4d0a0a99"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 567,
+      "sha256": "dc39b7291e4e37dcd331dc3832c57ed0955c0ed859c4410048d82369edb768bd"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 857,
+      "sha256": "03b575c994869b232294009c0cfdb7faf21fca82330892714f5d53a68304f12b"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2080,
+      "sha256": "56ce6f88bbd7a5fb3e8e3f5370c81bff8a9fc86ce911590a29e3c6e79b9795d1"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2080,
+      "sha256": "6a884cc2c86fa2b99db82e63e96bf88653d5330dd9fe32ca488e0a178a2cb759"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2080,
+      "sha256": "0dc9889c8e207951d193490ae80b10cb7a5a825280e271e3a26c8f8e25ea35a6"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "82de3ac4c16bd62bd1d671f549017dcc1c6cb9d7ba2fca3b4044b96208e7b2fa"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "82de3ac4c16bd62bd1d671f549017dcc1c6cb9d7ba2fca3b4044b96208e7b2fa"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-10/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "e9950ee66c24b454b6875fd8f00c480545608bb1b164894fc59747d2e3165806"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 676,
+      "sha256": "911e4f5d7404cef81567642181f91015f92b95c0f8830a8b4e035a7b0ce6cdbf"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1088,
+      "sha256": "ea685c4db35165aa1ee568bfe589bce482523b3143834897accc8ab94972d06f"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2433,
+      "sha256": "883e2f4749baf9cdaa123c623b5beb9acb54c96d02c9f3c9921c6f36a1ccf64b"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2433,
+      "sha256": "a88ee8301a8eb333d9b2a025814094065c64356ab997c7ae2df3ba710c6a0dda"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2433,
+      "sha256": "7b632b641ffa24c43e527088bd61cb45074a24a42a2102a0f1b056fa8afa6549"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "42bb4a31114240a4608ac793c9368b604bdd5a7a866cc23fe47d666333cf0747"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "01a8ee1c3b9ef2e78c093543702cee0d6db86c3144ceb26fdcfb1b0ab185be9b"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-12/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "1ba6cafe981c71cffc49ea9a5f7860ad93a6d0b42910a8645304a6b700c6e490"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 674,
+      "sha256": "bc3e3c66560f59f8bfff66d230bbec3fb00481e1d09bafa3b57cbc837ca1d1d8"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1200,
+      "sha256": "6dcdd97cbbdcb2129dc4f6f584e74493614f41dc50b764c02344aeb52f391205"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 9734,
+      "sha256": "bc82baa3b22adddebef0eb2128a50b294644e62355a60773a8e4da14a302cf3f"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 9734,
+      "sha256": "77ca1625391e75b2ae05f5a47a100a158a072cdf16d0ce8b3b4a4b1ff2c86c45"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 9734,
+      "sha256": "7ce02feb819d4287439f85417ecb453b7d98252ba522d27c67b0852005deb402"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "1f072824b6a03461a1f40b4bd530c39cdc9ab6329df762762b3a710c8e4748f4"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "1ba6cafe981c71cffc49ea9a5f7860ad93a6d0b42910a8645304a6b700c6e490"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-15/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "01a8ee1c3b9ef2e78c093543702cee0d6db86c3144ceb26fdcfb1b0ab185be9b"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 564,
+      "sha256": "ddc6a9ae4fc1366153c431f2dbbd0ddaab7010ab2f8ffa6c7cd1534dd9886087"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 822,
+      "sha256": "ec0d33dc298132645478564d4b5c5eb4e05cbb6ade50bfa602911bfdf8e0ad8a"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 986,
+      "sha256": "51f6369b87726e4740e89b7358229bdedc929348a45d9ffbcb86fdb46e6c1573"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 986,
+      "sha256": "cc0d1373d0d09aa14cbaea1c9e49683c0fb4bcef1e6a0d28b61bb731d642a570"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 986,
+      "sha256": "ce86a059bad3f8917cd8a7f10c3580fd987de5feb6d39427b8a8b6dbbc6603ed"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "451179d5df2b9f97479edd6cb1117c998e4c6423425439acc62cc5cf5b81ef72"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "014bb69283d3357871ae41f464a58654b212aab2b2b901b6661070b84ca79ee0"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-16/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "9e9f5018afb9851f4ac7054f3927ff0484e069421b8dfa4282a4e6080c20476a"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 469,
+      "sha256": "837e83ed6ce767416339f91880c6f38f87c8cb6e0baf70b5ad333e85ab5337e2"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 847,
+      "sha256": "275b8f4f32c58807ad14632bf04ff5e956c8fb6fb848191c7e03af38ae63ac52"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 10659,
+      "sha256": "a32a833ae505623c1ede58424d860d43cbebe3d31daf3bdb2e104ad28140ef6e"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 10659,
+      "sha256": "e13615674854faaacaba9b5907bf60b3a10ad2d7823924d19e1af8725515ecea"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 10659,
+      "sha256": "ccd59d471480d9a9e4749ce2e813a5e1892887a7ea620100ce0e4f2d9adf17f5"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "d29dce356733e1448cb67b1babea749b5f4bf6b3f466b3fa2d7d7befdbf6567e"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "750784c9749df70dbd6f043a2b8c4ff10d7e02f54024ad5350023856baff2831"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-20/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "650f3981dc03d21e73325144876806b3aacf5896acf33e6094d4d449695e2405"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 675,
+      "sha256": "3759ccfe38c01a3445214af8658870a9a5ac9381aab8b2454f05a38bb2dd5823"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1601,
+      "sha256": "3923b932918bed86a5594bfbf7ee1b2dd10ed22be95e231de96f5094f3a2fdd8"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 6871,
+      "sha256": "1004f51c662329a2a2f91bf2e618d4c130c98c07a790bff987b3549fa3794158"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 6871,
+      "sha256": "c864be1bafc7fe43443969d80e110f301621074d7d84d83e09a587783ec89c89"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 6871,
+      "sha256": "ab01fd059fd6a17b79a1d1aff1c6634d4a7993b3eb5d4ca8814b174938686284"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "82de3ac4c16bd62bd1d671f549017dcc1c6cb9d7ba2fca3b4044b96208e7b2fa"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "c899d7c67db849c71ac8f3b28b13a8e92d935b31c32263d4a6d08330d9005f42"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-23/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "9b0c0233d5c81af0ebb785b62f27c12465447e7fa1bc7c74daf2bfe61db12ad2"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 749,
+      "sha256": "dccee478ea5b44baf43b7c93aa9ad469eec52eef3e7668a1c7e2678e084d21c9"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1169,
+      "sha256": "ad8e8ebb0f10da74503d0b877499cb89a1e256f048906e70cd49c9ec638e537e"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1377,
+      "sha256": "b2adb009f9ba086dbc656eb7a85162a1b439e03fb1b4e1b38a95cba27df2829f"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1377,
+      "sha256": "43a42f6ec6df357adcea29cb33b82c0bc3831bea40be33e4b2002241a69c9f64"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1377,
+      "sha256": "4cdc1734d51e7cbbb3aa6a9ee951a72c16d2dc4e239e06f8cfbdea6f2e18e12a"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "4fc50a5c496668359fc1e4f3ce64f03203f3ab8386290901e079bdac45fedeb1"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "e5c9ea81668365a6e062c81c56042f7baceea493cc9ac06c4f9a7b821e04ab88"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-4/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "451179d5df2b9f97479edd6cb1117c998e4c6423425439acc62cc5cf5b81ef72"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 685,
+      "sha256": "29db91a46e367097a5597a4e1f298fe0ac23a25ad1f4626862c460aead812b1d"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1853,
+      "sha256": "192ad5fbbbf7779649edba508299e507ea21fa42139a5b624f6bb9c6dbb0c5a7"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 958,
+      "sha256": "5b18aa6d27b52eb96ccc5eaa291ae182534165130943a460f331181d3b5dea92"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v0_r1_c1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 928,
+      "sha256": "d4901b5a04a19282829d45383de30dd1f92944cd39a38b7d28098d7e865f53a6"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 958,
+      "sha256": "5b18aa6d27b52eb96ccc5eaa291ae182534165130943a460f331181d3b5dea92"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v0_r2_c1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 928,
+      "sha256": "97a2bcd7af2cc9e41f8903c062973e2fd9cc56b9fb891aaefaa4ded18747618d"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 958,
+      "sha256": "817a033c7fb8668dd26e19372bc3e06e17f72df017b50715b5eeba813ec7eb4e"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v0_r3_c1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 928,
+      "sha256": "5e00d5f8c660a75b3f555dbc1a6020652805f002028582e897f00951f97cd073"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "8ca8405d04188c2a5455a34d1baa71f52d68593c7fdc6e94784d1471e2cd90d4"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v1_r1_c1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "ed1fc4b067aeff2e7c8392d7f9062c668c8536c55688325bcd7538e3577ba163"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "1ba6cafe981c71cffc49ea9a5f7860ad93a6d0b42910a8645304a6b700c6e490"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v1_r2_c1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "7742626418518a1b2de574e1fb6f23c5e6814a480824906970032e78f176b757"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "4de6d43185a22e7208f2df727bc39bfeb1658f646929c82c618c9dbaec36e998"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-6/trigger_v1_r3_c1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "da0f6b12433c0e3168a9975769df4663e14f5f1fb7069aa8e5ec2719bf4396a7"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/checkout_v0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 674,
+      "sha256": "7c3f7745b07eba71b71e4527520769b2d01b0a40613107c8a67c5667f4dadf1c"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/checkout_v1.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1078,
+      "sha256": "6461c4a2efc81f6620acd814e277ba1d9c28a9753ee3c4c96438d3781e685e3d"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/trigger_v0_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2584,
+      "sha256": "dcf62153b70f1288cfa957f474c594391abf1277fa463f4835f66d8b87bfa9b3"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/trigger_v0_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2584,
+      "sha256": "dcf62153b70f1288cfa957f474c594391abf1277fa463f4835f66d8b87bfa9b3"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/trigger_v0_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2584,
+      "sha256": "dcf62153b70f1288cfa957f474c594391abf1277fa463f4835f66d8b87bfa9b3"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/trigger_v1_r1_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "9dca1fed4c0939ea08b64c5b83ca353b755be79c724893d2686c995fa56f41c2"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/trigger_v1_r2_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "77526116eccf8af94a26b749ff18700f421629976569454faef61964e847d384"
+    },
+    {
+      "path": "bugsinpy/raw/logs/black-7/trigger_v1_r3_c0.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 96,
+      "sha256": "8955e8153630f7c3ea984eb5b08a559ce5980b2d143de565210c7a067b165a34"
     },
     {
       "path": "integrated_5rev_pre_oracle/arm_summary.csv",
-      "bytes": 5004,
-      "sha256": "356c886bad19f084f6c12c4ffa97e2716c1d87e254cf47176bfd070ee9dd055f"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 4995,
+      "sha256": "7234cb9534f524f0fb6a0854127eebe2fb790bd682d257ebdf33f8e624913e6b"
     },
     {
       "path": "integrated_5rev_pre_oracle/eval_input_5rev_pre_oracle.json",
-      "bytes": 5026559,
-      "sha256": "c443b319e3de3f51500abe15d6893f418c1ae42d062e4e8d35f7a113eb28868b"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 4967786,
+      "sha256": "5be898d12e7fe4d226d813201b70152958b5c7761dad560691e86b40b7db4e29"
     },
     {
       "path": "integrated_5rev_pre_oracle/integrated_metrics.csv",
-      "bytes": 23491,
-      "sha256": "55cef97ef0aaa58731327f2e8d4c738fdbd313b63cd17018f1ccf199e6338573"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 23450,
+      "sha256": "144a9845f63c98644389bdbe5fee454f4f72846cf9a71c263fb5b068d0cee36e"
     },
     {
       "path": "integrated_5rev_pre_oracle/m3_38ae5d6_partial_arms_descriptive.csv",
-      "bytes": 2266,
-      "sha256": "5e40bba75bb3dfd0c08ce11d5ae043b39d477df061570f8898828c530886f5ab"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2255,
+      "sha256": "babd82f68f9fba8aa2956a663ff72b554ada3f678c64a3159510d760c537660c"
     },
     {
       "path": "integrated_5rev_pre_oracle/metrics_run.json",
-      "bytes": 2183,
-      "sha256": "04c7472e9f5282e8f5ec3f8436aac1661856a05ccd4ae8e199fd327f5582063e"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2142,
+      "sha256": "92176fa733115e9a7d430457fbe8e8871ca93aed46d91a4798c93b1d8b082371"
     },
     {
       "path": "integrated_5rev_pre_oracle/misses_prefill.csv",
-      "bytes": 93,
-      "sha256": "e362d597d18eb7bbc059c883f7475757234889f1476f9cab58548180f8f747d4"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 91,
+      "sha256": "99ecb878a7e57205fc366108e3067bdc4ce8e9899e895b8688dfdbebe3edc185"
     },
     {
       "path": "integrated_5rev_pre_oracle/paired_comparisons.csv",
-      "bytes": 1462,
-      "sha256": "81317d7323007d20c1aee1f763ca66c7fbdd203553a4db0d88a6702df3ebf77e"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1454,
+      "sha256": "fefe620e8f75d4dabc09db7900ac70c5cfbeb873fff5757bbc4d18d047099681"
     },
     {
       "path": "m3_audit/m3_5x4_audit_report.md",
-      "bytes": 5834,
-      "sha256": "f5360f46fbe56807018fa8dedfdb44e19784d232755e0fc8c3901fc4eb7b631e"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 6201,
+      "sha256": "b9440aea7f3f1101679838b08e9f666b4dbfc2dc92037cc2acea718b149d9150"
     },
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.csv",
-      "bytes": 7814,
-      "sha256": "0dbf0b4be32ffa8d4d64ff8784aee40855f43dfd6afada4c9deeefaa40583bde"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 7793,
+      "sha256": "48cc8f62f9c5e99e9e0871496c748d877f65a5421084a7b1f6ce64c9fc537928"
     },
     {
       "path": "m3_audit/m3_5x4_completeness_matrix.json",
-      "bytes": 35527,
-      "sha256": "21a31172fa63eb966b82db987c1fe99eb5193e9b3eb13e6feda8b8e26ba2443d"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 34588,
+      "sha256": "759621dd8b96c41a9b1896c6a451681551920c4aaed9711c3b54ff2152d5af56"
+    },
+    {
+      "path": "m3_audit/m3_m4_reason_and_symbol_crosswalk.json",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 7549,
+      "sha256": "8798295fc4ec263ba89f3a60accfe5ed4fa56099f9eefa57c29ccfddff4770ff"
+    },
+    {
+      "path": "m3_audit/m3_m4_reason_and_symbol_crosswalk.md",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1974,
+      "sha256": "1f734cd01d6447bfa7f5228557010a0e43d37934932ffffd78112e8008017f1b"
     },
     {
       "path": "m3_audit/m3_update_38ae5d6_audit.md",
+      "hash_mode": "lf_normalized_utf8",
       "bytes": 2559,
       "sha256": "832abf98f290fbf1d4ca5cc10a4be6747b5f5118e5840e4f6fb681958cbc527d"
     },
     {
       "path": "m3_audit/m3_update_63e828c_audit.md",
+      "hash_mode": "lf_normalized_utf8",
       "bytes": 2456,
       "sha256": "b93fb0f1fd531143f96f1a2599633dc43f34d63ba1e2a50b75b664101e135b36"
     },
     {
       "path": "oracle_spec/ORACLE_REPLAY_SPEC.md",
-      "bytes": 4865,
-      "sha256": "acfb4f54d4b1c987b0449fc7924e1d0acc363c723fcfe85599ab3aafecbc3c39"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 10761,
+      "sha256": "81bf32ebcbde2390e12ddbffee05ffc9ca13bf58b730351b8a0f1671cc95b95c"
     },
     {
       "path": "oracle_spec/oracle_overlay_manifest.json",
-      "bytes": 6177,
-      "sha256": "95e378e97b331ca02378ac63600a303891c538ef49ad464496b2dd28eba484de"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 5990,
+      "sha256": "8723335278d4bbe65d0e3688eb903b7c0ee556ec196c570cd71c81bea9269664"
     },
     {
       "path": "stability/all9/per_test_repeated_runs.csv",
-      "bytes": 182372,
-      "sha256": "eae8e959d23674b8c01409a044525e8840cee038f6e51d3fb2f3c7d0df64d2c7"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 181575,
+      "sha256": "867f1d94f4168c0eaa41ee3faf3e6370d1011800a9a8ad87221e5def975f90ef"
     },
     {
       "path": "stability/all9/repeat_summary.md",
-      "bytes": 1796,
-      "sha256": "cd026e08f351c5a375a906df9b7e220cf0c9576bc47e306fe3f242d067357f29"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1777,
+      "sha256": "3465e6f2e7751ac1368fe8462e144242a83c2b323a272e418f79458cfa94b8b5"
     },
     {
       "path": "stability/all9/skip_reason_classification.csv",
-      "bytes": 497,
-      "sha256": "682283124be0564e8cac8c067098cb5d5d47f8b19e70194ffd1f56fcfda0a4d5"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 493,
+      "sha256": "303b293700d5416aa446c3b3da1cffcee27ba5964108d39a88ba8c3ffc90e4aa"
     },
     {
       "path": "stability/all9/unstable_tests.csv",
-      "bytes": 167,
-      "sha256": "76fff04235d2c18589c9e837793f2cd88f017a4736881d1d9892fcb4e52660de"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 166,
+      "sha256": "caf88504e024132031a7dabab16c161adf908e1cacd6a8a40a60fd895fd0bbf0"
     },
     {
       "path": "stability/restricted_007_009/per_test_repeated_runs.csv",
-      "bytes": 124396,
-      "sha256": "f24a32e079c4620c6cdeff50ac1136c5e700fa6865f690b646c28bf20dc77d87"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 123599,
+      "sha256": "bea7539c69d3a253aae986dffe3127325987f2dfb9913b133622b98e0980eaa9"
     },
     {
       "path": "stability/restricted_007_009/repeat_summary.md",
-      "bytes": 1116,
-      "sha256": "8f7e17da0fb04d08bc71832098ff788cb79ed1e2d017b2683bfa55a6f9802988"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1097,
+      "sha256": "455cc7002d7a0045a9218e33810c568b9cbd29e647cd60e89017034a5b0a9943"
     },
     {
       "path": "stability/restricted_007_009/skip_reason_classification.csv",
-      "bytes": 497,
-      "sha256": "a8ae6689e13bf542648c390b502ee3c7514b99c36238ef667b42687da15046d7"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 493,
+      "sha256": "5fae7d4459b50df018c760c13a5312b2451322a954ec854a52951eee6911a88a"
     },
     {
       "path": "stability/restricted_007_009/unstable_tests.csv",
-      "bytes": 167,
-      "sha256": "76fff04235d2c18589c9e837793f2cd88f017a4736881d1d9892fcb4e52660de"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 166,
+      "sha256": "caf88504e024132031a7dabab16c161adf908e1cacd6a8a40a60fd895fd0bbf0"
     },
     {
       "path": "stage_d_5rev/five_revision_reconciliation.csv",
-      "bytes": 3471,
-      "sha256": "88344e77fddf576dc454ead1a61d7579dc0e383e16e57f4b0c613f004dbd861a"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 3465,
+      "sha256": "698ed30b2d979144f3302b71cc46c8313f3e4c6be659741628c77c18c5b1b9d2"
     },
     {
       "path": "stage_d_5rev/five_revision_reconciliation.json",
-      "bytes": 8454,
-      "sha256": "9e5aabe40aa308548bbf12cdee46a02ea943d35ae0ec693b1f977e71959f7c13"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 8273,
+      "sha256": "40ca76c0d1ec90146e09d5319ce774b783dd7b33628172105f42e5c2d49533d2"
     },
     {
       "path": "stage_d_pilot_v11/arm_summary.csv",
-      "bytes": 2939,
-      "sha256": "9902f5dacc10c639070723d9b9b7f454cf0788fdcd7c87063d49736270553ff5"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2935,
+      "sha256": "b068a884b7276855d2183bc3d46e8196ff6cfc2b2367662939f2ed8912b4e852"
     },
     {
       "path": "stage_d_pilot_v11/diag_42047e10_cov",
-      "bytes": 48859,
-      "sha256": "e188e04e43bd15f39a6187b2db85cd1dc533d42afc22f563ed7a395c1492f998"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 48362,
+      "sha256": "8abdb4975b69d039795bc399a8b7fb109c73286d9c00b800b3866e280b46848e"
     },
     {
       "path": "stage_d_pilot_v11/diag_42047e10_static",
-      "bytes": 72622,
-      "sha256": "e8d99118925908b70e1a6cc7a12e318fae528f30266ef441cab674a7401b3fde"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 71893,
+      "sha256": "8e3a9f5d11d421ca2e94dc1fb06cfe3a41cad3eb8a44c1816b98aafa522d89dd"
     },
     {
       "path": "stage_d_pilot_v11/eval_input_stage_d_pilot_v11.json",
+      "hash_mode": "lf_normalized_utf8",
       "bytes": 1564668,
       "sha256": "b4e449a2d58705e619aaddbc0f744bc69efafca983ce3b5a9c3c6382ef357745"
     },
     {
       "path": "stage_d_pilot_v11/integrated_metrics.csv",
-      "bytes": 17630,
-      "sha256": "5897895b03b67d6dde2c8ea2920faa1a32200725df9dfa7991815fa768bae572"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 17605,
+      "sha256": "7f28d4026846dbdb1e09a9c7ea5c96aec1659600decc3cf13aac613e0e698897"
     },
     {
       "path": "stage_d_pilot_v11/metrics_run.json",
-      "bytes": 1430,
-      "sha256": "d74c9ed947a792b9fd4454db7effc08732643346a5510dbee0e517d369d38724"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1401,
+      "sha256": "85b83213b0107749bd211b39cbf089da66897e4ce4fe7ad5f4cb83a8c05726ae"
     },
     {
       "path": "stage_d_pilot_v11/misses_prefill.csv",
-      "bytes": 2045,
-      "sha256": "d265091915970620514e18a5a7ac61b1b177abad047dfcb5267fce24a29db757"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2033,
+      "sha256": "603915398946f780ee991cb0fb7b610b14bb7d164ab7ebd91a8d282841c02228"
     },
     {
       "path": "stage_d_pilot_v11/paired_comparisons.csv",
-      "bytes": 717,
-      "sha256": "caf06ad4e3e41b5133cff98831e6a08ef144f5022b103680a50d8ab4d3012e7b"
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 714,
+      "sha256": "7ff872272c50494aa8935f420867dc4a76848b7baa44ab5d60d7851922d4796a"
+    },
+    {
+      "path": "test_logs/bugsinpy_correct_run.log",
+      "hash_mode": "raw_binary",
+      "bytes": 3042,
+      "sha256": "ee33593d71ef0d0450613708a1a9cd486d9f1a6489071cde37fd1674c95bd24b"
+    },
+    {
+      "path": "test_logs/contracts_pytest.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 10208,
+      "sha256": "a900542901e57787dc5af4276239981411a05757c780a8b11a37a596ecb96c52"
+    },
+    {
+      "path": "test_logs/m2_live_2388_v2_adapted_validation.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1049,
+      "sha256": "eb9cfdfcef6a146b533702991c7728b67c7889fb504c1ccce97ebf405b4945e0"
+    },
+    {
+      "path": "test_logs/m2_live_2388_v2_adapted_validation.md",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 1367,
+      "sha256": "52dd00ef1194f1ff29d817f931eba5f2083350a7623c916c9a3048be35376ab2"
+    },
+    {
+      "path": "test_logs/m2_live_7164_v1_validation.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 909,
+      "sha256": "e4fef4def5b5b8f8a80b1a619bbd2ad3184bf2a2b5327ffafeb89160c2b7ae42"
+    },
+    {
+      "path": "test_logs/m2_live_7164_v1_validation.md",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 2900,
+      "sha256": "4e06f6787d5fc486f4aab463290ba167072a9488400bf9e43274854301fa7818"
+    },
+    {
+      "path": "test_logs/m3_m4_m1_live_handoff_validation.log",
+      "hash_mode": "raw_binary",
+      "bytes": 4396,
+      "sha256": "a75a76dff7bcaaee89c735268cd613c9a7b2c638b895f7f6cbba5342217d5de4"
+    },
+    {
+      "path": "test_logs/metrics_and_oracle_pytest.log",
+      "hash_mode": "lf_normalized_utf8",
+      "bytes": 5769,
+      "sha256": "484379409c042016de4cc408ec097e034d342ef19a50070417a4e9bca7e8d6c1"
     }
   ]
 }

@@ -1,4 +1,6 @@
-# M3 A-D x M4 Five-Revision Field-Level Completeness Audit (P0.2)
+# [HISTORICAL — SUPERSEDED] M3 A-D x M4 Five-Revision Field-Level Completeness Audit (`04211f1`)
+
+> **HISTORICAL RECORD ONLY (Audit Finding L1):** This report audited M3's earlier `origin/new_member_3` (`04211f1`) outputs. Its findings on missing per-test `fallback_flag` and `"HYBRID"` on Arms A/B were **fixed** by M3 in `origin/m3_update` (`38ae5d6`). For the **current** audit and cross-interface crosswalk, see `m3_update_38ae5d6_audit.md` and `m3_m4_reason_and_symbol_crosswalk.md`.
 
 - Generated: `2026-12-25T11:10:43+00:00`
 - M3 source: `origin/new_member_3` @ `04211f16f2c545f17500fd143fd9a7f57bed898b` (`experiments/m3/evaluation/20261223-015502`)

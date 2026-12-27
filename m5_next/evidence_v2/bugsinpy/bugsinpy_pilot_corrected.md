@@ -56,6 +56,6 @@
 
 ## Provenance
 
-- Script: `bugsinpy_correct.py` version 1.0.0; command: `python bugsinpy_correct.py --results C:\Users\iTECH\black\artifacts\bugsinpy_pilot --out C:\Users\iTECH\stie-m5-upload\m5_next\evidence_v2\bugsinpy`
-- Generated: 2026-12-23T19:54:30+00:00
+- Script: `bugsinpy_correct.py` version 1.0.0; command: `python bugsinpy_correct.py --results C:\Users\iTECH\stie-m5-upload\m5_next\evidence_v2\bugsinpy\raw --out C:\Users\iTECH\stie-m5-upload\m5_next\evidence_v2\bugsinpy`
+- Generated: 2026-12-27T14:18:12+00:00
 - Input attempt files (sha256, first 16 characters): attempt-black-1.json 5d3e821f6ae2751f, attempt-black-4.json f918da61415a01fb, attempt-black-6.json e4636dd38b2163f6, attempt-black-7.json 6394b4df25ed6104, attempt-black-10.json 5ac21130afa20686, attempt-black-12.json 9f0b39f8481ad991, attempt-black-15.json 7272d9d5469da11d, attempt-black-16.json 0a2cdf3e81fb21ab, attempt-black-20.json f32a2bd74db61bb2, attempt-black-23.json 70167a11f005dee4

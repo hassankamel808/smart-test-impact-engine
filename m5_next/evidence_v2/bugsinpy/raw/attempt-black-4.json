@@ -1,0 +1,238 @@
+{
+  "schema_version": "pilot-attempt-1.0",
+  "attempt_id": "bip-black-4-20261121T192927Z",
+  "created_utc": "2026-11-21T19:29:27.782698+00:00",
+  "benchmark": {
+    "name": "bugsinpy",
+    "project": "black",
+    "bug_id": "4",
+    "buggy_commit": "65ea568e3301951f26e0e3b98f6d5dc80132e917",
+    "fixed_commit": "c7495b9aa098ef7a358fc74556359d21c6a4ba11",
+    "test_file": "tests/test_black.py;tests/data/beginning_backslash.py",
+    "required_python": "3.8.3"
+  },
+  "environment": {
+    "platform": "linux",
+    "python3_on_path": "Python 3.8.3",
+    "python_mismatch": false
+  },
+  "trigger_tests": [
+    {
+      "command": "python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "dotted_or_raw": "tests.test_black.BlackTestCase.test_beginning_backslash",
+      "pytest_id": "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+    }
+  ],
+  "stages": [
+    {
+      "name": "checkout_v0",
+      "command": "bash /home/omarmohey/BugsInPy/framework/bin/bugsinpy-checkout -p black -i 4 -v 0 -w /home/omarmohey/pilot/work/black-4/v0",
+      "cwd": "/home/omarmohey/pilot/work/black-4",
+      "started_utc": "2026-11-21T19:29:27.783501+00:00",
+      "duration_s": 9.411,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/checkout_v0.log"
+    },
+    {
+      "name": "compile_v0",
+      "command": "bash /home/omarmohey/BugsInPy/framework/bin/bugsinpy-compile -w /home/omarmohey/pilot/work/black-4/v0/black",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v0/black",
+      "started_utc": "2026-11-21T19:29:37.194403+00:00",
+      "duration_s": 423.506,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/compile_v0.log"
+    },
+    {
+      "name": "trigger_v0_r1_c0",
+      "command": "cd /home/omarmohey/pilot/work/black-4/v0/black && source env/bin/activate && python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v0/black",
+      "started_utc": "2026-11-21T19:36:40.704958+00:00",
+      "duration_s": 0.721,
+      "exit_code": 1,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/trigger_v0_r1_c0.log"
+    },
+    {
+      "name": "trigger_v0_r2_c0",
+      "command": "cd /home/omarmohey/pilot/work/black-4/v0/black && source env/bin/activate && python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v0/black",
+      "started_utc": "2026-11-21T19:36:41.427471+00:00",
+      "duration_s": 0.62,
+      "exit_code": 1,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/trigger_v0_r2_c0.log"
+    },
+    {
+      "name": "trigger_v0_r3_c0",
+      "command": "cd /home/omarmohey/pilot/work/black-4/v0/black && source env/bin/activate && python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v0/black",
+      "started_utc": "2026-11-21T19:36:42.047595+00:00",
+      "duration_s": 0.72,
+      "exit_code": 1,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/trigger_v0_r3_c0.log"
+    },
+    {
+      "name": "checkout_v1",
+      "command": "bash /home/omarmohey/BugsInPy/framework/bin/bugsinpy-checkout -p black -i 4 -v 1 -w /home/omarmohey/pilot/work/black-4/v1",
+      "cwd": "/home/omarmohey/pilot/work/black-4",
+      "started_utc": "2026-11-21T19:36:42.768562+00:00",
+      "duration_s": 10.012,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/checkout_v1.log"
+    },
+    {
+      "name": "compile_v1",
+      "command": "bash /home/omarmohey/BugsInPy/framework/bin/bugsinpy-compile -w /home/omarmohey/pilot/work/black-4/v1/black",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v1/black",
+      "started_utc": "2026-11-21T19:36:52.781334+00:00",
+      "duration_s": 374.967,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/compile_v1.log"
+    },
+    {
+      "name": "trigger_v1_r1_c0",
+      "command": "cd /home/omarmohey/pilot/work/black-4/v1/black && source env/bin/activate && python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v1/black",
+      "started_utc": "2026-11-21T19:43:07.752253+00:00",
+      "duration_s": 0.773,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/trigger_v1_r1_c0.log"
+    },
+    {
+      "name": "trigger_v1_r2_c0",
+      "command": "cd /home/omarmohey/pilot/work/black-4/v1/black && source env/bin/activate && python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v1/black",
+      "started_utc": "2026-11-21T19:43:08.526002+00:00",
+      "duration_s": 0.971,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/trigger_v1_r2_c0.log"
+    },
+    {
+      "name": "trigger_v1_r3_c0",
+      "command": "cd /home/omarmohey/pilot/work/black-4/v1/black && source env/bin/activate && python -m unittest -q tests.test_black.BlackTestCase.test_beginning_backslash",
+      "cwd": "/home/omarmohey/pilot/work/black-4/v1/black",
+      "started_utc": "2026-11-21T19:43:09.497055+00:00",
+      "duration_s": 1.087,
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "/home/omarmohey/pilot/results/logs/black-4/trigger_v1_r3_c0.log"
+    }
+  ],
+  "trigger_runs": [
+    {
+      "version": 0,
+      "repeat": 1,
+      "passed": false,
+      "exit_codes": [
+        1
+      ],
+      "duration_s": 0.721,
+      "failing_ids": [
+        "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+      ],
+      "import_error": false,
+      "log_prefix": "/home/omarmohey/pilot/results/logs/black-4/trigger_v0_r1"
+    },
+    {
+      "version": 0,
+      "repeat": 2,
+      "passed": false,
+      "exit_codes": [
+        1
+      ],
+      "duration_s": 0.62,
+      "failing_ids": [
+        "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+      ],
+      "import_error": false,
+      "log_prefix": "/home/omarmohey/pilot/results/logs/black-4/trigger_v0_r2"
+    },
+    {
+      "version": 0,
+      "repeat": 3,
+      "passed": false,
+      "exit_codes": [
+        1
+      ],
+      "duration_s": 0.72,
+      "failing_ids": [
+        "tests/test_black.py::BlackTestCase::test_beginning_backslash"
+      ],
+      "import_error": false,
+      "log_prefix": "/home/omarmohey/pilot/results/logs/black-4/trigger_v0_r3"
+    },
+    {
+      "version": 1,
+      "repeat": 1,
+      "passed": true,
+      "exit_codes": [
+        0
+      ],
+      "duration_s": 0.773,
+      "failing_ids": [],
+      "import_error": false,
+      "log_prefix": "/home/omarmohey/pilot/results/logs/black-4/trigger_v1_r1"
+    },
+    {
+      "version": 1,
+      "repeat": 2,
+      "passed": true,
+      "exit_codes": [
+        0
+      ],
+      "duration_s": 0.971,
+      "failing_ids": [],
+      "import_error": false,
+      "log_prefix": "/home/omarmohey/pilot/results/logs/black-4/trigger_v1_r2"
+    },
+    {
+      "version": 1,
+      "repeat": 3,
+      "passed": true,
+      "exit_codes": [
+        0
+      ],
+      "duration_s": 1.087,
+      "failing_ids": [],
+      "import_error": false,
+      "log_prefix": "/home/omarmohey/pilot/results/logs/black-4/trigger_v1_r3"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "reproduced": true,
+    "failure_category": null,
+    "failure_detail": "",
+    "failure_log": null,
+    "contributing_factors": [],
+    "buggy_runs_failed": "3/3",
+    "fixed_runs_passed": "3/3"
+  },
+  "fixups": [
+    {
+      "name": "fixup_v0",
+      "written": true,
+      "why": "bugsinpy-compile fails to pip-install the editable 'black' line, so setup.py never writes _black_version.py"
+    },
+    {
+      "name": "fixup_v1",
+      "written": true,
+      "why": "bugsinpy-compile fails to pip-install the editable 'black' line, so setup.py never writes _black_version.py"
+    }
+  ],
+  "timings": {
+    "checkout_v0": 9.411,
+    "compile_v0": 423.506,
+    "checkout_v1": 10.012,
+    "compile_v1": 374.967,
+    "setup_total_s": 817.896,
+    "trigger_total_s": 4.892
+  }
+}
