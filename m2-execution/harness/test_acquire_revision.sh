@@ -81,10 +81,11 @@ rep_has "report: diff hash recorded" c4 '"pyproject_diff_sha256": "'
 if [ -s "$T/r/c4.json.pyproject.diff" ]; then ok "the diff is saved next to the report"; else bad "the diff is saved next to the report"; fi
 
 # ---------- ancestry ----------
-run "$C1"; rc_is "older commit is refused by default" 91; err_has "message says older" "OLDER"
-run "$C1" --allow-older --report "$T/r/c1.json"; rc_is "older commit accepted with --allow-older" 0
+run "$C1" --report "$T/r/c1.json"; rc_is "older commit is accepted by default" 0
+err_has "older commit prints a warning" "OLDER"
 rep_has "report: relation older" c1 '"relation": "older"'
-run "$D1" --allow-older; rc_is "diverged history is refused even with --allow-older" 91
+run "$C1" --allow-older; rc_is "--allow-older is still accepted (no effect)" 0
+run "$D1"; rc_is "diverged history is refused" 91
 err_has "message says not a descendant" "not a descendant"
 run "$U1"; rc_is "unrelated history is refused" 91; err_has "message says unrelated" "unrelated"
 

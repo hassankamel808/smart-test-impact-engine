@@ -117,7 +117,8 @@ else
   fork ($REPO_URL): ${FORK_ERR:-no answer}"; fi
     msg="$msg
 A commit hash does not identify a repository. If this commit lives in a fork, pass the fork's clone URL:
-  --repo-url https://github.com/<owner>/<repo>.git   (public repositories only)"
+  --repo-url https://github.com/<owner>/<repo>.git   (public repositories only)
+A misspelled, missing or private repository gives the same kind of error (GitHub asks for credentials, and prompts are disabled)."
     die 90 "$msg"
   }
   TARGET_KIND="$SRC_KIND"; TARGET_URL="$SRC_URL"
@@ -140,8 +141,7 @@ esac
 case "$REL" in
   descendant) ;;
   older)
-    $ALLOW_OLDER || die 91 "commit $SHA is OLDER than the pinned commit (an ancestor of it, $BETWEEN commit(s) before). It is not a descendant of the pin. Pass --allow-older to run a historical commit."
-    warn "commit is $BETWEEN commit(s) OLDER than the pinned commit; accepted because of --allow-older." ;;
+    warn "commit is $BETWEEN commit(s) OLDER than the pinned commit (an ancestor of it). Accepted: historical commits are allowed by default. Their tests and dependencies may differ from the pin." ;;
   diverged)
     if [ -z "$MB" ]; then
       die 91 "commit $SHA is not a descendant of the pinned commit and shares no history with it (unrelated repository history). Refusing."
