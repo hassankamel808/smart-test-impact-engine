@@ -212,10 +212,9 @@ The M4 scripts and canonical test list are:
 - `experiments/m4/export_coverage_expanded.py`
 - `experiments/m4/canonical-collected-tests.txt`
 
-Run outputs are kept separately under:
+The outputs of `coverage-001` and `coverage-002` are not kept in this
+repository. The other run outputs are kept separately under:
 
-- `experiments/m4/runs/coverage-001/`
-- `experiments/m4/runs/coverage-002/`
 - `experiments/m4/runs/coverage-003/`
 - `experiments/m4/runs/coverage-004/`
 - `experiments/m4/runs/coverage-005/`
