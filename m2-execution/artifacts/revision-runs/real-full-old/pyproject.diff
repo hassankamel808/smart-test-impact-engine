@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index d6535795..3f90f522 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -84,7 +84,7 @@ cov-tests = [
+ ]
+ docs = [
+     "furo==2025.12.19",
+-    "myst-parser==5.2.0",
++    "myst-parser==5.1.0",
+     "sphinx-copybutton==0.5.2",
+     "sphinx==9.2.0",
+     "sphinxcontrib-programoutput==0.20",

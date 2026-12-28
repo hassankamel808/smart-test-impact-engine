@@ -1,0 +1,9 @@
+revision: 4799e3405c070545855722647cbc965eb527b41e
+pinned_revision: 0aa7ce6926f097d06e348edf89937d3f770b37f1
+source: git archive from /mnt/c/Users/DELL/Desktop/team-repo/m2-execution/work/revisions
+files: 576
+tree_sha256: 7f5ac7533af53798c8e51a2daeba1b79e99279553864008ca48a08fa2763046b
+generated: src/_black_version.py (version 0.0.0+staged.4799e34)
+dependencies: pyproject.toml DIFFERS from the pinned revision: the locked dependencies may not fit
+ pyproject.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
