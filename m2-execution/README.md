@@ -67,22 +67,35 @@ python3 security/stress/stress_test.py artifacts/stress_test_rerun.md
 
 ## Exit codes
 
+`run_selected.sh` and `acquire_revision.sh`: see [`docs/selected_and_historical_runs.md`](docs/selected_and_historical_runs.md) section 5, which says which codes were seen in a run, in a test, or only read from the code.
+
 | Script | Code | Meaning |
 |---|---|---|
 | `run_suite.sh` | 0 to 5 | pytest's own exit code, saved in `meta.json` and then returned |
-| `run_suite.sh`, `run_restricted.sh` | 71 | `docker/IMAGE_DIGEST.txt` missing |
+| `run_suite.sh`, `run_selected.sh`, `run_restricted.sh` | 71 | `docker/IMAGE_DIGEST.txt` missing |
 | | 72 | image tag does not match the recorded image ID |
-| `run_suite.sh` | 73 | run folder already exists (never overwritten) |
-| `run_suite.sh` | 74 | invalid run id |
-| `run_suite.sh`, `run_restricted.sh` | 75 | unsafe output directory, or `runs/` is a symlink |
+| `run_suite.sh`, `run_selected.sh` | 73 | run folder already exists (never overwritten) |
+| | 74 | invalid run id |
+| `run_suite.sh`, `run_selected.sh`, `run_restricted.sh` | 75 | unsafe output directory, or `runs/` is a symlink |
+| `run_selected.sh` | 0 to 5 | pytest's own exit code (selected or full mode), saved in `meta.json` first |
+| | 64 | usage error (including `--all` without `--rev`) |
+| | 78 | invalid test list, or an ID not in the revision's inventory |
+| | 79 | bad SHA, staging problem, staged file list differs from the commit's tree, or collection failed |
+| | 80 | a helper failed to run |
+| | 81 | wrong Black imported in the container |
+| `run_selected.sh`, `acquire_revision.sh` | 90 | commit could not be obtained |
+| | 91 | commit not related to the pinned commit (refused) |
+| | 92 | invalid repository URL |
+| | 93 | revision cache problem |
 | `build.sh` | 76 | wrong or dirty Black checkout |
-| `build.sh` | 77 | rebuilt image ID differs from the recorded one |
+| | 77 | rebuilt image ID differs from the recorded one |
 | `reconcile_run.py` | 0 | clean: records exactly match the inventory, same IDs in every run |
 | | 1 | not clean: missing, duplicate or unmatched JUnit cases, or record problems |
 | `compare_runs.py` | 0 | all validations pass |
 | | 1 | at least one validation failed |
 | `test_negative_paths.sh` | 0 / 1 | no case failed / at least one case failed (skipped cases are listed) |
 | `stress_test.py` | 0 / 1 | no probe failed or errored (a skipped probe still gives 0, so read the report) / at least one probe failed or errored |
+| `test_acquire_revision.sh`, `test_run_selected_host.sh` | 0 / 1 | all checks passed / at least one failed |
 
 ## Security
 
