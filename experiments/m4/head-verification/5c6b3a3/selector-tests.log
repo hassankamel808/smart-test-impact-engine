@@ -1,0 +1,32 @@
+test_added_source_file_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_cached_function_change_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_changed_file_without_any_coverage_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_changed_fixture_selects_matching_parametrisation (test_dynamic_selection.SelectionTests) ... ok
+test_changed_function_no_test_covers_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_changed_test_module_selects_all_its_tests (test_dynamic_selection.SelectionTests) ... ok
+test_def_line_change_falls_back_to_file_level (test_dynamic_selection.SelectionTests) ... ok
+test_deleted_source_file_uses_file_level_coverage (test_dynamic_selection.SelectionTests) ... ok
+test_helper_called_by_cached_function_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_helper_in_another_module_called_by_cached_function_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_import_alias_is_a_known_cache_blind_spot (test_dynamic_selection.SelectionTests) ... ok
+test_mandatory_fallback_is_always_included (test_dynamic_selection.SelectionTests) ... ok
+test_modified_function_selects_only_tests_that_ran_its_body (test_dynamic_selection.SelectionTests) ... ok
+test_new_test_at_head_is_selected_and_deleted_test_is_recorded (test_dynamic_selection.SelectionTests) ... ok
+test_partial_evidence_never_gives_a_narrow_selection (test_dynamic_selection.SelectionTests) ... ok
+test_relative_revision_data_is_made_absolute (test_dynamic_selection.SelectionTests) ... ok
+test_removing_the_cache_decorator_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_renamed_and_modified_file_maps_through_old_path (test_dynamic_selection.SelectionTests) ... ok
+test_snapshot_from_another_revision_is_partial (test_dynamic_selection.SelectionTests) ... ok
+test_source_file_moved_out_of_scope_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_status_complete_only_with_base_snapshot_and_head_inventory (test_dynamic_selection.SelectionTests) ... ok
+test_test_support_change_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_uncached_function_in_the_same_file_stays_function_level (test_dynamic_selection.SelectionTests) ... ok
+test_unmapped_non_python_file_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_unmatched_fixture_with_head_inventory_forces_full_suite (test_dynamic_selection.SelectionTests) ... ok
+test_unmatched_fixture_without_head_inventory_is_partial (test_dynamic_selection.SelectionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.497s
+
+OK
+exit code: 0

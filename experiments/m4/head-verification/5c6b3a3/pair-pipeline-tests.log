@@ -1,0 +1,48 @@
+test_gaps_are_found (test_other_projects.CoverageGaps) ... skipped 'needs Linux, pytest and Coverage.py'
+test_dependency_groups (test_other_projects.Environment) ... skipped 'runs in the Python 3.12 image; tomllib needs 3.11'
+test_no_python_package (test_other_projects.ProjectDetection) ... ok
+test_production_scope (test_other_projects.ProjectDetection) ... ok
+test_repository_names_fit_the_snapshot_schema (test_other_projects.ProjectDetection) ... ok
+test_settings (test_other_projects.ProjectDetection) ... ok
+test_unsuitable_projects_stop_before_anything_runs (test_other_projects.ProjectDetection) ... ok
+test_changed_test_module (test_other_projects.StrictSelection) ... ok
+test_comments_outside_functions_select_nothing (test_other_projects.StrictSelection) ... ok
+test_constant_change_runs_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_deleted_test_data_runs_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_function_change_selects_only_its_tests (test_other_projects.StrictSelection) ... ok
+test_function_run_at_import_time_runs_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_name_defined_twice_and_run_at_import_time (test_other_projects.StrictSelection) ... ok
+test_name_defined_twice_uses_the_whole_file (test_other_projects.StrictSelection)
+The getter and the setter share a name; the getter's tests must not be lost. ... ok
+test_signature_or_new_function_runs_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_test_module_used_by_another_runs_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_top_level_documents_are_ignored (test_other_projects.StrictSelection) ... ok
+test_uncovered_function_runs_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_whole_file_changes_and_unknown_files_run_the_full_suite (test_other_projects.StrictSelection) ... ok
+test_five_dynamic_selections_are_unchanged (test_run_revision.HistoricalFixes) ... ok
+test_stage_d_handoff_is_unchanged (test_run_revision.HistoricalFixes) ... ok
+test_a_project_without_tests_is_refused (test_run_revision.InvalidInput) ... ok
+test_a_tree_is_not_a_commit (test_run_revision.InvalidInput) ... ok
+test_bad_inventory_files (test_run_revision.InvalidInput) ... ok
+test_existing_output_is_not_overwritten (test_run_revision.InvalidInput) ... ok
+test_fix_id_uses_the_pull_request_only_for_a_direct_parent (test_run_revision.InvalidInput) ... ok
+test_identical_commits_even_when_abbreviated (test_run_revision.InvalidInput) ... ok
+test_not_a_git_repository (test_run_revision.InvalidInput) ... ok
+test_output_root_outside_the_repository_or_historical (test_run_revision.InvalidInput) ... ok
+test_unknown_and_malformed_commits (test_run_revision.InvalidInput) ... ok
+test_csv_columns_and_order (test_run_revision.UnlistedPair) ... ok
+test_failed_generation_is_not_published (test_run_revision.UnlistedPair) ... ok
+test_historical_output_folders_are_refused (test_run_revision.UnlistedPair) ... ok
+test_json_fields_and_types_are_ones_the_five_use (test_run_revision.UnlistedPair) ... ok
+test_missing_evidence_is_not_replaced_by_another_revision (test_run_revision.UnlistedPair) ... ok
+test_pair_is_not_one_of_the_five (test_run_revision.UnlistedPair) ... ok
+test_provenance_names_the_supplied_commits (test_run_revision.UnlistedPair) ... ok
+test_same_file_names (test_run_revision.UnlistedPair) ... ok
+test_snapshot_provenance_fields_match (test_run_revision.UnlistedPair) ... ok
+test_validator_and_checksums (test_run_revision.UnlistedPair) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 27.137s
+
+OK (skipped=2)
+exit code: 0

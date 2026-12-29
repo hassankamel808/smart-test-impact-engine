@@ -1,0 +1,5 @@
+commit: 5c6b3a3cb1b700444a660506302a90d537eb97f8
+date_utc: 2026-12-29T11:11:10Z
+host: Linux 5.10.16.3-microsoft-standard-WSL2 x86_64
+python: Python 3.10.12, jsonschema 4.23.0
+git: git version 2.34.1
