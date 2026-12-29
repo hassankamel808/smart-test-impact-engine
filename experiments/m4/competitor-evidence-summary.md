@@ -1,0 +1,9 @@
+# Competitor evidence
+
+| System | Public evidence | Limits for Gate 2 |
+| --- | --- | --- |
+| Meta | The authors’ paper describes a learned selector and treatment of flaky failure signals. Meta engineering reports catching more than 99.9% of regressions before exposure to other engineers while running about one-third of tests transitively dependent on modified code. [Technical paper](https://arxiv.org/abs/1810.05286), [official deployment report](https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/). | This is a first-party result on Meta’s infrastructure and test population. Comparable Black recall and timing remain unverified. |
+| CloudBees Smart Tests | Vendor documentation describes a service that receives test sessions, ranks candidates and returns a configurable subset. It describes semantic similarity as a predictive signal. [Selection approach](https://docs.cloudbees.com/docs/cloudbees-smart-tests/latest/features/predictive-test-selection/how-we-select-tests), [subset interface](https://docs.cloudbees.com/docs/cloudbees-smart-tests/latest/send-data-to-smart-tests/subset/subset-predictive-test-selection). | Training implementation, recall at a fixed budget, and comparable end-to-end timing remain unverified against the M2 suite. |
+| Develocity | The vendor manual documents predictive selection for compatible build and test integrations and recommends complementary executions later in the change lifecycle. [User manual](https://docs.gradle.com/develocity/predictive-test-selection). | The documented ecosystem and execution policy differ from the pinned Python experiment. The underlying model and directly comparable recall and overhead remain unverified. |
+
+The public sources establish design and evaluation precedents. Gate 2’s external measured baseline is testmon under the agreed experiment configuration.

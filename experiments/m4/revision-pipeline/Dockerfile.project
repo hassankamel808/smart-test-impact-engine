@@ -1,0 +1,15 @@
+# Revision image for a project other than Black: the pair's environment image with /app replaced by
+# one revision. Dependencies stay the head revision's, so base and head differ in source only.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+ARG REVISION
+LABEL org.smart-test-impact.black-revision="${REVISION}"
+USER root
+RUN rm -rf /app && mkdir /app
+COPY source/ /app/
+WORKDIR /app
+# No "||" fallback: a failed install must fail the build.
+RUN pip install --no-deps --use-pep517 -e . \
+ && chown -R runner:runner /app
+USER runner
+CMD ["pytest", "--version"]

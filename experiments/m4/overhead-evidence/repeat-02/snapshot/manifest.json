@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "coverage_config": {
+      "path": "pyproject.toml",
+      "sha256": "f256d18cb3c9029c5b02582b156c6e6a55b4881f5436e877c05b219db34c0459",
+      "size_bytes": 7708,
+      "tool_version": "m4-collector-v2/coverage-7.17.3",
+      "type": "coverage-config"
+    },
+    "coverage_matrix": {
+      "path": "coverage-matrix.csv",
+      "sha256": "9778ce5f4306bfad9e919905225b3f650a809d7525ef13bada97b964fb93f8ab",
+      "size_bytes": 124047,
+      "tool_version": "m4-collector-v2/coverage-7.17.3",
+      "type": "coverage-matrix-csv"
+    },
+    "dependency_lock": {
+      "path": "dependency-freeze.txt",
+      "sha256": "afa74593ebd6abd2fc97f0bdbe9c56cc9b1fa21c0e9f45b986834bb07a11302b",
+      "size_bytes": 968,
+      "tool_version": "25.0.1",
+      "type": "dependency-lock"
+    },
+    "per_test_mapping": {
+      "path": "per-test-line-coverage.csv",
+      "sha256": "76fe140b46e528a39c096cad8e9f0bacfb0e781dcc64e0dbbb1a6813df2f7ad0",
+      "size_bytes": 81047463,
+      "tool_version": "m4-collector-v2/coverage-7.17.3",
+      "type": "per-test-lines-csv"
+    },
+    "raw_coverage": {
+      "path": "raw-coverage.sqlite",
+      "sha256": "9d15b9ac49f7449bee32fe116d545ce6e323fb3ec26e82770cf232f79854a122",
+      "size_bytes": 42659840,
+      "tool_version": "7.17.3",
+      "type": "coverage-sqlite"
+    },
+    "test_inventory": {
+      "path": "collected-test-ids.txt",
+      "sha256": "20ce9ce8c7616a1d1c77351ae835ebec3115284fdfe800cef557d0bbcd945f4c",
+      "size_bytes": 55401,
+      "tool_version": "9.2.0",
+      "type": "pytest-nodeids"
+    }
+  },
+  "collected_at": "2026-12-11T01:12:03.094240+00:00",
+  "commit_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+  "configuration": {
+    "collection_command": [
+      "/usr/local/bin/python",
+      "/m4/collect_snapshot.py",
+      "collection",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--collect-only"
+    ],
+    "coverage_command": [
+      "/usr/local/bin/python",
+      "/m4/collect_snapshot.py",
+      "coverage",
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    "coverage_engine": "ctrace",
+    "environment_variables": {
+      "COVERAGE_CORE": "ctrace",
+      "LANG": "C.UTF-8",
+      "PYTEST_ADDOPTS": null,
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": null,
+      "PYTHONUNBUFFERED": "1",
+      "SETUPTOOLS_SCM_PRETEND_VERSION": "0.0.0+pinned.0aa7ce6"
+    },
+    "optional_dependencies": [
+      "d",
+      "jupyter"
+    ],
+    "production_scope": [
+      "src",
+      "action/main.py"
+    ],
+    "test_phase": "full (M2 pinned inventory)",
+    "worker_count": 1
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "coverage_version": "7.17.3",
+    "docker": {
+      "digest": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+      "image": "black-ref:0aa7ce6"
+    },
+    "os": "Linux",
+    "pytest_cov_version": null,
+    "pytest_version": "9.2.0",
+    "python_version": "3.12.16"
+  },
+  "repository": "psf/black",
+  "schema_version": 2
+}

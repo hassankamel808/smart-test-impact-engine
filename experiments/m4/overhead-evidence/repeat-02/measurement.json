@@ -1,0 +1,18 @@
+{
+  "image_id": "sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef",
+  "revision_sha": "0aa7ce6926f097d06e348edf89937d3f770b37f1",
+  "changed_file_scenario": "src/black/mode.py",
+  "selected_count": 541,
+  "snapshot_id": "d1a326a5f3cdcda2b081447a6e40a769f44f42012f91b5df9ec4f7a599001ff7",
+  "full_suite_without_coverage_wall_s": 62.912721250000004,
+  "collection_pipeline_wall_s": 321.246991333,
+  "collect_only_s": 2.3503276330000062,
+  "full_suite_with_coverage_s": 284.59476257899996,
+  "export_s": 31.675750189999917,
+  "save_s": 0.2027819580000596,
+  "retrieve_s": 0.07630037500007347,
+  "selector_analysis_s": 0.004135207999979684,
+  "selected_execution_wall_s": 62.551257792,
+  "warm_end_to_end_s": 62.631693375000054,
+  "cold_end_to_end_s": 384.0814666660001
+}

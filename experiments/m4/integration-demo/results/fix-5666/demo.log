@@ -1,0 +1,82 @@
+[2026-12-19T21:48:35Z] fix fix-5666  base a2673740565ec4c29a265c74ea93a2e6da2db79b  head 4799e3405c070545855722647cbc965eb527b41e
+[2026-12-19T21:48:35Z] M3 commit 129012a6d610e43ed7dc1ef7dda56db30223f1eb (origin/member_3), image black-rev:4799e3405c07 sha256:16057f56952dcf871341a4135d87766aec9339b747be56544365623dddc3266b
+22492cb94ae7de2fea3496f74e5cb3fa1e982cdd7ae824c62826509422fd2173  /home/codespace/m4-revision-work/m3-129012a6d610e43ed7dc1ef7dda56db30223f1eb/src/hybrid_selector.py
+{
+  "fix_id": "fix-5666",
+  "written": "/home/codespace/m4-revision-work/m3-129012a6d610e43ed7dc1ef7dda56db30223f1eb/src/output/m4_results.json",
+  "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+  "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+  "selection_status": "complete",
+  "selected_tests_count": 38,
+  "next_step": "run M3's static analysis for exactly these base and head SHAs, then src/hybrid_selector.py"
+}
+[2026-12-19T21:48:36Z] scenario both-arm-C: arm C, static=/m3/src/output/selected_tests.json
+[2026-12-19T21:48:37Z]   exit 0, Final selected tests: 86
+[2026-12-19T21:48:37Z] scenario both-arm-D: arm D, static=/m3/src/output/selected_tests.json
+[2026-12-19T21:48:38Z]   exit 0, Final selected tests: 86
+[2026-12-19T21:48:38Z] scenario static-missing-arm-C: arm C, static=/m3/src/output/does-not-exist.json
+[2026-12-19T21:48:38Z]   exit 0, Final selected tests: 38
+[2026-12-19T21:48:38Z] scenario static-missing-arm-D: arm D, static=/m3/src/output/does-not-exist.json
+[2026-12-19T21:48:40Z]   exit 0, Final selected tests: 564
+[2026-12-19T21:48:40Z] scenario commit-mismatch-arm-C: arm C, static=/out/inputs/static_other_pair.json
+[2026-12-19T21:48:40Z]   exit 0, Final selected tests: 0
+[2026-12-19T21:48:40Z] scenario commit-mismatch-arm-D: arm D, static=/out/inputs/static_other_pair.json
+[2026-12-19T21:48:42Z]   exit 0, Final selected tests: 560
+[2026-12-19T21:48:42Z] scenario partial-m4-static-missing-arm-C: arm C, static=/m3/src/output/does-not-exist.json
+[2026-12-19T21:48:42Z]   exit 0, Final selected tests: 39
+[2026-12-19T21:48:42Z] scenario partial-m4-static-missing-arm-D: arm D, static=/m3/src/output/does-not-exist.json
+[2026-12-19T21:48:44Z]   exit 0, Final selected tests: 565
+{
+  "hybrid_results": "hybrid_results.json",
+  "hybrid_ids": 86,
+  "resolution_counts": {
+    "unresolved": 6,
+    "exact": 68,
+    "function": 12
+  },
+  "pytest_node_ids": 435,
+  "test_file_forms_in_hybrid_output": {
+    "windows-absolute": 48,
+    "repository-relative": 38
+  },
+  "unresolved": [
+    "tests.test_black::BlackTestCase.test_one_empty_line",
+    "tests.test_black::BlackTestCase.test_string_quotes",
+    "tests.test_ipynb::test_bare_question_mark_usage_noop",
+    "tests.test_ipynb::test_non_magic_get_ipython_calls",
+    "tests.test_ipynb::test_non_python_notebook_from_kernelspec",
+    "tests.test_ipynb::test_python_notebook_from_kernelspec"
+  ],
+  "unresolved_causes": {
+    "tests.test_black::BlackTestCase.test_one_empty_line": "class method written as Class.method; pytest uses Class::method",
+    "tests.test_black::BlackTestCase.test_string_quotes": "class method written as Class.method; pytest uses Class::method",
+    "tests.test_ipynb::test_bare_question_mark_usage_noop": "no such test in the head revision's inventory",
+    "tests.test_ipynb::test_non_magic_get_ipython_calls": "no such test in the head revision's inventory",
+    "tests.test_ipynb::test_non_python_notebook_from_kernelspec": "no such test in the head revision's inventory",
+    "tests.test_ipynb::test_python_notebook_from_kernelspec": "no such test in the head revision's inventory"
+  }
+}
+[2026-12-19T21:48:44Z] raw Hybrid IDs given to pytest as they are (first 3):
+[2026-12-19T21:48:45Z]   exit 4: 
+[2026-12-19T21:48:45Z] resolved pytest node IDs, executed in black-rev:4799e3405c07:
+[2026-12-19T21:49:41Z]   exit 0: 432 passed, 3 skipped in 54.76s
+PASS     m3-unmodified: sha256 22492cb94ae7de2fea3496f74e5cb3fa1e982cdd7ae824c62826509422fd2173
+PASS     m4-accepted: M4 file: 38 tests, status complete
+PASS     m3-static-accepted: static file: 48 tests
+PASS     commit-compatibility: base a2673740565ec4c29a265c74ea93a2e6da2db79b head 4799e3405c070545855722647cbc965eb527b41e
+PASS     normalized-deduplicated: 86 IDs; M4 38 raw -> 38 normalised; static 48 raw -> 48 normalised
+PASS     union: |M4| 38 + |static| 48 - overlap 0 = 86; Hybrid 86
+PASS     per-test-reasons: M4 reason codes and STATIC_DEPENDENCY kept per test
+PASS     m4-status-preserved: M4 status complete; Hybrid analysis_completeness complete: None
+FINDING  m4-fallback-provenance-carried: carried: {'fallback_reason': False, 'snapshot_id': False}. M3's output has no field for them today; they stay in m4_results.json and m4_provenance.json next to it. Proposed for M3: copy m4.fallback, m4.fallback_reason and a provenance reference into hybrid_results.json.
+FINDING  raw-hybrid-ids-not-executable: pytest --collect-only on the first 3 Hybrid IDs exited 4; test_file forms in the Hybrid output: {'windows-absolute': 48, 'repository-relative': 38}
+PASS     execution-m4: M4 IDs unresolved: none; resolved selection ran: pytest exit 0, JUnit tests 435 of 435 node IDs
+FAIL     execution-hybrid: 86 Hybrid IDs -> {'unresolved': 6, 'exact': 68, 'function': 12} -> 435 node IDs. Unresolved, all from M3's static input: tests.test_black::BlackTestCase.test_one_empty_line (class method written as Class.method; pytest uses Class::method); tests.test_black::BlackTestCase.test_string_quotes (class method written as Class.method; pytest uses Class::method); tests.test_ipynb::test_bare_question_mark_usage_noop (no such test in the head revision's inventory); tests.test_ipynb::test_non_magic_get_ipython_calls (no such test in the head revision's inventory); tests.test_ipynb::test_non_python_notebook_from_kernelspec (no such test in the head revision's inventory); tests.test_ipynb::test_python_notebook_from_kernelspec (no such test in the head revision's inventory)
+FINDING  static-missing-arm-C: selected 38 (exactly M4), fallback_flag False, completeness partial. Arm C uses the M4 selection alone and labels it partial. With a partial M4 input this is an incomplete dynamic-only selection; Arm C must not be used for execution in that case.
+PASS     static-missing-arm-D: fallback tier PATH_BASED, selected 564 (M4 38 all included)
+PASS     commit-mismatch-not-combined: Arm C selected 0; Arm D fallback PATH_BASED, selected 560
+FINDING  commit-mismatch-arm-C-empty: Arm C returns 0 tests (no fallback). Arm D returns 560 via PATH_BASED, not necessarily the full suite.
+FINDING  partial-m4-static-missing-arm-C: M4 pilot input status partial, 39 tests. Arm C selected 39 (exactly the partial M4 set), fallback_flag False, completeness partial: Static input is unavailable or invalid.; M4 selection status is 'partial'.. This is the risk the leader named: an incomplete dynamic-only selection. It is labelled partial, not hidden, but Arm C applies no widening.
+PASS     partial-m4-static-missing-arm-D: fallback tier PATH_BASED, selected 565 (partial M4 39 all included), completeness partial
+PASS     m4-partial-status-preserved: Arm C: Static input is unavailable or invalid.; M4 selection status is 'partial'.
+[2026-12-19T21:49:41Z] done: /workspaces/m4/experiments/m4/integration-demo/results/fix-5666/verification.json (exit 1)

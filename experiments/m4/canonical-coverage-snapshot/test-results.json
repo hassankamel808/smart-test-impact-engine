@@ -1,0 +1,3982 @@
+{
+  "exit_status": 0,
+  "tests": {
+    "tests/test_action.py::test_required_version_accepts_specifiers[ 26 -~=26.0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_accepts_specifiers[-]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_accepts_specifiers[26-~=26.0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_accepts_specifiers[26.1.0-==26.1.0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_accepts_specifiers[<27-<27]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_accepts_specifiers[>=26,<27->=26,<27]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_accepts_specifiers[~=26.1-~=26.1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_rejects_non_specifiers[26.1.0 extra]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_rejects_non_specifiers[<27 @ https://example.invalid/black.whl]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_rejects_non_specifiers[@ https://example.invalid/black.whl]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_action.py::test_required_version_rejects_non_specifiers[not a version]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_assertFormatEqual_print_full_tree": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_assertFormatEqual_print_tree_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_bpo_2142_workaround": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_bpo_33660_workaround": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_broken_symlink": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_carriage_return_edge_cases": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_check_diff_use_together": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_cli_rejects_non_string_pyproject_regex_configs": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_cli_rejects_non_table_black_config": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_cli_unstable": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_changed": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_check": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_check_changed": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_color_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_config": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_fast": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_parent_config": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_code_option_safe": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_debug_visitor": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_decode_with_encoding": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_detect_debug_f_strings": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_detect_pos_only_arguments": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_disjoint_line_ranges_leave_repeated_middle_line_unchanged": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_docstring_still_splits_on_real_line_breaks": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_docstring_with_non_newline_line_break": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_empty_ff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_encoding_declaration_moved_without_effect": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_endmarker": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_expression_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_expression_diff_with_color": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_expression_ff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_false_positive_symlink_output_issue_3384": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_find_project_root": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_find_project_root_no_common_parent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_find_pyproject_toml": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_linux": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_fmt_off_closed_trailing_blank_lines_are_normalized": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_fmt_off_unclosed_formats_preceding_code_and_preserves_trailing": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_fmt_off_unclosed_trailing_blank_lines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_for_handled_unexpected_eof_error": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_force_excluded_stdin_is_echoed_unchanged": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_format_file_contents": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_format_file_in_place_diff_without_stdout_buffer": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_format_stdin_to_stdout_without_buffer": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_get_features_used": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_get_features_used_decorator": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_get_features_used_for_future_flags": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_get_future_imports": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_github_output_in_cli": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_ignored_encoding_declaration_stays_ignored": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_ignored_encoding_declaration_stays_ignored_in_file": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_infer_target_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_invalid_black_num_workers": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_invalid_cli_regex": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_invalid_config_return_code": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_is_filesystem_root": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_is_filesystem_root_error_handling": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_lib2to3_parse": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_after_leading_blank_lines_target_the_right_lines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_at_start_of_file_stay_inside_joined_statement": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_blank_lines_after_imports": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_do_not_format_later_identical_lines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_fmt_off_prefix_comment_indentation_is_stable": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_in_pyproject_toml": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_preserves_unselected_prefix_trailing_whitespace": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_remove_selected_trailing_blank_lines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_removed_at_start_of_file_stay_unformatted": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_with_code_option": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_with_ipynb": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_with_multiple_sources": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_with_source": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_line_ranges_with_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_lines_with_leading_tabs_expanded": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_multi_file_force_py36": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_multi_file_force_pyi": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_newline_comment_interaction": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_newline_type_detection": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_no_common_parent_warns_and_formats": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_no_src_fails": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_normalize_line_endings": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_one_empty_line": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_one_empty_line_ff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml_project_metadata": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_pep_572_version_detection": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_pep_695_version_detection": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_pep_696_version_detection": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_pipe_force_py36": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_pipe_force_pyi": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_piping": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_piping_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_piping_diff_with_color": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_piping_diff_with_color_respects_no_color": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_preserves_line_endings": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin_when_echoing_the_source": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_python315": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_python315_version_detection": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_python37": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_read_pyproject_toml": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_read_pyproject_toml_from_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_read_pyproject_toml_rejects_non_string_regex_configs": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_code_without_stdout_buffer": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_and_existing_path": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_empty": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_filename": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_filename_ipynb": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_reformat_one_with_stdin_filename_pyi": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_report_normal": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_report_quiet": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_report_respects_no_color": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_report_verbose": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_report_write_github_outputs": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_required_version_does_not_match_on_minor_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_required_version_does_not_match_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_required_version_matches_partial_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_required_version_matches_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_root_logger_not_used_directly": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_single_file_force_py36": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_single_file_force_pyi": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_skip_magic_trailing_comma": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_skip_source_first_line": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_skip_source_first_line_via_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_skip_source_first_line_when_mixing_newlines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_skip_source_first_line_with_crlf_newlines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_spellcheck_pyproject_toml": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_src_and_code_fails": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_string_quotes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_tab_comment_indentation": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_warn_on_reformatting_root": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_assert_equivalent_basic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_assert_equivalent_del": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_assert_equivalent_fstring": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_assert_equivalent_strings": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_equivalency_ast_parse_failure_includes_error": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_mixed_target_versions_with_runtime_no_warning": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_target_version_at_runtime_no_warning": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_target_version_exceeds_runtime_clear_error_message": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_target_version_exceeds_runtime_no_warning_with_fast": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestASTSafety::test_target_version_exceeds_runtime_warning": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_broken_file": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_dir_creation_error_disables_cache": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_dir_option[False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_dir_option[True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_dir_option_does_not_write_grammar_cache_to_env": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_dir_option_with_no_cache_does_not_create_directory": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_empty_file": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_file_length": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_file_path_ignores_python_cell_magic_separators": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_key": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_multiple_files": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_multiple_files_when_writeback_diff[no-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_multiple_files_when_writeback_diff[with-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_single_file_already_cached": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_unreadable_file_is_a_miss": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_used_when_writeback_diff_already_cached[no-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_used_when_writeback_diff_already_cached[with-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_written_when_writeback_diff_and_unmodified[no-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_cache_written_when_writeback_diff_and_unmodified[with-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_failed_formatting_does_not_get_cached": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_filter_cached": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_filter_cached_hash": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_get_cache_dir": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[check-process-pool]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[check-thread-pool]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[diff-process-pool]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[diff-thread-pool]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[format-process-pool]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_interrupted_run_is_not_reported_as_success[format-thread-pool]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_flag_prevents_writes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_when_line_ranges[check]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_when_line_ranges[format]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_when_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_when_writeback_diff[no-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_when_writeback_diff[with-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_no_cache_with_multiple_files": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_output_locking_when_writeback_diff[no-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_output_locking_when_writeback_diff[with-color]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_read_cache_line_lengths": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_read_cache_no_cachefile": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_relative_cache_dir_from_config_is_relative_to_config": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_write_cache_creates_directory_if_needed": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_write_cache_read_cache": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestCaching::test_write_cache_write_fail": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestDeFactoAPI::test_format_file_contents": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestDeFactoAPI::test_format_str": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestDeFactoAPI::test_subscript_chain_long_line_performance": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_empty_include": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_exclude_absolute_path": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_exclude_for_issue_1572": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_extend_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_force_exclude_with_parent_dir_path": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_parent_dir_path_through_symlink": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_symlink_and_force_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_extend_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_force_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_filename_and_force_exclude_and_symlink": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_get_sources_with_stdin_symlink_outside_root": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_reinclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_reinclude_root": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_that_ignores_directory": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_that_ignores_subfolders": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_used_as_default": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_used_on_multiple_sources": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_gitignore_with_utf8_bom": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_include_absolute_path": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_include_exclude": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_invalid_gitignore": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_invalid_nested_gitignore": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_nested_gitignore": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_nested_gitignore_directly_in_source_directory": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::TestFileCollection::test_symlinks": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_tabs-18-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_docstring_doctests_remain_executable[docstring_doctest_whitespace-6-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_docstring_with_custom_doctest_option": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_fmt_off_reindent_reports_black_not_the_user": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_form_feed_on_first_line_is_retained": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_invalid_input_error_includes_path_location": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_black.py::test_invalid_input_error_line_number_with_leading_blank_lines": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_custom_content_type_charset": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_fast": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_formatted_code": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_line_length": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_preview": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_python_variant": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_skip_magic_trailing_comma": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_skip_source_first_line": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_skip_string_normalization": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_syntax_error": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDClientTestCase::test_unformatted_code": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDConfiguredCorsTestCase::test_cors_headers_present": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDConfiguredCorsTestCase::test_cors_preflight": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDSmallBodyLimitTestCase::test_blackd_rejects_large_request_body": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_format_code_limits_executor_queue": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_invalid_line_length": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_invalid_python_variant": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_line_length": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_main": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_preview": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_pyi": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_python_variant": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_invalid_encoding": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_needs_formatting": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_no_change": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_non_utf8_charset": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_syntax_error": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_undecodable_charset": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_request_unknown_charset": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_response_black_version_header": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_skip_first_source_line": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_skip_first_source_line_with_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_supported_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_blackd_unsupported_version": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_cors_preflight": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_cors_requests_rejected_by_default": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_normalizes_line_endings": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_preserves_line_endings": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::BlackDTestCase::test_single_character": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus": {
+      "setup": "skipped",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::test_cap_process_pool_workers[linux-64]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_blackd.py::test_cap_process_pool_workers[win32-60]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_concurrency_manager_shutdown.py::test_is_tempdir_too_long_for_unix_sockets": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_concurrency_manager_shutdown.py::test_manager_shutdown_called_for_diff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_concurrency_manager_shutdown.py::test_schedule_formatting_long_tempdir_error": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_concurrency_manager_shutdown.py::test_schedule_formatting_manager_failure_error[eoferror]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_concurrency_manager_shutdown.py::test_schedule_formatting_manager_failure_error[oserror]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_docs.py::test_feature_lists_are_up_to_date": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_empty": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_fmt_off_without_fmt_on_before_single_item": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_line_ranges_line_by_line[basic]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_line_ranges_line_by_line[fmt_off_comment_only]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_line_ranges_line_by_line[fmt_off_comment_only_blank_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_line_ranges_line_by_line[fmt_skip_in_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_line_ranges_line_by_line[function_docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_line_ranges_line_by_line[pattern_matching]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_patma_invalid": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[allow_empty_first_line]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[annotated_assignment_target_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[annotations]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[async_stmts]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[attribute_access_on_number_literals]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[backslash_before_indent]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[backslash_only_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[backslash_only_lines_fstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[backslash_only_lines_tstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[beginning_backslash]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[blank_line_after_stub_method]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[bracketmatch]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[bytes_docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[cantfit]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[class_blank_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[class_methods_new_line]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[collections]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comment_after_escaped_newline]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comment_in_subscript_annotation]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comment_type_hint]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments6]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments8]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments9]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments_in_blocks]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments_in_comprehensions]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments_in_double_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments_in_lambda_default]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments_in_lambda_parameters]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[comments_non_breaking_space]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[composition]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[composition_no_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[conditional_expression]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[context_managers_38]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[context_managers_39]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[context_managers_autodetect_310]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[context_managers_autodetect_311]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[context_managers_autodetect_38]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[context_managers_autodetect_39]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_doctest_custom_option]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_doctest_malformed]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_doctest_tabs]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_doctest_whitespace]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_newline]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_no_extra_empty_line_before_eof]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_no_string_normalization]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[docstring_tabs]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[dummy_implementations]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[empty_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[expression0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[expression1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[f_docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff6]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff9]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff_before_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff_comment_only_async]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff_comment_only_tuple_target]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff_comment_only_with]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff_comments_before_fmt_on]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtonoff_in_fstring_expression]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtpass_imports]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip10]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip11]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip12]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip13]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip6]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip7]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip8]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip9]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_after_bracket_with_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_after_fmtoff_in_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_after_multiline_call]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_after_multiline_import]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_class_header]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_class_header_base]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_compound_body_own_line]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_conditional_in_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_consecutive_statements]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_header_after_comment_only_fmt_off]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_header_bracket_5402]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_header_stub_body]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_in_clause]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_in_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_leaf_bracket_depth]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_line_closes_earlier_bracket]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_multiple_in_clause]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_multiple_strings]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_one_liner_bare_name]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_one_liner_later_clause]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_conditional]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_operand]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_split]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_split_short_line]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_twice]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_own_line_between_statements]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_paired_header]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_type_ignore]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_type_params]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fmtskip_with_fmt_off_in_same_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[form_feeds]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[format_unicode_escape_seq]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[fstring_quotations]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[funcdef_return_type_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[function2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[function]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[function_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[generics_wrapping]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[if_guard_inside_case]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[ignore_pyi]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[import_line_collapse]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[import_spacing]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[is_simple_lookup_for_doublestar_expression]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[jupytext_markdown_fmt]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[keep_newline_after_match]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_async_stub_body]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_backslash_only_line]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_basic]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_decorator_edge_case]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_diff_edge_case]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_exceeding_end]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_off]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_off_comment_only]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_off_comment_only_blank_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_off_comment_only_header]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_off_decorator]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_off_overlap]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_fmt_skip_in_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_format_selected_prefix_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_imports]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_indentation]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_one_line_clauses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_outside_source]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_preserve_blank_lines_before_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_preserve_outside_prefix]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_stacked_decorators]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_two_passes]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[line_ranges_unwrapping]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[linelength6]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[long_strings__overloaded_operators]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[long_strings__type_annotations]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[long_strings_flag_disabled]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_after_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_followed_by_class]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[module_docstring_followed_by_function]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[multiline_consecutive_open_parentheses_ignore]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[multiline_strings]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[nested_stub]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[no_blank_line_before_docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[numeric_literals]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[numeric_literals_skip_underscores]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[one_element_subscript]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[parenthesized_context_managers]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_case_case_small_line_length]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_complex]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_extras]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_generic]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_long]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_simple]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_style]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pattern_matching_with_if_stmt]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep604_union_types_line_breaks]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep646_typed_star_arg_type_var_tuple]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_570]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_572]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_572_do_not_remove_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_572_py310]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_572_py39]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_572_remove_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_572_slices]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_604]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_646]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_654]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_654_style]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_701]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_750]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pep_750_nested_quotes]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[percent_precedence]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[power_op_newline]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[power_op_spacing]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[power_op_spacing_long]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[prefer_rhs_split]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[prefer_rhs_split_reformatted]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_avoid_parens_for_unbreakable_rhs_in_assignments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_cantfit_string]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_comments7]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_fmt_off_class_blank_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_fmtonoff_without_fmt_on_in_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_fmtonoff_without_fmt_on_in_type_params]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_fstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_hug_comparator]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_hug_parens_with_type_ignore]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_keep_commented_expressions_together]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_keep_dict_keys_with_operators]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_keep_trailers_on_bracket_comment_overflow]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_dict_values]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__duplicate_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__east_asian_width]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__edge_case]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__overloaded_operators]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__raw_backslash_continuation]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__regression]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_long_strings__small_line_length]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_magic_trailing_comma_trailer_split]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_parenthesize_expressions_with_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_parenthesize_one_item_sequence_patterns]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_prefer_rhs_split_indexed_assignment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_raw_string_boundary]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_raw_string_merge]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_raw_string_width]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_redundant_comparison_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_redundant_generator_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_redundant_generator_parentheses_skip_mtc]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_redundant_list_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_redundant_subscript_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_redundant_yield_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_remove_multiline_lone_list_item_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_return_annotation_brackets_string]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_simplify_power_operator_hugging]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_simplify_power_operator_hugging_long]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_split_implicit_string_concatenations]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_symmetric_list_concatenation]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_symmetric_list_concatenation_line_length]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_symmetric_list_concatenation_skip_magic]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_top_level_parentheses]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_tstrings]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_type_param_defaults_string_split]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_unpacking_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_unpacking_parens_multiline]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py310]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_walrus_in_subscript_py38]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[preview_wrap_comprehension_in]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[py310_pep572]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pyi_decorated_class_blank_line]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pyi_docstring_blank_lines]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pyi_docstring_blank_lines_no_preview]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pyi_overload_groups]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[pyi_overload_groups_fmt_skip]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[python315]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[python37]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[python38]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[python39]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[raw_docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[raw_docstring_no_string_normalization]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_await_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_except_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_except_types_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_except_types_parens_pre_py314]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_for_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_lone_list_item_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_newline_after_code_block_open]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_parens_from_lhs]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_redundant_parens_in_case_guard]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[remove_with_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[return_annotation_brackets]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[single_line_format_skip_with_multiple_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[skip_magic_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[skip_magic_trailing_comma_generic_wrap]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[slices]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[split_delimiter_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[stable_parenthesize_expressions_with_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[stable_symmetric_list_concatenation]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[standardize_type_comments]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[starred_for_target]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[string_prefixes]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[string_quotes_escaped_trailing_quote]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[stub]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[t_docstring]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[target_version_flag]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[torture]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[trailing_comma_optional_parens1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[trailing_comma_optional_parens2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[trailing_comma_optional_parens3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[trailing_commas_in_leading_parts]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[trailing_comment_after_optional_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[tricky_unicode_symbols]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[tstring_prefix_preview]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[tstring_prefix_skip]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[tstring_prefix_stable]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[tuple_with_stmt]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[tupleassign]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_aliases]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_comment_syntax_error]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_expansion]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_ignore_after_other_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_ignore_attribute_chain]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_unstable]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_with_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_ignore_parenthesized_expression]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_ignore_with_other_comment]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_param_defaults]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[type_params]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[typed_params_trailing_comma]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[unstable_comment_on_optional_parens]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[walrus_in_dict]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[walrus_in_set_py310]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[walrus_in_set_py38]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[walrus_in_set_py39]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[whitespace]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[yield_singleton_tuple]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_format.py::test_simple_format[yield_singleton_tuple_stable]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject[extras-and-marker]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject[include-after-pin]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject[include-before-pin]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject[pin-in-included-group]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject[project-pin]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject[unrelated-include-before-project-pin]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject_missing_pin[include-without-black]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_github_action.py::test_action_use_pyproject_missing_pin[unpinned-black]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_automagic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_dir": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cache_isnt_written_if_no_jupyter_deps_single": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic[custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic[default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_nested": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_noop": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[Correctly change when cell magic registered]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when cell magic not registered]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when other cell magics registered]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[   %%custom_magic \\nx=2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[# comment\\n%%custom_magic\\nx=2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n  \\n # comment with %%time\\n\\t\\n %%custom_magic # comment \\nx=2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n\\n%%custom_magic\\nx=2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\n\\t\\n%%timeit -n4 \\t \\nx=2  \\n\\r\\n-%%timeit -n4\\nx = 2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\t\\n\\n%%capture \\nx=2 \\n%config \\n\\n%env\\n\\t  \\n \\n\\n-%%capture\\nx = 2\\n%config\\n\\n%env]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_empty_lines[\\n\\n\\n%time \\n\\n-%time]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_invalid_body": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_magic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_magic_with_magic_noop": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Apostrophe in shell]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Backslash in shell]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Inconsistent dedent]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unclosed bracket]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unterminated triple-quoted string]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Windows path in magic]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_create_token_uses_requested_length[17]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_create_token_uses_requested_length[1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_create_token_uses_requested_length[2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_create_token_uses_requested_length[3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_create_token_uses_requested_length[4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_create_token_uses_requested_length[5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_empty_cell": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_empty_string": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_entire_notebook_empty_metadata": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_entire_notebook_no_trailing_newline": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_entire_notebook_trailing_newline": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_entire_notebook_without_changes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_format_cell_formats_formatted_cell_once": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_input_already_contains_transformed_magic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_ipynb_and_pyi_flags": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_ipynb_diff_with_change": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_ipynb_diff_with_no_change": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_ipynb_flag": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Annotated system assignment-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Annotated system assignment-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Assignment to environment variable-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Assignment to environment variable-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Assignment to magic-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Assignment to magic-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Help-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Help-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Line magic with argument-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Line magic with argument-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Line magic without argument-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Line magic without argument-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Other help-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Other help-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Other system call-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[Other system call-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[System assignment-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[System assignment-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[System call-custom cell magics mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic[System call-default mode]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_magic_noop": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_multiline_magic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_multiline_no_magic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_non_python_magics[%%bash\\n2+2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_non_python_magics[%%html --isolated\\n2+2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_non_python_magics[%%writefile e.txt\\n  meh\\n meh]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_non_python_notebook": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_noop": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-parenthesized call]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-quoted call]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Help after the object]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[IPython prompts]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Python prompts]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Source after the object]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Wildcard search]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_set_input": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_stdin_crlf_without_trailing_newline": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_trailing_semicolon[False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_trailing_semicolon[True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_trailing_semicolon_indented": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_trailing_semicolon_noop": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_trailing_semicolon_with_comment": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_trailing_semicolon_with_comment_on_next_line": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_unable_to_replace_magics": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_unmask_cell_raises_when_magic_is_no_longer_recognised": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_unmask_cell_raises_when_token_is_not_unique": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ipynb.py::test_unparseable_notebook": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir": {
+      "setup": "skipped",
+      "teardown": "passed"
+    },
+    "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single": {
+      "setup": "skipped",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_additions[lines0-adjusted0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_additions[lines1-adjusted1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_additions[lines2-adjusted2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diff_at_the_start_of_the_file[lines0-adjusted0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diff_at_the_start_of_the_file[lines1-adjusted1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diff_at_the_start_of_the_file[lines2-adjusted2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diff_at_the_start_of_the_file[lines3-adjusted3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diffs[lines0-adjusted0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diffs[lines1-adjusted1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diffs[lines2-adjusted2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diffs[lines3-adjusted3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_diffs[lines4-adjusted4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_invalid_lines[lines0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_invalid_lines[lines1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_invalid_lines[lines2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_invalid_lines[lines3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_invalid_lines[lines4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_invalid_lines[lines5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_no_diff[lines0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_no_diff[lines1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_no_diff[lines2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_invalid[lines_str0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_invalid[lines_str1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_invalid[lines_str2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_invalid[lines_str3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_valid[lines_str0-expected0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_valid[lines_str1-expected1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_parse_line_ranges_valid[lines_str2-expected2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_removals[lines0-adjusted0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_removals[lines1-adjusted1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_removals[lines2-adjusted2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_removals[lines3-adjusted3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_repeated_lines_between_disjoint_ranges_stay_unselected": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_repeated_lines_map_to_their_original_positions[1-2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_repeated_lines_map_to_their_original_positions[2-3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_repeated_lines_map_to_their_original_positions[3-4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_repeated_lines_map_to_their_original_positions[4-5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines0-sanitized0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines1-sanitized1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines2-sanitized2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines3-sanitized3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines4-sanitized4]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines5-sanitized5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines6-sanitized6]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines7-sanitized7]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines8-sanitized8]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_ranges.py::test_sanitize[lines9-sanitized9]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_schedule_formatting.py::test_formats_all_files_and_reports_counts": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_schedule_formatting.py::test_reports_failed_files_without_aborting_the_run": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_schema.py::test_schema_entrypoint": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_tokenize.py::test_fstring": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_tokenize.py::test_simple": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_trans.py::test_can_be_split": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/test_trans.py::test_fexpr_spans": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    }
+  }
+}

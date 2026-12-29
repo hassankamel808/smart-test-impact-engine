@@ -1,0 +1,137 @@
+[2026-12-19T19:44:35Z] host: Linux 6.8.0-1073-azure x86_64, cpus: 2, docker: 29.9.2-2
+[2026-12-19T19:44:35Z] repository commit: 3aeed222eda00b755982fad37decf11226e7a301
+[2026-12-19T19:44:39Z] snapshot-contract-tests: exit 0 (OK)
+[2026-12-19T19:44:41Z] dynamic-selection-tests: exit 0 (OK)
+[2026-12-19T19:44:41Z] base image verified: sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef
+[2026-12-19T19:44:41Z] cloning psf/black into /home/codespace/m4-revision-work/black
+[2026-12-19T19:44:43Z] building black-rev:0aa7ce6926f0
+[2026-12-19T19:44:57Z] collect-only inventory for 0aa7ce6926f0
+[2026-12-19T19:45:08Z]   796 tests
+[2026-12-19T19:45:08Z] control: revision recipe at 0aa7ce6926f097d06e348edf89937d3f770b37f1 reproduces the 796-node inventory
+[2026-12-19T19:45:08Z] == fix-5666  parent a2673740565e  head 4799e3405c07
+[2026-12-19T19:45:08Z] building black-rev:a2673740565e
+[2026-12-19T19:45:15Z] building black-rev:4799e3405c07
+[2026-12-19T19:45:20Z] collect-only inventory for a2673740565e
+[2026-12-19T19:45:24Z]   784 tests
+[2026-12-19T19:45:24Z] collect-only inventory for 4799e3405c07
+[2026-12-19T19:45:26Z]   784 tests
+[2026-12-19T19:45:26Z] coverage snapshot for a2673740565e (one full suite under coverage)
+[2026-12-19T19:50:33Z]   collected in 307 s
+structural validation passed for 41f2cda0b0e259487b61b08464cf6d88852ccab9a60d92fa71bbc7ae45d2b946
+{"snapshot_id": "41f2cda0b0e259487b61b08464cf6d88852ccab9a60d92fa71bbc7ae45d2b946", "commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b", "tests": 784, "outcomes": {"passed": 781, "skipped": 3}, "mapped": 777, "mandatory_fallback": 7}
+[2026-12-19T19:50:38Z] testmon fix-5666: fresh full run at parent, then head with a copy of that state
+[2026-12-19T19:58:02Z] host: Linux 6.8.0-1073-azure x86_64, cpus: 2, docker: 29.9.2-2
+[2026-12-19T19:58:02Z] repository commit: 3aeed222eda00b755982fad37decf11226e7a301
+[2026-12-19T19:58:06Z] snapshot-contract-tests: exit 0 (OK)
+[2026-12-19T19:58:08Z] dynamic-selection-tests: exit 0 (OK)
+[2026-12-19T19:58:08Z] base image verified: sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef
+[2026-12-19T19:58:09Z] control: revision recipe at 0aa7ce6926f097d06e348edf89937d3f770b37f1 reproduces the 796-node inventory
+[2026-12-19T19:58:09Z] == fix-5687  parent 8f4a058eeb2c  head 0aa7ce6926f0
+[2026-12-19T19:58:09Z] building black-rev:8f4a058eeb2c
+[2026-12-19T19:58:21Z] collect-only inventory for 8f4a058eeb2c
+[2026-12-19T19:58:30Z]   787 tests
+[2026-12-19T19:58:30Z] coverage snapshot for 8f4a058eeb2c (one full suite under coverage)
+[2026-12-19T20:03:32Z]   collected in 302 s
+structural validation passed for d5eb7d0632502a41bf62dfddc7844eb932685e4ed151c9f023760dc71eea24e5
+{"snapshot_id": "d5eb7d0632502a41bf62dfddc7844eb932685e4ed151c9f023760dc71eea24e5", "commit": "8f4a058eeb2c664ef1cc2847d3882fc4a82fe3fa", "tests": 787, "outcomes": {"passed": 784, "skipped": 3}, "mapped": 780, "mandatory_fallback": 7}
+[2026-12-19T20:03:37Z] testmon fix-5687: fresh full run at parent, then head with a copy of that state
+[2026-12-19T20:08:45Z]   base ran 787, head selected 249
+[2026-12-19T20:08:45Z] == fix-5619  parent ca3def852542  head e6928088181f
+[2026-12-19T20:08:45Z] building black-rev:ca3def852542
+[2026-12-19T20:08:51Z] building black-rev:e6928088181f
+[2026-12-19T20:08:57Z] collect-only inventory for ca3def852542
+[2026-12-19T20:09:00Z]   784 tests
+[2026-12-19T20:09:00Z] collect-only inventory for e6928088181f
+[2026-12-19T20:09:02Z]   786 tests
+[2026-12-19T20:09:02Z] coverage snapshot for ca3def852542 (one full suite under coverage)
+[2026-12-19T20:14:06Z]   collected in 304 s
+structural validation passed for 880f5587a118721d75ceb5eb91d86817af4e6d6b4e20ba235d3127b266641e8b
+{"snapshot_id": "880f5587a118721d75ceb5eb91d86817af4e6d6b4e20ba235d3127b266641e8b", "commit": "ca3def85254274624c2e3909c9e36f832bb0cd05", "tests": 784, "outcomes": {"passed": 781, "skipped": 3}, "mapped": 777, "mandatory_fallback": 7}
+[2026-12-19T20:14:11Z] testmon fix-5619: fresh full run at parent, then head with a copy of that state
+[2026-12-19T20:22:32Z]   base ran 784, head selected 535
+[2026-12-19T20:22:32Z] == fix-5666  parent a2673740565e  head 4799e3405c07
+[2026-12-19T20:22:33Z] testmon fix-5666: fresh full run at parent, then head with a copy of that state
+[2026-12-19T20:27:14Z]   base ran 784, head selected 31
+[2026-12-19T20:27:14Z] == fix-5683  parent 4724f13b7c6e  head cf3e0938971f
+[2026-12-19T20:27:14Z] building black-rev:4724f13b7c6e
+[2026-12-19T20:27:20Z] building black-rev:cf3e0938971f
+[2026-12-19T20:27:26Z] collect-only inventory for 4724f13b7c6e
+[2026-12-19T20:27:28Z]   782 tests
+[2026-12-19T20:27:28Z] collect-only inventory for cf3e0938971f
+[2026-12-19T20:27:30Z]   783 tests
+[2026-12-19T20:27:30Z] coverage snapshot for 4724f13b7c6e (one full suite under coverage)
+[2026-12-19T20:32:30Z]   collected in 300 s
+structural validation passed for 3df0df03b75bde0b1daee078f883670e5c206de24c909ca4b20c375b564e09af
+{"snapshot_id": "3df0df03b75bde0b1daee078f883670e5c206de24c909ca4b20c375b564e09af", "commit": "4724f13b7c6e246fc015d809f14b3de605819496", "tests": 782, "outcomes": {"passed": 779, "skipped": 3}, "mapped": 775, "mandatory_fallback": 7}
+[2026-12-19T20:32:36Z] testmon fix-5683: fresh full run at parent, then head with a copy of that state
+[2026-12-19T20:37:00Z]   base ran 782, head selected 103
+[2026-12-19T20:37:00Z] == fix-5686  parent 57482969ff77  head 0b5c7a41467e
+[2026-12-19T20:37:00Z] building black-rev:57482969ff77
+[2026-12-19T20:37:05Z] building black-rev:0b5c7a41467e
+[2026-12-19T20:37:11Z] collect-only inventory for 57482969ff77
+[2026-12-19T20:37:13Z]   781 tests
+[2026-12-19T20:37:13Z] collect-only inventory for 0b5c7a41467e
+[2026-12-19T20:37:15Z]   782 tests
+[2026-12-19T20:37:16Z] coverage snapshot for 57482969ff77 (one full suite under coverage)
+[2026-12-19T21:16:51Z] host: Linux 6.8.0-1073-azure x86_64, cpus: 2, docker: 29.9.2-2
+[2026-12-19T21:16:51Z] repository commit: 3aeed222eda00b755982fad37decf11226e7a301
+[2026-12-19T21:16:56Z] snapshot-contract-tests: exit 0 (OK)
+[2026-12-19T21:16:57Z] dynamic-selection-tests: exit 0 (OK)
+[2026-12-19T21:16:58Z] base image verified: sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef
+[2026-12-19T21:16:58Z] control: revision recipe at 0aa7ce6926f097d06e348edf89937d3f770b37f1 reproduces the 796-node inventory
+[2026-12-19T21:16:58Z] == fix-5687  parent 8f4a058eeb2c  head 0aa7ce6926f0
+[2026-12-19T21:16:58Z] == fix-5619  parent ca3def852542  head e6928088181f
+[2026-12-19T21:16:58Z] == fix-5666  parent a2673740565e  head 4799e3405c07
+[2026-12-19T21:16:59Z] == fix-5683  parent 4724f13b7c6e  head cf3e0938971f
+[2026-12-19T21:16:59Z] == fix-5686  parent 57482969ff77  head 0b5c7a41467e
+[2026-12-19T21:16:59Z] coverage snapshot for 57482969ff77 (one full suite under coverage)
+[2026-12-19T21:21:59Z]   collected in 300 s
+structural validation passed for 0d4717fbd0ee710f8285b37243938fe6f20344ea282e28faade849b2f96b0d21
+{"snapshot_id": "0d4717fbd0ee710f8285b37243938fe6f20344ea282e28faade849b2f96b0d21", "commit": "57482969ff77a50188f7e29030bf5da37bcb6c5a", "tests": 781, "outcomes": {"passed": 778, "skipped": 3}, "mapped": 774, "mandatory_fallback": 7}
+[2026-12-19T21:22:03Z] testmon fix-5686: fresh full run at parent, then head with a copy of that state
+[2026-12-19T21:32:00Z] host: Linux 6.8.0-1073-azure x86_64, cpus: 2, docker: 29.9.2-2
+[2026-12-19T21:32:00Z] repository commit: 3aeed222eda00b755982fad37decf11226e7a301
+[2026-12-19T21:32:05Z] snapshot-contract-tests: exit 0 (OK)
+[2026-12-19T21:32:07Z] dynamic-selection-tests: exit 0 (OK)
+[2026-12-19T21:32:07Z] base image verified: sha256:97ad1d4c33ba11fc921bb6f0e5b6b1144459cbd07c31adf41ff5f1d6563274ef
+[2026-12-19T21:32:08Z] control: revision recipe at 0aa7ce6926f097d06e348edf89937d3f770b37f1 reproduces the 796-node inventory
+[2026-12-19T21:32:08Z] == fix-5687  parent 8f4a058eeb2c  head 0aa7ce6926f0
+[2026-12-19T21:32:08Z] == fix-5619  parent ca3def852542  head e6928088181f
+[2026-12-19T21:32:08Z] == fix-5666  parent a2673740565e  head 4799e3405c07
+[2026-12-19T21:32:09Z] == fix-5683  parent 4724f13b7c6e  head cf3e0938971f
+[2026-12-19T21:32:09Z] == fix-5686  parent 57482969ff77  head 0b5c7a41467e
+[2026-12-19T21:32:10Z] testmon fix-5686: fresh full run at parent, then head with a copy of that state
+[2026-12-19T21:40:20Z]   base ran 781, head selected 277
+[2026-12-19T21:40:20Z] regenerating selections from revision data
+fix-5687 selected 253 of 796 complete snapshot 8f4a058e (base revision)
+fix-5619 selected 542 of 786 complete snapshot ca3def85 (base revision)
+fix-5666 selected 38 of 784 complete snapshot a2673740 (base revision)
+fix-5683 selected 110 of 783 complete snapshot 4724f13b (base revision)
+fix-5686 selected 284 of 782 complete snapshot 57482969 (base revision)
+fix-5687 parent revision path 796 no collected tests/test_strings.py: full suite
+fix-5687 parent revision coverage-only 481 
+fix-5687 parent revision coverage-conservative 488 
+fix-5687 parent revision testmon 249 pytest-testmon 2.4.2; head exit 0; 31.9 s
+fix-5619 parent revision path 786 no collected tests/test___init__.py: full suite
+fix-5619 parent revision coverage-only 620 
+fix-5619 parent revision coverage-conservative 627 
+fix-5619 parent revision testmon 535 pytest-testmon 2.4.2; head exit 0; 244.1 s
+fix-5666 parent revision path 2 matching test module
+fix-5666 parent revision coverage-only 478 
+fix-5666 parent revision coverage-conservative 485 
+fix-5666 parent revision testmon 31 pytest-testmon 2.4.2; head exit 0; 29.8 s
+fix-5683 parent revision path 783 no collected tests/test___init__.py: full suite
+fix-5683 parent revision coverage-only 606 
+fix-5683 parent revision coverage-conservative 613 
+fix-5683 parent revision testmon 103 pytest-testmon 2.4.2; head exit 0; 3.0 s
+fix-5686 parent revision path 782 no collected tests/test_lines.py: full suite
+fix-5686 parent revision coverage-only 490 
+fix-5686 parent revision coverage-conservative 497 
+fix-5686 parent revision testmon 277 pytest-testmon 2.4.2; head exit 0; 229.8 s
+ok   fix-5619.json
+ok   fix-5666.json
+ok   fix-5683.json
+ok   fix-5686.json
+ok   fix-5687.json
+5/5 passed
+[2026-12-19T21:40:54Z] done. Review with: git status experiments/m4

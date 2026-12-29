@@ -1,0 +1,9 @@
+{
+  "fix_id": "fix-5666",
+  "written": "/home/codespace/m4-revision-work/m3-129012a6d610e43ed7dc1ef7dda56db30223f1eb/src/output/m4_results.json",
+  "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+  "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+  "selection_status": "complete",
+  "selected_tests_count": 38,
+  "next_step": "run M3's static analysis for exactly these base and head SHAs, then src/hybrid_selector.py"
+}

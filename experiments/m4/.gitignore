@@ -1,0 +1,7 @@
+# Output of revision-pipeline/run_revision.py: about 120 MB per pair. Publish one with git add -f.
+pairs/
+.pair-test-*/
+# Logs are evidence here; the root .gitignore excludes them everywhere else.
+!*.log
+# The pinned image archive is downloaded, not committed.
+/black-ref-*.tar.gz

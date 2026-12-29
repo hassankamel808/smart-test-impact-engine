@@ -1,0 +1,1006 @@
+{
+  "hybrid_results": "hybrid_results.json",
+  "hybrid_ids": 86,
+  "resolution_counts": {
+    "unresolved": 6,
+    "exact": 68,
+    "function": 12
+  },
+  "pytest_node_ids": 435,
+  "test_file_forms_in_hybrid_output": {
+    "windows-absolute": 48,
+    "repository-relative": 38
+  },
+  "unresolved": [
+    "tests.test_black::BlackTestCase.test_one_empty_line",
+    "tests.test_black::BlackTestCase.test_string_quotes",
+    "tests.test_ipynb::test_bare_question_mark_usage_noop",
+    "tests.test_ipynb::test_non_magic_get_ipython_calls",
+    "tests.test_ipynb::test_non_python_notebook_from_kernelspec",
+    "tests.test_ipynb::test_python_notebook_from_kernelspec"
+  ],
+  "unresolved_causes": {
+    "tests.test_black::BlackTestCase.test_one_empty_line": "class method written as Class.method; pytest uses Class::method",
+    "tests.test_black::BlackTestCase.test_string_quotes": "class method written as Class.method; pytest uses Class::method",
+    "tests.test_ipynb::test_bare_question_mark_usage_noop": "no such test in the head revision's inventory",
+    "tests.test_ipynb::test_non_magic_get_ipython_calls": "no such test in the head revision's inventory",
+    "tests.test_ipynb::test_non_python_notebook_from_kernelspec": "no such test in the head revision's inventory",
+    "tests.test_ipynb::test_python_notebook_from_kernelspec": "no such test in the head revision's inventory"
+  },
+  "rows": [
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase.test_one_empty_line",
+      "resolution": "unresolved",
+      "node_ids": [],
+      "cause": "class method written as Class.method; pytest uses Class::method",
+      "would_resolve_as": "tests.test_black::BlackTestCase::test_one_empty_line"
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase.test_string_quotes",
+      "resolution": "unresolved",
+      "node_ids": [],
+      "cause": "class method written as Class.method; pytest uses Class::method",
+      "would_resolve_as": "tests.test_black::BlackTestCase::test_string_quotes"
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_changed",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_changed"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_check",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_check"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_check_changed",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_check_changed"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_color_diff",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_color_diff"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_diff",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_diff"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_fast",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_fast"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_code_option_safe",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_code_option_safe"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_find_pyproject_toml_no_common_parent",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_find_pyproject_toml_no_common_parent"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_find_user_pyproject_toml_windows",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_find_user_pyproject_toml_windows"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_normalize_path_ignore_windows_junctions_outside_of_root"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::BlackTestCase::test_string_quotes",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::BlackTestCase::test_string_quotes"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::TestCaching::test_no_cache_when_stdin",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::TestCaching::test_no_cache_when_stdin"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_black::test_form_feed_on_first_line_is_retained",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_black.py::test_form_feed_on_first_line_is_retained"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_blackd::test_blackd_startup_on_windows_with_many_cpus",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_blackd.py::test_blackd_startup_on_windows_with_many_cpus"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_docs::test_feature_lists_are_up_to_date",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_docs.py::test_feature_lists_are_up_to_date"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_empty",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_empty"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_fmt_off_without_fmt_on_before_single_item",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_fmt_off_without_fmt_on_before_single_item"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_line_ranges_line_by_line",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_format.py::test_line_ranges_line_by_line[basic]",
+        "tests/test_format.py::test_line_ranges_line_by_line[pattern_matching]",
+        "tests/test_format.py::test_line_ranges_line_by_line[fmt_off_comment_only_blank_lines]",
+        "tests/test_format.py::test_line_ranges_line_by_line[function_docstring]",
+        "tests/test_format.py::test_line_ranges_line_by_line[fmt_skip_in_brackets]",
+        "tests/test_format.py::test_line_ranges_line_by_line[fmt_off_comment_only]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_patma_invalid",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_patma_invalid"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_dict_values]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__east_asian_width]",
+        "tests/test_format.py::test_simple_format[is_simple_lookup_for_doublestar_expression]",
+        "tests/test_format.py::test_simple_format[empty_lines]",
+        "tests/test_format.py::test_simple_format[no_blank_line_before_docstring]",
+        "tests/test_format.py::test_simple_format[walrus_in_set_py38]",
+        "tests/test_format.py::test_simple_format[stub]",
+        "tests/test_format.py::test_simple_format[line_ranges_indentation]",
+        "tests/test_format.py::test_simple_format[remove_lone_list_item_parens]",
+        "tests/test_format.py::test_simple_format[dummy_implementations]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__edge_case]",
+        "tests/test_format.py::test_simple_format[prefer_rhs_split_reformatted]",
+        "tests/test_format.py::test_simple_format[walrus_in_dict]",
+        "tests/test_format.py::test_simple_format[fmtskip9]",
+        "tests/test_format.py::test_simple_format[pep_646]",
+        "tests/test_format.py::test_simple_format[line_ranges_decorator_edge_case]",
+        "tests/test_format.py::test_simple_format[fmtskip_after_multiline_call]",
+        "tests/test_format.py::test_simple_format[comments8]",
+        "tests/test_format.py::test_simple_format[form_feeds]",
+        "tests/test_format.py::test_simple_format[module_docstring_followed_by_function]",
+        "tests/test_format.py::test_simple_format[function_trailing_comma]",
+        "tests/test_format.py::test_simple_format[context_managers_autodetect_311]",
+        "tests/test_format.py::test_simple_format[comments]",
+        "tests/test_format.py::test_simple_format[trailing_commas_in_leading_parts]",
+        "tests/test_format.py::test_simple_format[preview_fmtonoff_without_fmt_on_in_brackets]",
+        "tests/test_format.py::test_simple_format[tuple_with_stmt]",
+        "tests/test_format.py::test_simple_format[power_op_spacing_long]",
+        "tests/test_format.py::test_simple_format[line_ranges_one_line_clauses]",
+        "tests/test_format.py::test_simple_format[python39]",
+        "tests/test_format.py::test_simple_format[module_docstring_after_comment]",
+        "tests/test_format.py::test_simple_format[t_docstring]",
+        "tests/test_format.py::test_simple_format[line_ranges_backslash_only_line]",
+        "tests/test_format.py::test_simple_format[backslash_before_indent]",
+        "tests/test_format.py::test_simple_format[preview_top_level_parentheses]",
+        "tests/test_format.py::test_simple_format[comments_in_blocks]",
+        "tests/test_format.py::test_simple_format[comments6]",
+        "tests/test_format.py::test_simple_format[funcdef_return_type_trailing_comma]",
+        "tests/test_format.py::test_simple_format[pep_572_py39]",
+        "tests/test_format.py::test_simple_format[remove_redundant_parens_in_case_guard]",
+        "tests/test_format.py::test_simple_format[preview_return_annotation_brackets_string]",
+        "tests/test_format.py::test_simple_format[fmtonoff4]",
+        "tests/test_format.py::test_simple_format[type_comment_syntax_error]",
+        "tests/test_format.py::test_simple_format[numeric_literals_skip_underscores]",
+        "tests/test_format.py::test_simple_format[preview_symmetric_list_concatenation_skip_magic]",
+        "tests/test_format.py::test_simple_format[line_ranges_stacked_decorators]",
+        "tests/test_format.py::test_simple_format[remove_with_brackets]",
+        "tests/test_format.py::test_simple_format[ignore_pyi]",
+        "tests/test_format.py::test_simple_format[power_op_newline]",
+        "tests/test_format.py::test_simple_format[fmtskip_type_params]",
+        "tests/test_format.py::test_simple_format[annotations]",
+        "tests/test_format.py::test_simple_format[string_prefixes]",
+        "tests/test_format.py::test_simple_format[preview_fstring]",
+        "tests/test_format.py::test_simple_format[beginning_backslash]",
+        "tests/test_format.py::test_simple_format[fmtskip_after_multiline_import]",
+        "tests/test_format.py::test_simple_format[preview_remove_multiline_lone_list_item_parens]",
+        "tests/test_format.py::test_simple_format[trailing_comma]",
+        "tests/test_format.py::test_simple_format[pep_654]",
+        "tests/test_format.py::test_simple_format[pyi_docstring_blank_lines]",
+        "tests/test_format.py::test_simple_format[pep_572_do_not_remove_parens]",
+        "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_unstable]",
+        "tests/test_format.py::test_simple_format[preview_cantfit_string]",
+        "tests/test_format.py::test_simple_format[fmtskip_header_bracket_5402]",
+        "tests/test_format.py::test_simple_format[fmtskip_header_stub_body]",
+        "tests/test_format.py::test_simple_format[backslash_only_lines_fstring]",
+        "tests/test_format.py::test_simple_format[pyi_docstring_blank_lines_no_preview]",
+        "tests/test_format.py::test_simple_format[fstring]",
+        "tests/test_format.py::test_simple_format[prefer_rhs_split]",
+        "tests/test_format.py::test_simple_format[context_managers_autodetect_39]",
+        "tests/test_format.py::test_simple_format[if_guard_inside_case]",
+        "tests/test_format.py::test_simple_format[percent_precedence]",
+        "tests/test_format.py::test_simple_format[pep_750_nested_quotes]",
+        "tests/test_format.py::test_simple_format[line_ranges_outside_source]",
+        "tests/test_format.py::test_simple_format[whitespace]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_off_comment_only_blank_lines]",
+        "tests/test_format.py::test_simple_format[fmtskip12]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__small_line_length]",
+        "tests/test_format.py::test_simple_format[class_methods_new_line]",
+        "tests/test_format.py::test_simple_format[tupleassign]",
+        "tests/test_format.py::test_simple_format[fmtskip_conditional_in_brackets]",
+        "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_conditional]",
+        "tests/test_format.py::test_simple_format[type_params]",
+        "tests/test_format.py::test_simple_format[parenthesized_context_managers]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_off_comment_only_header]",
+        "tests/test_format.py::test_simple_format[fmtskip_multiple_in_clause]",
+        "tests/test_format.py::test_simple_format[jupytext_markdown_fmt]",
+        "tests/test_format.py::test_simple_format[comments_non_breaking_space]",
+        "tests/test_format.py::test_simple_format[preview_redundant_generator_parentheses_skip_mtc]",
+        "tests/test_format.py::test_simple_format[string_quotes_escaped_trailing_quote]",
+        "tests/test_format.py::test_simple_format[context_managers_38]",
+        "tests/test_format.py::test_simple_format[preview_unpacking_parens_multiline]",
+        "tests/test_format.py::test_simple_format[tricky_unicode_symbols]",
+        "tests/test_format.py::test_simple_format[fmtskip_after_fmtoff_in_brackets]",
+        "tests/test_format.py::test_simple_format[docstring]",
+        "tests/test_format.py::test_simple_format[expression0]",
+        "tests/test_format.py::test_simple_format[line_ranges_unwrapping]",
+        "tests/test_format.py::test_simple_format[line_ranges_diff_edge_case]",
+        "tests/test_format.py::test_simple_format[torture]",
+        "tests/test_format.py::test_simple_format[fmtonoff_before_trailing_comma]",
+        "tests/test_format.py::test_simple_format[module_docstring_2]",
+        "tests/test_format.py::test_simple_format[module_docstring_1]",
+        "tests/test_format.py::test_simple_format[pep_572]",
+        "tests/test_format.py::test_simple_format[fmtonoff]",
+        "tests/test_format.py::test_simple_format[typed_params_trailing_comma]",
+        "tests/test_format.py::test_simple_format[power_op_spacing]",
+        "tests/test_format.py::test_simple_format[expression1]",
+        "tests/test_format.py::test_simple_format[tstring_prefix_stable]",
+        "tests/test_format.py::test_simple_format[composition_no_trailing_comma]",
+        "tests/test_format.py::test_simple_format[comments_in_lambda_default]",
+        "tests/test_format.py::test_simple_format[fmtskip11]",
+        "tests/test_format.py::test_simple_format[blank_line_after_stub_method]",
+        "tests/test_format.py::test_simple_format[starred_for_target]",
+        "tests/test_format.py::test_simple_format[preview_avoid_parens_for_unbreakable_rhs_in_assignments]",
+        "tests/test_format.py::test_simple_format[pattern_matching_generic]",
+        "tests/test_format.py::test_simple_format[fmtskip_after_bracket_with_comment]",
+        "tests/test_format.py::test_simple_format[composition]",
+        "tests/test_format.py::test_simple_format[preview_keep_commented_expressions_together]",
+        "tests/test_format.py::test_simple_format[slices]",
+        "tests/test_format.py::test_simple_format[fmtonoff5]",
+        "tests/test_format.py::test_simple_format[backslash_only_lines]",
+        "tests/test_format.py::test_simple_format[preview_hug_comparator]",
+        "tests/test_format.py::test_simple_format[yield_singleton_tuple]",
+        "tests/test_format.py::test_simple_format[fmtskip_consecutive_statements]",
+        "tests/test_format.py::test_simple_format[tstring_prefix_skip]",
+        "tests/test_format.py::test_simple_format[remove_newline_after_code_block_open]",
+        "tests/test_format.py::test_simple_format[preview_parenthesize_one_item_sequence_patterns]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__regression]",
+        "tests/test_format.py::test_simple_format[fmtskip_in_clause]",
+        "tests/test_format.py::test_simple_format[preview_keep_dict_keys_with_operators]",
+        "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_split]",
+        "tests/test_format.py::test_simple_format[module_docstring_followed_by_class]",
+        "tests/test_format.py::test_simple_format[trailing_comma_optional_parens1]",
+        "tests/test_format.py::test_simple_format[pep_570]",
+        "tests/test_format.py::test_simple_format[yield_singleton_tuple_stable]",
+        "tests/test_format.py::test_simple_format[pep_604]",
+        "tests/test_format.py::test_simple_format[fmtskip_class_header]",
+        "tests/test_format.py::test_simple_format[line_ranges_basic]",
+        "tests/test_format.py::test_simple_format[line_ranges_two_passes]",
+        "tests/test_format.py::test_simple_format[attribute_access_on_number_literals]",
+        "tests/test_format.py::test_simple_format[fmtskip_paired_header]",
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]",
+        "tests/test_format.py::test_simple_format[preview_split_implicit_string_concatenations]",
+        "tests/test_format.py::test_simple_format[preview_symmetric_list_concatenation_line_length]",
+        "tests/test_format.py::test_simple_format[class_blank_parentheses]",
+        "tests/test_format.py::test_simple_format[comments_in_comprehensions]",
+        "tests/test_format.py::test_simple_format[preview_wrap_comprehension_in]",
+        "tests/test_format.py::test_simple_format[fmtskip5]",
+        "tests/test_format.py::test_simple_format[fmtskip3]",
+        "tests/test_format.py::test_simple_format[preview_redundant_list_parentheses]",
+        "tests/test_format.py::test_simple_format[fmtonoff_comment_only_with]",
+        "tests/test_format.py::test_simple_format[preview_redundant_subscript_parentheses]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_skip_in_brackets]",
+        "tests/test_format.py::test_simple_format[format_unicode_escape_seq]",
+        "tests/test_format.py::test_simple_format[module_docstring_3]",
+        "tests/test_format.py::test_simple_format[remove_except_types_parens]",
+        "tests/test_format.py::test_simple_format[pep_572_remove_parens]",
+        "tests/test_format.py::test_simple_format[pep604_union_types_line_breaks]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__duplicate_comments]",
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_type_ignore]",
+        "tests/test_format.py::test_simple_format[allow_empty_first_line]",
+        "tests/test_format.py::test_simple_format[comment_in_subscript_annotation]",
+        "tests/test_format.py::test_simple_format[preview_redundant_comparison_parentheses]",
+        "tests/test_format.py::test_simple_format[fmtonoff_comments_before_fmt_on]",
+        "tests/test_format.py::test_simple_format[standardize_type_comments]",
+        "tests/test_format.py::test_simple_format[comments4]",
+        "tests/test_format.py::test_simple_format[stable_parenthesize_expressions_with_comments]",
+        "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_with_comment]",
+        "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_twice]",
+        "tests/test_format.py::test_simple_format[python38]",
+        "tests/test_format.py::test_simple_format[comments9]",
+        "tests/test_format.py::test_simple_format[type_ignore_with_other_comment]",
+        "tests/test_format.py::test_simple_format[type_aliases]",
+        "tests/test_format.py::test_simple_format[fmtskip_compound_body_own_line]",
+        "tests/test_format.py::test_simple_format[pep_654_style]",
+        "tests/test_format.py::test_simple_format[collections]",
+        "tests/test_format.py::test_simple_format[fmtskip_multiple_strings]",
+        "tests/test_format.py::test_simple_format[pep646_typed_star_arg_type_var_tuple]",
+        "tests/test_format.py::test_simple_format[docstring_tabs]",
+        "tests/test_format.py::test_simple_format[import_spacing]",
+        "tests/test_format.py::test_simple_format[preview_raw_string_boundary]",
+        "tests/test_format.py::test_simple_format[bytes_docstring]",
+        "tests/test_format.py::test_simple_format[conditional_expression]",
+        "tests/test_format.py::test_simple_format[fmtskip7]",
+        "tests/test_format.py::test_simple_format[type_param_defaults]",
+        "tests/test_format.py::test_simple_format[raw_docstring_no_string_normalization]",
+        "tests/test_format.py::test_simple_format[import_line_collapse]",
+        "tests/test_format.py::test_simple_format[fmtskip6]",
+        "tests/test_format.py::test_simple_format[preview_unpacking_parens]",
+        "tests/test_format.py::test_simple_format[comments2]",
+        "tests/test_format.py::test_simple_format[trailing_comma_optional_parens2]",
+        "tests/test_format.py::test_simple_format[multiline_consecutive_open_parentheses_ignore]",
+        "tests/test_format.py::test_simple_format[remove_parens]",
+        "tests/test_format.py::test_simple_format[multiline_strings]",
+        "tests/test_format.py::test_simple_format[fmtonoff6]",
+        "tests/test_format.py::test_simple_format[line_ranges_format_selected_prefix_comment]",
+        "tests/test_format.py::test_simple_format[preview_raw_string_merge]",
+        "tests/test_format.py::test_simple_format[skip_magic_trailing_comma]",
+        "tests/test_format.py::test_simple_format[function]",
+        "tests/test_format.py::test_simple_format[bracketmatch]",
+        "tests/test_format.py::test_simple_format[context_managers_autodetect_38]",
+        "tests/test_format.py::test_simple_format[py310_pep572]",
+        "tests/test_format.py::test_simple_format[line_ranges_async_stub_body]",
+        "tests/test_format.py::test_simple_format[fmtskip_own_line_between_statements]",
+        "tests/test_format.py::test_simple_format[pattern_matching_extras]",
+        "tests/test_format.py::test_simple_format[tstring_prefix_preview]",
+        "tests/test_format.py::test_simple_format[comments5]",
+        "tests/test_format.py::test_simple_format[target_version_flag]",
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]",
+        "tests/test_format.py::test_simple_format[docstring2]",
+        "tests/test_format.py::test_simple_format[pyi_overload_groups_fmt_skip]",
+        "tests/test_format.py::test_simple_format[python315]",
+        "tests/test_format.py::test_simple_format[linelength6]",
+        "tests/test_format.py::test_simple_format[preview_simplify_power_operator_hugging_long]",
+        "tests/test_format.py::test_simple_format[type_expansion]",
+        "tests/test_format.py::test_simple_format[stable_symmetric_list_concatenation]",
+        "tests/test_format.py::test_simple_format[trailing_comment_after_optional_parens]",
+        "tests/test_format.py::test_simple_format[module_docstring_4]",
+        "tests/test_format.py::test_simple_format[line_ranges_imports]",
+        "tests/test_format.py::test_simple_format[raw_docstring]",
+        "tests/test_format.py::test_simple_format[walrus_in_set_py310]",
+        "tests/test_format.py::test_simple_format[nested_stub]",
+        "tests/test_format.py::test_simple_format[preview_comments7]",
+        "tests/test_format.py::test_simple_format[preview_redundant_generator_parentheses]",
+        "tests/test_format.py::test_simple_format[comments_in_double_parens]",
+        "tests/test_format.py::test_simple_format[fmtskip_class_header_base]",
+        "tests/test_format.py::test_simple_format[fmtskip_one_liner_bare_name]",
+        "tests/test_format.py::test_simple_format[fmtskip_one_liner_later_clause]",
+        "tests/test_format.py::test_simple_format[comments_in_lambda_parameters]",
+        "tests/test_format.py::test_simple_format[single_line_format_skip_with_multiple_comments]",
+        "tests/test_format.py::test_simple_format[fmtskip10]",
+        "tests/test_format.py::test_simple_format[preview_symmetric_list_concatenation]",
+        "tests/test_format.py::test_simple_format[pep_572_slices]",
+        "tests/test_format.py::test_simple_format[one_element_subscript]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_off_comment_only]",
+        "tests/test_format.py::test_simple_format[function2]",
+        "tests/test_format.py::test_simple_format[unstable_comment_on_optional_parens]",
+        "tests/test_format.py::test_simple_format[fmtskip4]",
+        "tests/test_format.py::test_simple_format[fmtskip_type_ignore]",
+        "tests/test_format.py::test_simple_format[context_managers_autodetect_310]",
+        "tests/test_format.py::test_simple_format[fmtskip_in_parens]",
+        "tests/test_format.py::test_simple_format[docstring_no_string_normalization]",
+        "tests/test_format.py::test_simple_format[fmtonoff9]",
+        "tests/test_format.py::test_simple_format[comment_type_hint]",
+        "tests/test_format.py::test_simple_format[pattern_matching_long]",
+        "tests/test_format.py::test_simple_format[preview_magic_trailing_comma_trailer_split]",
+        "tests/test_format.py::test_simple_format[fmtonoff2]",
+        "tests/test_format.py::test_simple_format[comment_after_escaped_newline]",
+        "tests/test_format.py::test_simple_format[fmtskip2]",
+        "tests/test_format.py::test_simple_format[remove_parens_from_lhs]",
+        "tests/test_format.py::test_simple_format[preview_raw_string_width]",
+        "tests/test_format.py::test_simple_format[pep_572_py310]",
+        "tests/test_format.py::test_simple_format[pattern_matching_simple]",
+        "tests/test_format.py::test_simple_format[preview_parenthesize_expressions_with_comments]",
+        "tests/test_format.py::test_simple_format[f_docstring]",
+        "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_operand]",
+        "tests/test_format.py::test_simple_format[numeric_literals]",
+        "tests/test_format.py::test_simple_format[type_ignore_after_other_comment]",
+        "tests/test_format.py::test_simple_format[context_managers_39]",
+        "tests/test_format.py::test_simple_format[remove_except_parens]",
+        "tests/test_format.py::test_simple_format[remove_for_brackets]",
+        "tests/test_format.py::test_simple_format[skip_magic_trailing_comma_generic_wrap]",
+        "tests/test_format.py::test_simple_format[preview_long_strings]",
+        "tests/test_format.py::test_simple_format[fmtskip13]",
+        "tests/test_format.py::test_simple_format[line_ranges_preserve_outside_prefix]",
+        "tests/test_format.py::test_simple_format[fmtpass_imports]",
+        "tests/test_format.py::test_simple_format[preview_fmtonoff_without_fmt_on_in_type_params]",
+        "tests/test_format.py::test_simple_format[preview_redundant_yield_parentheses]",
+        "tests/test_format.py::test_simple_format[pattern_matching_style]",
+        "tests/test_format.py::test_simple_format[line_ranges_preserve_blank_lines_before_comments]",
+        "tests/test_format.py::test_simple_format[long_strings__type_annotations]",
+        "tests/test_format.py::test_simple_format[long_strings_flag_disabled]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_off]",
+        "tests/test_format.py::test_simple_format[remove_await_parens]",
+        "tests/test_format.py::test_simple_format[type_ignore_parenthesized_expression]",
+        "tests/test_format.py::test_simple_format[preview_keep_trailers_on_bracket_comment_overflow]",
+        "tests/test_format.py::test_simple_format[long_strings__overloaded_operators]",
+        "tests/test_format.py::test_simple_format[type_ignore_attribute_chain]",
+        "tests/test_format.py::test_simple_format[pyi_decorated_class_blank_line]",
+        "tests/test_format.py::test_simple_format[pattern_matching_trailing_comma]",
+        "tests/test_format.py::test_simple_format[pep_750]",
+        "tests/test_format.py::test_simple_format[line_ranges_exceeding_end]",
+        "tests/test_format.py::test_simple_format[preview_prefer_rhs_split_indexed_assignment]",
+        "tests/test_format.py::test_simple_format[pyi_overload_groups]",
+        "tests/test_format.py::test_simple_format[pattern_matching_case_case_small_line_length]",
+        "tests/test_format.py::test_simple_format[fmtskip]",
+        "tests/test_format.py::test_simple_format[keep_newline_after_match]",
+        "tests/test_format.py::test_simple_format[preview_type_param_defaults_string_split]",
+        "tests/test_format.py::test_simple_format[fmtonoff3]",
+        "tests/test_format.py::test_simple_format[generics_wrapping]",
+        "tests/test_format.py::test_simple_format[async_stmts]",
+        "tests/test_format.py::test_simple_format[remove_except_types_parens_pre_py314]",
+        "tests/test_format.py::test_simple_format[fmtskip_opening_bracket_split_short_line]",
+        "tests/test_format.py::test_simple_format[cantfit]",
+        "tests/test_format.py::test_simple_format[split_delimiter_comments]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_off_decorator]",
+        "tests/test_format.py::test_simple_format[fmtonoff_comment_only_tuple_target]",
+        "tests/test_format.py::test_simple_format[fmtskip_header_after_comment_only_fmt_off]",
+        "tests/test_format.py::test_simple_format[fmtonoff_comment_only_async]",
+        "tests/test_format.py::test_simple_format[return_annotation_brackets]",
+        "tests/test_format.py::test_simple_format[python37]",
+        "tests/test_format.py::test_simple_format[pep_701]",
+        "tests/test_format.py::test_simple_format[comments3]",
+        "tests/test_format.py::test_simple_format[preview_simplify_power_operator_hugging]",
+        "tests/test_format.py::test_simple_format[fmtskip_with_fmt_off_in_same_comment]",
+        "tests/test_format.py::test_simple_format[fmtskip_leaf_bracket_depth]",
+        "tests/test_format.py::test_simple_format[trailing_comma_optional_parens3]",
+        "tests/test_format.py::test_simple_format[fmtonoff_in_fstring_expression]",
+        "tests/test_format.py::test_simple_format[fstring_quotations]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__overloaded_operators]",
+        "tests/test_format.py::test_simple_format[preview_fmt_off_class_blank_lines]",
+        "tests/test_format.py::test_simple_format[docstring_newline]",
+        "tests/test_format.py::test_simple_format[annotated_assignment_target_parens]",
+        "tests/test_format.py::test_simple_format[walrus_in_set_py39]",
+        "tests/test_format.py::test_simple_format[backslash_only_lines_tstring]",
+        "tests/test_format.py::test_simple_format[fmtskip_line_closes_earlier_bracket]",
+        "tests/test_format.py::test_simple_format[pattern_matching_complex]",
+        "tests/test_format.py::test_simple_format[line_ranges_fmt_off_overlap]",
+        "tests/test_format.py::test_simple_format[preview_long_strings__raw_backslash_continuation]",
+        "tests/test_format.py::test_simple_format[fmtskip8]",
+        "tests/test_format.py::test_simple_format[docstring_no_extra_empty_line_before_eof]",
+        "tests/test_format.py::test_simple_format[pattern_matching_with_if_stmt]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_cantfit_string]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_cantfit_string]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_comments7]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_comments7]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_fstring]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_fstring]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_braces_and_square_brackets_no_ll1]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_hug_parens_with_type_ignore]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_hug_parens_with_type_ignore]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__duplicate_comments]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__duplicate_comments]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__east_asian_width]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__east_asian_width]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__edge_case]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__edge_case]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__overloaded_operators]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__overloaded_operators]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__raw_backslash_continuation]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__raw_backslash_continuation]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__regression]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__regression]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_long_strings__small_line_length]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_long_strings__small_line_length]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_raw_string_boundary]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_raw_string_boundary]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_raw_string_merge]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_raw_string_merge]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_raw_string_width]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_raw_string_width]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_remove_multiline_lone_list_item_parens]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_remove_multiline_lone_list_item_parens]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_return_annotation_brackets_string]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_return_annotation_brackets_string]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[preview_type_param_defaults_string_split]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[preview_type_param_defaults_string_split]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_format::test_simple_format[type_ignore_attribute_chain_unstable]",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_format.py::test_simple_format[type_ignore_attribute_chain_unstable]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_automagic",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_automagic"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_bare_question_mark_usage_noop",
+      "resolution": "unresolved",
+      "node_ids": [],
+      "cause": "no such test in the head revision's inventory"
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic[default mode]",
+        "tests/test_ipynb.py::test_cell_magic[custom cell magics mode]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_nested",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_nested"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_noop",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_noop"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_with_custom_python_magic",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when cell magic not registered]",
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[No change when other cell magics registered]",
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic[Correctly change when cell magic registered]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[   %%custom_magic \\nx=2]",
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n\\n%%custom_magic\\nx=2]",
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[# comment\\n%%custom_magic\\nx=2]",
+        "tests/test_ipynb.py::test_cell_magic_with_custom_python_magic_after_spaces_and_comments_noop[\\n  \\n # comment with %%time\\n\\t\\n %%custom_magic # comment \\nx=2]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_with_empty_lines",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_with_empty_lines[\\n\\n\\n%time \\n\\n-%time]",
+        "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\n\\t\\n%%timeit -n4 \\t \\nx=2  \\n\\r\\n-%%timeit -n4\\nx = 2]",
+        "tests/test_ipynb.py::test_cell_magic_with_empty_lines[  \\t\\n\\n%%capture \\nx=2 \\n%config \\n\\n%env\\n\\t  \\n \\n\\n-%%capture\\nx = 2\\n%config\\n\\n%env]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_with_invalid_body",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_with_invalid_body"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_with_magic",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_with_magic"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_magic_with_magic_noop",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_magic_with_magic_noop"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_cell_that_cant_be_tokenized_noop",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unclosed bracket]",
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Unterminated triple-quoted string]",
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Inconsistent dedent]",
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Backslash in shell]",
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Windows path in magic]",
+        "tests/test_ipynb.py::test_cell_that_cant_be_tokenized_noop[Apostrophe in shell]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_empty_cell",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_empty_cell"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_empty_string",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_empty_string"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_entire_notebook_empty_metadata",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_entire_notebook_empty_metadata"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_entire_notebook_no_trailing_newline",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_entire_notebook_no_trailing_newline"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_entire_notebook_trailing_newline",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_entire_notebook_trailing_newline"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_entire_notebook_without_changes",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_entire_notebook_without_changes"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_format_cell_formats_formatted_cell_once",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_format_cell_formats_formatted_cell_once"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_input_already_contains_transformed_magic",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_input_already_contains_transformed_magic"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_long_magic_assignment_is_not_wrapped_in_parentheses",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-True]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[System assignment-False]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-True]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Line magic assignment-False]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-True]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Indented system assignment-False]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-True]",
+        "tests/test_ipynb.py::test_long_magic_assignment_is_not_wrapped_in_parentheses[Annotated system assignment-False]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_magic",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_magic[System assignment-default mode]",
+        "tests/test_ipynb.py::test_magic[System assignment-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[System call-default mode]",
+        "tests/test_ipynb.py::test_magic[System call-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Other system call-default mode]",
+        "tests/test_ipynb.py::test_magic[Other system call-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Help-default mode]",
+        "tests/test_ipynb.py::test_magic[Help-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Other help-default mode]",
+        "tests/test_ipynb.py::test_magic[Other help-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Line magic with argument-default mode]",
+        "tests/test_ipynb.py::test_magic[Line magic with argument-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Line magic without argument-default mode]",
+        "tests/test_ipynb.py::test_magic[Line magic without argument-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Assignment to environment variable-default mode]",
+        "tests/test_ipynb.py::test_magic[Assignment to environment variable-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-default mode]",
+        "tests/test_ipynb.py::test_magic[Assignment after non-ASCII characters-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Assignment to magic-default mode]",
+        "tests/test_ipynb.py::test_magic[Assignment to magic-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Annotated system assignment-default mode]",
+        "tests/test_ipynb.py::test_magic[Annotated system assignment-custom cell magics mode]",
+        "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-default mode]",
+        "tests/test_ipynb.py::test_magic[Annotated assignment to environment variable-custom cell magics mode]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_magic_noop",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_magic_noop"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_multiline_magic",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_multiline_magic"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_multiline_no_magic",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_multiline_no_magic"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_non_magic_get_ipython_calls",
+      "resolution": "unresolved",
+      "node_ids": [],
+      "cause": "no such test in the head revision's inventory"
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_non_python_magics",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_non_python_magics[%%bash\\n2+2]",
+        "tests/test_ipynb.py::test_non_python_magics[%%html --isolated\\n2+2]",
+        "tests/test_ipynb.py::test_non_python_magics[%%writefile e.txt\\n  meh\\n meh]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_non_python_notebook",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_non_python_notebook"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_non_python_notebook_from_kernelspec",
+      "resolution": "unresolved",
+      "node_ids": [],
+      "cause": "no such test in the head revision's inventory"
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_noop",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_noop"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_python_notebook_from_kernelspec",
+      "resolution": "unresolved",
+      "node_ids": [],
+      "cause": "no such test in the head revision's inventory"
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_rewritten_ipython_syntax_noop",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Help after the object]",
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Source after the object]",
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Wildcard search]",
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Python prompts]",
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[IPython prompts]",
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-quoted call]",
+        "tests/test_ipynb.py::test_rewritten_ipython_syntax_noop[Auto-parenthesized call]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_set_input",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_set_input"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_trailing_semicolon",
+      "resolution": "function",
+      "node_ids": [
+        "tests/test_ipynb.py::test_trailing_semicolon[True]",
+        "tests/test_ipynb.py::test_trailing_semicolon[False]"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_trailing_semicolon_indented",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_trailing_semicolon_indented"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_trailing_semicolon_noop",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_trailing_semicolon_noop"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_trailing_semicolon_with_comment",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_trailing_semicolon_with_comment"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_trailing_semicolon_with_comment_on_next_line",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_trailing_semicolon_with_comment_on_next_line"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_unable_to_replace_magics",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_unable_to_replace_magics"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_ipynb::test_unparseable_notebook",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_ipynb.py::test_unparseable_notebook"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_no_ipynb::test_ipynb_diff_with_no_change_dir",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_dir"
+      ]
+    },
+    {
+      "hybrid_id": "tests.test_no_ipynb::test_ipynb_diff_with_no_change_single",
+      "resolution": "exact",
+      "node_ids": [
+        "tests/test_no_ipynb.py::test_ipynb_diff_with_no_change_single"
+      ]
+    }
+  ]
+}

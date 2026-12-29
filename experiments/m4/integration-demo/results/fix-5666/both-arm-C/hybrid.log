@@ -1,0 +1,22 @@
+
+=======================================================
+HYBRID SELECTION ENGINE
+=======================================================
+Arm: C
+Fallback: OFF
+M4: loaded successfully.
+Static Analysis: loaded successfully.
+
+=======================================================
+SELECTION COMPLETED
+=======================================================
+Arm: C
+Selection Strategy: HYBRID
+M4 tests: 38
+Static tests: 48
+Final selected tests: 86
+Fallback: False
+Fallback tier: None
+Completeness: complete
+Analysis seconds: 0.001136
+Output: /out/both-arm-C/hybrid_results.json

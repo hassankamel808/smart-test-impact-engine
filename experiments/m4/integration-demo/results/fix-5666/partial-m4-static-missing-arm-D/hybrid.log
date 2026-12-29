@@ -1,0 +1,27 @@
+
+=======================================================
+HYBRID SELECTION ENGINE
+=======================================================
+Arm: D
+Fallback: ON
+M4: loaded successfully.
+Static Analysis: unavailable.
+Input file not found: /m3/src/output/does-not-exist.json
+
+Fallback activated.
+Reason: Static and Dynamic evidence is incomplete or unavailable.
+Path-Based fallback tests: 560
+
+=======================================================
+SELECTION COMPLETED
+=======================================================
+Arm: D
+Selection Strategy: HYBRID
+M4 tests: 39
+Static tests: 0
+Final selected tests: 565
+Fallback: True
+Fallback tier: PATH_BASED
+Completeness: partial
+Analysis seconds: 1.277125
+Output: /out/partial-m4-static-missing-arm-D/hybrid_results.json

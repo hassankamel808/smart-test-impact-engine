@@ -1,0 +1,8 @@
+check,command,exit_code
+selector-tests,"python3 -m unittest discover -s dynamic-selection-tests -v",0
+snapshot-contract-tests,"python3 -m unittest discover -s snapshot-contract-tests -v",0
+selection-validator,"python3 validate_dynamic_selection.py",0
+revision-data-checksums,"sha256sum -c SHA256SUMS",0
+testmon-repeat-checksums,"sha256sum -c SHA256SUMS",0
+regenerate-selections,"python3 dynamic_selection.py '/home/dev/m4-verify/black' --revision-data revision-data && git diff --exit-code --stat .",0
+validator-after-regeneration,"python3 validate_dynamic_selection.py",0

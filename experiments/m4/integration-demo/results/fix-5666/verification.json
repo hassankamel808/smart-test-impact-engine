@@ -1,0 +1,125 @@
+{
+  "results": "fix-5666",
+  "base_commit": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+  "head_commit": "4799e3405c070545855722647cbc965eb527b41e",
+  "m4_selection_status": "complete",
+  "passed": 13,
+  "failed": 1,
+  "findings": 5,
+  "checks": [
+    {
+      "id": "m3-unmodified",
+      "requirement": "M3's hybrid_selector.py is run exactly as committed",
+      "result": "PASS",
+      "detail": "sha256 22492cb94ae7de2fea3496f74e5cb3fa1e982cdd7ae824c62826509422fd2173"
+    },
+    {
+      "id": "m4-accepted",
+      "requirement": "M3 accepts M4's input",
+      "result": "PASS",
+      "detail": "M4 file: 38 tests, status complete"
+    },
+    {
+      "id": "m3-static-accepted",
+      "requirement": "M3 accepts its own static input for the same pair",
+      "result": "PASS",
+      "detail": "static file: 48 tests"
+    },
+    {
+      "id": "commit-compatibility",
+      "requirement": "Both inputs name the same full base/head SHAs and M3's check passes",
+      "result": "PASS",
+      "detail": "base a2673740565ec4c29a265c74ea93a2e6da2db79b head 4799e3405c070545855722647cbc965eb527b41e"
+    },
+    {
+      "id": "normalized-deduplicated",
+      "requirement": "Hybrid IDs are normalised and unique",
+      "result": "PASS",
+      "detail": "86 IDs; M4 38 raw -> 38 normalised; static 48 raw -> 48 normalised"
+    },
+    {
+      "id": "union",
+      "requirement": "Arm C Hybrid result is exactly the union of M3 and M4 selections",
+      "result": "PASS",
+      "detail": "|M4| 38 + |static| 48 - overlap 0 = 86; Hybrid 86"
+    },
+    {
+      "id": "per-test-reasons",
+      "requirement": "Each test's source (dynamic coverage, static dependency) is visible",
+      "result": "PASS",
+      "detail": "M4 reason codes and STATIC_DEPENDENCY kept per test"
+    },
+    {
+      "id": "m4-status-preserved",
+      "requirement": "M4's selection_status reaches the Hybrid output",
+      "result": "PASS",
+      "detail": "M4 status complete; Hybrid analysis_completeness complete: None"
+    },
+    {
+      "id": "m4-fallback-provenance-carried",
+      "requirement": "M4 fallback_reason and snapshot identity are carried into the Hybrid output",
+      "result": "FINDING",
+      "detail": "carried: {'fallback_reason': False, 'snapshot_id': False}. M3's output has no field for them today; they stay in m4_results.json and m4_provenance.json next to it. Proposed for M3: copy m4.fallback, m4.fallback_reason and a provenance reference into hybrid_results.json."
+    },
+    {
+      "id": "raw-hybrid-ids-not-executable",
+      "requirement": "M3's final test_id form can be given to pytest as is",
+      "result": "FINDING",
+      "detail": "pytest --collect-only on the first 3 Hybrid IDs exited 4; test_file forms in the Hybrid output: {'windows-absolute': 48, 'repository-relative': 38}"
+    },
+    {
+      "id": "execution-m4",
+      "requirement": "Every M4-selected test resolves to a pytest node ID and runs in the pinned head image",
+      "result": "PASS",
+      "detail": "M4 IDs unresolved: none; resolved selection ran: pytest exit 0, JUnit tests 435 of 435 node IDs"
+    },
+    {
+      "id": "execution-hybrid",
+      "requirement": "Every final Hybrid ID can be consumed by the execution layer",
+      "result": "FAIL",
+      "detail": "86 Hybrid IDs -> {'unresolved': 6, 'exact': 68, 'function': 12} -> 435 node IDs. Unresolved, all from M3's static input: tests.test_black::BlackTestCase.test_one_empty_line (class method written as Class.method; pytest uses Class::method); tests.test_black::BlackTestCase.test_string_quotes (class method written as Class.method; pytest uses Class::method); tests.test_ipynb::test_bare_question_mark_usage_noop (no such test in the head revision's inventory); tests.test_ipynb::test_non_magic_get_ipython_calls (no such test in the head revision's inventory); tests.test_ipynb::test_non_python_notebook_from_kernelspec (no such test in the head revision's inventory); tests.test_ipynb::test_python_notebook_from_kernelspec (no such test in the head revision's inventory)"
+    },
+    {
+      "id": "static-missing-arm-C",
+      "requirement": "M3 unavailable: Arm C (fallback off) behaviour",
+      "result": "FINDING",
+      "detail": "selected 38 (exactly M4), fallback_flag False, completeness partial. Arm C uses the M4 selection alone and labels it partial. With a partial M4 input this is an incomplete dynamic-only selection; Arm C must not be used for execution in that case."
+    },
+    {
+      "id": "static-missing-arm-D",
+      "requirement": "M3 unavailable: Arm D widens instead of running dynamic-only",
+      "result": "PASS",
+      "detail": "fallback tier PATH_BASED, selected 564 (M4 38 all included)"
+    },
+    {
+      "id": "commit-mismatch-not-combined",
+      "requirement": "Different pair (fix-5619 static): results are never combined",
+      "result": "PASS",
+      "detail": "Arm C selected 0; Arm D fallback PATH_BASED, selected 560"
+    },
+    {
+      "id": "commit-mismatch-arm-C-empty",
+      "requirement": "Commit mismatch under Arm C",
+      "result": "FINDING",
+      "detail": "Arm C returns 0 tests (no fallback). Arm D returns 560 via PATH_BASED, not necessarily the full suite."
+    },
+    {
+      "id": "partial-m4-static-missing-arm-C",
+      "requirement": "M4 partial and M3 unavailable: Arm C (fallback off)",
+      "result": "FINDING",
+      "detail": "M4 pilot input status partial, 39 tests. Arm C selected 39 (exactly the partial M4 set), fallback_flag False, completeness partial: Static input is unavailable or invalid.; M4 selection status is 'partial'.. This is the risk the leader named: an incomplete dynamic-only selection. It is labelled partial, not hidden, but Arm C applies no widening."
+    },
+    {
+      "id": "partial-m4-static-missing-arm-D",
+      "requirement": "M4 partial and M3 unavailable: Arm D does not run the incomplete dynamic-only selection",
+      "result": "PASS",
+      "detail": "fallback tier PATH_BASED, selected 565 (partial M4 39 all included), completeness partial"
+    },
+    {
+      "id": "m4-partial-status-preserved",
+      "requirement": "A partial M4 status reaches the Hybrid output",
+      "result": "PASS",
+      "detail": "Arm C: Static input is unavailable or invalid.; M4 selection status is 'partial'."
+    }
+  ]
+}

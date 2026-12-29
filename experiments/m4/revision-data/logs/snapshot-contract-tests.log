@@ -1,0 +1,25 @@
+test_compatibility_requires_an_external_profile (test_contract.SnapshotContractTests.test_compatibility_requires_an_external_profile) ... ok
+test_concurrent_saves_publish_one_snapshot (test_contract.SnapshotContractTests.test_concurrent_saves_publish_one_snapshot) ... ok
+test_invalid_sample_rejected_before_storage (test_contract.SnapshotContractTests.test_invalid_sample_rejected_before_storage) ... ok
+test_owner_and_configuration_are_part_of_identity (test_contract.SnapshotContractTests.test_owner_and_configuration_are_part_of_identity) ... ok
+test_size_checksum_missing_and_traversal (test_contract.SnapshotContractTests.test_size_checksum_missing_and_traversal) ... ok
+test_strict_requires_approval_and_cli_rejects_incompatible (test_contract.SnapshotContractTests.test_strict_requires_approval_and_cli_rejects_incompatible) ... ok
+test_unsupported_version_and_invalid_calendar_date (test_contract.SnapshotContractTests.test_unsupported_version_and_invalid_calendar_date) ... ok
+test_artifact_inside_symlinked_subdirectory_is_rejected (test_contract_edge_cases.SnapshotEdgeCaseTests.test_artifact_inside_symlinked_subdirectory_is_rejected) ... ok
+test_artifact_path_forms_are_rejected (test_contract_edge_cases.SnapshotEdgeCaseTests.test_artifact_path_forms_are_rejected) ... ok
+test_artifact_path_naming_a_directory_is_rejected (test_contract_edge_cases.SnapshotEdgeCaseTests.test_artifact_path_naming_a_directory_is_rejected) ... ok
+test_file_changed_during_copy_publishes_nothing (test_contract_edge_cases.SnapshotEdgeCaseTests.test_file_changed_during_copy_publishes_nothing) ... ok
+test_manifest_cannot_carry_its_own_approval (test_contract_edge_cases.SnapshotEdgeCaseTests.test_manifest_cannot_carry_its_own_approval) ... ok
+test_manifest_symlink_is_rejected (test_contract_edge_cases.SnapshotEdgeCaseTests.test_manifest_symlink_is_rejected) ... ok
+test_profile_copied_from_another_commit_is_rejected (test_contract_edge_cases.SnapshotEdgeCaseTests.test_profile_copied_from_another_commit_is_rejected) ... ok
+test_retrieval_detects_a_store_edited_after_publication (test_contract_edge_cases.SnapshotEdgeCaseTests.test_retrieval_detects_a_store_edited_after_publication) ... ok
+test_strict_needs_the_id_in_the_callers_profile (test_contract_edge_cases.SnapshotEdgeCaseTests.test_strict_needs_the_id_in_the_callers_profile) ... ok
+test_symlink_inside_store_path_is_rejected (test_contract_edge_cases.SnapshotEdgeCaseTests.test_symlink_inside_store_path_is_rejected) ... ok
+test_symlinked_snapshot_root_is_validated_at_its_target (test_contract_edge_cases.SnapshotEdgeCaseTests.test_symlinked_snapshot_root_is_validated_at_its_target)
+The caller names the root, so a link to it is resolved once; every artifact below must ... ok
+test_two_artifacts_cannot_share_one_file (test_contract_edge_cases.SnapshotEdgeCaseTests.test_two_artifacts_cannot_share_one_file) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.282s
+
+OK

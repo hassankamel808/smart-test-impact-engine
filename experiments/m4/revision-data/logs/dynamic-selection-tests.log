@@ -1,0 +1,20 @@
+test_added_source_file_forces_full_suite (test_dynamic_selection.SelectionTests.test_added_source_file_forces_full_suite) ... ok
+test_changed_fixture_selects_matching_parametrisation (test_dynamic_selection.SelectionTests.test_changed_fixture_selects_matching_parametrisation) ... ok
+test_changed_test_module_selects_all_its_tests (test_dynamic_selection.SelectionTests.test_changed_test_module_selects_all_its_tests) ... ok
+test_def_line_change_falls_back_to_file_level (test_dynamic_selection.SelectionTests.test_def_line_change_falls_back_to_file_level) ... ok
+test_deleted_source_file_uses_file_level_coverage (test_dynamic_selection.SelectionTests.test_deleted_source_file_uses_file_level_coverage) ... ok
+test_mandatory_fallback_is_always_included (test_dynamic_selection.SelectionTests.test_mandatory_fallback_is_always_included) ... ok
+test_modified_function_selects_only_tests_that_ran_its_body (test_dynamic_selection.SelectionTests.test_modified_function_selects_only_tests_that_ran_its_body) ... ok
+test_new_test_at_head_is_selected_and_deleted_test_is_recorded (test_dynamic_selection.SelectionTests.test_new_test_at_head_is_selected_and_deleted_test_is_recorded) ... ok
+test_renamed_and_modified_file_maps_through_old_path (test_dynamic_selection.SelectionTests.test_renamed_and_modified_file_maps_through_old_path) ... ok
+test_snapshot_from_another_revision_is_partial (test_dynamic_selection.SelectionTests.test_snapshot_from_another_revision_is_partial) ... ok
+test_status_complete_only_with_base_snapshot_and_head_inventory (test_dynamic_selection.SelectionTests.test_status_complete_only_with_base_snapshot_and_head_inventory) ... ok
+test_test_support_change_forces_full_suite (test_dynamic_selection.SelectionTests.test_test_support_change_forces_full_suite) ... ok
+test_unmapped_non_python_file_forces_full_suite (test_dynamic_selection.SelectionTests.test_unmapped_non_python_file_forces_full_suite) ... ok
+test_unmatched_fixture_with_head_inventory_forces_full_suite (test_dynamic_selection.SelectionTests.test_unmatched_fixture_with_head_inventory_forces_full_suite) ... ok
+test_unmatched_fixture_without_head_inventory_is_partial (test_dynamic_selection.SelectionTests.test_unmatched_fixture_without_head_inventory_is_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.471s
+
+OK
